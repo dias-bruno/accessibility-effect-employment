@@ -1,0 +1,65 @@
+---
+title: Short Paper
+author:
+  - name: Alice Anonymous
+    email: alice@example.com
+    affiliation: Some Institute of Technology
+    correspondingauthor: true
+    footnote: 1
+  - name: Bob Security
+    email: bob@example.com
+    affiliation: Another University
+  - name: Cat Memes
+    email: cat@example.com
+    affiliation: Another University
+    footnote: 2
+  - name: Derek Zoolander
+    email: derek@example.com
+    affiliation: Some Institute of Technology
+    footnote: 2
+address:
+  - code: Some Institute of Technology
+    organization: Big Wig University
+    addressline: 1 main street
+    city: Gotham
+    state: State
+    postcode: 123456
+    country: United States
+  - code: Another University
+    organization: Department
+    addressline: A street 29
+    postcode: 2054 NX
+    city: Manchester,
+    country: The Netherlands
+footnote:
+  - code: 1
+    text: "This is the first author footnote."
+  - code: 2
+    text: "Another author footnote."
+abstract: |
+  This is the abstract.
+
+  It consists of two paragraphs.
+keywords: 
+  - keyword1
+  - keyword2
+journal: "An awesome journal"
+date: "`r Sys.Date()`"
+linenumbers: false
+numbersections: true
+bibliography: mybibfile.bib
+biblio-style: elsarticle-harv # author year style for natbib - use 'elsarticle-num' or 'elsarticle-num-names' for numbered scheme
+classoption: preprint, 3p, authoryear # remove authoryear is not using `elsarticle-harv`
+# Use a CSL with `citation_package = "default"`
+# csl: https://www.zotero.org/styles/elsevier-harvard
+output: 
+  rticles::elsevier_article:
+    keep_tex: true
+    citation_package: natbib
+---
+
+# Accessibility effect on employment outcomes for education groups
+
+Since Kain [-@kain1968] proposed the spatial mismatch hypothesis, which states that disadvantaged populations living in inner-city neighborhoods have lower access to regional jobs, empirical studies have produced conflicting evidence on whether higher job accessibility is associated with better employment outcomes [@hu2015]. @delmelle2021 found that neighbourhood employment rates were not associated with car accessibility, even when comparing populations of different income groups in the Charlotte metropolitan area, North Carolina, USA. Similarly, @bania2008, in a study of women leaving welfare in Ohio, USA, found that job accessibility had no significant effect on employment status, earnings, hourly wages, or weekly hours worked. In contrast, Jin and Paulsen [-@jin2018] found that increases in job accessibility were associated with lower unemployment rates in the Chicago metropolitan area between 2000 and 2010. Similarly, Duarte et al. [-@duarte2023] found that job accessibility had a positive effect on the probability of being employed in the São Paulo metropolitan region and, for women specifically, was associated with higher labour market participation and lower job informality.
+
+Studies that specifically examine the effect of accessibility across education groups have also produced mixed results. In a study of Los Angeles, @merlin2017 found that both the statistical significance and the size of the effect of accessibility increase with educational attainment, and that this effect is stronger for accessibility measures that account for competition. The authors argue that the weaker effect for less-educated groups may arise from aspatial barriers, such as labour market readiness and limited social networks, that outweigh the effects of job accessibility. In contrast, @bastiaanssen2025 combined a public transport-and-bicycle accessibility measure with micro data on the full working-age population of the Netherlands, segmented by education level, to evaluate the effect of accessibility on employment probability. They found that less-educated groups tend to have lower accessibility, because jobs for less-educated workers are more often located outside city centres, whereas jobs for more highly educated workers tend to be concentrated in and around them. Accessibility was positively and significantly associated with employment probability for all education groups, particularly for low-educated individuals. Similarly, @matas2010, in a study of female residents of Barcelona and Madrid, found that higher accessibility is associated with higher employment probability, and that the intensity of this effect tends to decrease with educational attainment.

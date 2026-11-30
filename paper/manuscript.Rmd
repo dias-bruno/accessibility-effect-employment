@@ -1,5 +1,6 @@
 ---
-title: Short Paper
+title: Multimodal and employment matching accessibility and its effect on employment outcomes
+#title: Multimodal and employment matching accessibility: a new measure and its effect on employment outcomes
 author:
   - name: Alice Anonymous
     email: alice@example.com
@@ -58,8 +59,623 @@ output:
     citation_package: natbib
 ---
 
-# Accessibility effect on employment outcomes for education groups
+# Introduction
 
-Since Kain [-@kain1968] proposed the spatial mismatch hypothesis, which states that disadvantaged populations living in inner-city neighborhoods have lower access to regional jobs, empirical studies have produced conflicting evidence on whether higher job accessibility is associated with better employment outcomes [@hu2015]. @delmelle2021 found that neighbourhood employment rates were not associated with car accessibility, even when comparing populations of different income groups in the Charlotte metropolitan area, North Carolina, USA. Similarly, @bania2008, in a study of women leaving welfare in Ohio, USA, found that job accessibility had no significant effect on employment status, earnings, hourly wages, or weekly hours worked. In contrast, Jin and Paulsen [-@jin2018] found that increases in job accessibility were associated with lower unemployment rates in the Chicago metropolitan area between 2000 and 2010. Similarly, Duarte et al. [-@duarte2023] found that job accessibility had a positive effect on the probability of being employed in the São Paulo metropolitan region and, for women specifically, was associated with higher labour market participation and lower job informality.
+Importance of accessibility. 
 
-Studies that specifically examine the effect of accessibility across education groups have also produced mixed results. In a study of Los Angeles, @merlin2017 found that both the statistical significance and the size of the effect of accessibility increase with educational attainment, and that this effect is stronger for accessibility measures that account for competition. The authors argue that the weaker effect for less-educated groups may arise from aspatial barriers, such as labour market readiness and limited social networks, that outweigh the effects of job accessibility. In contrast, @bastiaanssen2025 combined a public transport-and-bicycle accessibility measure with micro data on the full working-age population of the Netherlands, segmented by education level, to evaluate the effect of accessibility on employment probability. They found that less-educated groups tend to have lower accessibility, because jobs for less-educated workers are more often located outside city centres, whereas jobs for more highly educated workers tend to be concentrated in and around them. Accessibility was positively and significantly associated with employment probability for all education groups, particularly for low-educated individuals. Similarly, @matas2010, in a study of female residents of Barcelona and Madrid, found that higher accessibility is associated with higher employment probability, and that the intensity of this effect tends to decrease with educational attainment.
+often empirical studies assumes that residents are equally attracted to all types of employment - problems (@verduzco-torres ?)
+
+to create a measure of accessibility to better represent  individual's experience
+
+to evaluate the effect of accessibility on employment outcomes 
+
+# Literature review 
+
+## Job accessibility measures 
+
+@geurs2004 defined accessibility as _"the extent to which land-use and transport systems enable (groups of) individuals to reach activities or destinations by means of a (combination of) transport mode(s)"_. Later work added that this access occurs "at various times of the day" to explicitly add the a temporal dimension [CITE]. More recently, @geurs2026 updated the definition to include digital communication systems as a fifth component, recognizing that individuals can participate in activities and reach destinations online, through transport modes, or both, in hybrid physical-virtual spaces.
+
+Studies in urban planning and geography typically use location-based measures to represent accessibility [[CITE]; @geurs2004], because these measures are flexible, easy to interpret, while approximating to the conceptual definition of accessibility [@verduzco-torres]. The most common are based on the gravity model of @hansen1959, which treats accessibility as a characteristic of a location and assumes that everyone living there has equal access to spatially distributed opportunities. Hansen considered the number of opportunities a person can reach to be proportional to the sum of opportunities at each destination, discounted by the travel cost to reach it. Despite its advantages, this measure does not account for competition on the demand side. Competition should be considered for opportunities such as jobs, since each position can be filled by only one worker [@pan2020; @morris1979] and for presenting a better relationship to with employment outcomes [CITE ANNA-MATAS].
+
+Several approaches to account for demand-side competition have been proposed, of which @shen1998 is perhaps the best known. @Shen1998 refined the Hansen-type measure by accounting for competition among low-wage workers commuting by car and public transit in the Boston metropolitan area, USA. When formulating his measure, Shen recognized that demand is not uniformly distributed across space and that some opportunities, such as jobs, have limited capacity. The measure allows accessibility to be compared across modes, because it computes accessibility for groups travelling by different modes while accounting for their competition for jobs. In addition, the population-weighted average of his accessibility scores equals the ratio of the total number of opportunities to the total number of people seeking them.
+
+However, most employment accessibility measures assume the unrealistic condition that workers' education, skills and experience match all available jobs [@cheng2013; @pan2020]. Even when competition is included, workers are generally assumed to be equally attracted to all types of employment [@verduzco-torres]. @cervero1995 found that incorporating occupational matching strongly affects employment accessibility results, and other studies have shown that accessibility depends not only on spatial proximity but also on the match between the labour force and job opportunities [@cheng2013].
+
+### Supply and demand
+
+Our review of the literature suggests that, when location-based measures are used to evaluate the availability of jobs, supply (opportunities) and demand (population) can be treated in three ways: (i) general, (ii) restricted or (iii) segmented. The general case, which is the most common, does not categorize either supply or demand: all jobs in the study area are available to the whole demand, treated as a single group. For instance, all employment opportunities are distributed to the entire labour force [e.g., @allen2019; @dipaolo2017].
+
+In the restricted case, only one category of supply and one target group are considered, and the remaining supply and demand are excluded. For instance, @shen1998 distributed low-wage jobs only to low-wage workers, and @shen2001 distributed job openings suitable for less-educated workers only to less-educated unemployed job seekers, both in the Boston metropolitan area. In a study of Boston, San Francisco and Los Angeles, @kawabata2003 distributed only low-skilled job openings to low-skilled unemployed job seekers. Although this approach targets specific opportunities and populations, it provides no information on how the excluded jobs and groups affect the accessibility of the group under analysis.
+
+In the segmented case, supply and demand are divided into categories so that the skills of the population match the job categories. Jobs may be split by requirement level, and the population by skill level or socio-economic group, so that jobs are distributed only to workers whose skills match each job's requirements. In the Paris region, @korsu2010 restricted their analysis to low-skilled jobs and workers but segmented both into two socio-professional categories: blue-collar, and clerical, sales and domestic. @matas2010 segmented jobs into five education levels and assigned them to women in Barcelona and Madrid with the corresponding level of education. In Rio de Janeiro, Brazil, @pereira2019 segmented formal jobs into three education levels and matched them to residents according to household income. More recently, @bastiaanssen2025 segmented jobs by education level and computed Hansen-type accessibility for the entire working-age population of the Netherlands, also segmented by education.
+
+### Transportation mode
+
+Similarly, transportation mode can be treated in three ways: single, separate or joint. In the single case, accessibility is computed for one mode, such as public transit in @matas2010, or for several modes merged into a composite, such as walking and public transit in @pereira2019, or cycling and public transit in @bastiaanssen2025. In the separate case, more than one mode is considered, but accessibility for each mode is computed on its own; in @korsu2010, for example, each worker is assigned car or public transit travel times depending on car availability. In the joint case, the demand from all modes competes for, or is allocated to, the same supply in a single calculation, as in @shen1998, @shen2001 and @kawabata2003, all of which consider car and public transit. In the studies we reviewed, the joint case appears only in competitive measures.
+
+### Integration of supply, demand and mode
+
+The way supply, demand and transportation modes interact defines the degree of integration of an accessibility measure. When competition is not considered, the analysis is independent. Each population group counts the jobs it can reach by each mode, and neither groups nor modes affect one another. When competition is considered, integration has so far been only partial, because competition takes place across modes or across demand groups, but not across segmented demand and modes together. In @shen1998, @shen2001 and @kawabata2003, for instance, car and public transit users compete for the same jobs. However, supply and demand are restricted to a single group in these studies, so competition occurs only between modes.
+
+Few studies have combined competition with both job matching and multiple modes. For Greater Houston, USA, @pan2020 segmented jobs into white-collar and blue-collar positions and matched them to unemployed job seekers. Job seekers with an associate degree or higher were matched to white-collar jobs, while those with a high-school education or less, or living in poverty, were matched to blue-collar jobs. Adapting Shen's measure, the authors let job seekers travelling by car, drive-to-transit and walk-to-transit compete for the matched jobs. For Dallas-Fort Worth, USA, @sharifiasl2023 also segmented jobs into blue-collar and white-collar positions. They divided workers into low-skilled (high school or less) and high-skilled (associate degree or higher) groups while also splitting each group by car and transit use, and computed Shen-type accessibility with competition between modes within each job type. For the Netherlands, @vanlent2025 segmented supply into over 30 categories of occupation and education and assigned synthetic workers (agents) to the same categories through one-to-one matching. They computed a Hansen version, not including competition, an a Shen-type version in which car, public transport and bicycle users compete for the matched jobs. @vanlent2025 also presents the innovation of including decay functions that vary by the number of teleworking days as a way to include the digital component of accessibility proposed by @geurs2026.
+
+Despite these advances, integration remains partial in all three studies. Job matching is treated as exclusive, meaning that jobs of a given type are available only to the workers deemed qualified for them. As a result, each job-worker segment behaves as a separate labour market, and competition, when is present, occurs only between modes within a segment. In practice, however, matching reflects a tendency rather than a rule. Workers often hold jobs that require more or less education than they have [@dipaolo2017]. In our study area, for example, approximately X% of jobs are held by workers whose education level differs from the level the position typically requires. Job search and hiring depend on many factors besides formal qualifications, including experience, skills acquired on the job, social networks and local labour market conditions. Exclusive matching therefore ignores that workers outside a segment may compete for the same jobs, and that workers in a segment may hold jobs outside their best-matching category.
+
+We therefore argue that two simplifications should be avoided when measuring job accessibility. The first, which scholars have increasingly tried to overcome, is assuming that all jobs are equally available to all workers. The second, not recognized in any of the studies we reviewed, is restricting each job to the workers formally qualified for it. Building on @shen1998, we argue that opportunities are located where demand varies not only in size but also in composition, since the workers who could fill a given job differ in their skills and travel by different modes. Accessibility to a job therefore depends on the size of the demand that can reach its location, on how much of that demand matches the job's requirements, and on the modes through which that demand travels. To better approximate the accessibility that individuals actually experience, we weight the population of each education and mode segment by the observed share of its workers holding each type of job, and let all segments and modes compete jointly for every job of that type in a single, singly constrained calculation.
+
+## Job accessibility effect on employment outcomes 
+
+Since Kain [-@kain1968] proposed the spatial mismatch hypothesis, which states that disadvantaged populations living in inner-city neighbourhoods have lower access to regional jobs, empirical studies have produced conflicting evidence on whether higher job accessibility is associated with better employment outcomes [@hu2015]. Kawabata (2003) found that higher transit accessibility to job opportunities is associated with a higher likelihood of being employed and of working 30 hours or more per week for workers without cars in San Francisco and Los Angeles. Jin and Paulsen [-@jin2018] found that increases in job accessibility were associated with lower unemployment rates in the Chicago metropolitan area between 2000 and 2010. Similarly, Duarte et al. [-@duarte2023] found that job accessibility had a positive effect on the probability of being employed in the São Paulo metropolitan region and, for women specifically, was associated with higher labour market participation and lower job informality. Other studies, however, found no or contrating relationship. @delmelle2021 found that neighbourhood employment rates were not associated with car accessibility, even when comparing populations of different income groups in the Charlotte metropolitan area, North Carolina, USA. Similarly, @bania2008, in a study of women leaving welfare in Ohio, USA, found that job accessibility had no significant effect on employment status, earnings, hourly wages, or weekly hours worked. @dossantos2026 found that higher active accessibility (a composite of walking and cycling) was associated with a higher probability of declining a job offer because of transportation-related reasons among residents of the Greater Toronto and Hamilton Area (GTAH). However, this negative effect was almost entirely annulled among active travellers.
+
+Part of this inconsistency may arise from the diversity of accessibility measures used and the absence of a standardized methodology to calculating accessibility, as well as from differences in the effect of accessibility across population groups. @hu2017 analyzed six household income groups in the Los Angeles metropolitan area, using a Shen-type accessibility to the jobs suitable to each income group. The author found that job accessibility increased the probability of employment for middle- and low-income groups but had no effect on the lowest-income  group. Greater job accessibility was also associated with shorter commuting distances for all groups except the lowest-income group. Studies that specifically examine the effect of accessibility across education groups have also produced mixed results. In a study of Los Angeles, @merlin2017 found that both the statistical significance and the size of the effect of accessibility increase with educational attainment, and that this effect is stronger for accessibility measures that account for competition. The authors argue that the weaker effect for less-educated groups may arise from aspatial barriers, such as labour market readiness and limited social networks, that outweigh the effects of job accessibility. In contrast, @bastiaanssen2025 combined a public transport-and-bicycle accessibility measure with micro data on the full working-age population of the Netherlands, segmented by education level, to evaluate the effect of accessibility on employment probability. They found that less-educated groups tend to have lower accessibility, because jobs for less-educated workers are more often located outside city centres, whereas jobs for more highly educated workers tend to be concentrated in and around them. Accessibility was positively and significantly associated with employment probability for all education groups, particularly for low-educated individuals. Similarly, @matas2010, in a study of female residents of Barcelona and Madrid, found that higher accessibility is associated with higher employment probability, and that the intensity of this effect tends to decrease with educational attainment. 
+
+These previous studies show that the effect of accessibility on employment outcomes remains unclear, especially when jobs are matched to workers and workers from different education groups and transportation modes can compete for jobs across segments. This study addresses this gap by examining how the proposed measure is associated with employment status, employment income and commute duration across education groups and commuting modes.
+
+# Materials and methods
+
+## Study area and data sources
+
+The study area for this research is the metropolitan region of the
+Greater Toronto Area and the Hamilton Area (GTHA), in Ontario, Canada.
+More specifically, the study area refers to the Census Divisions of the
+regional municipalities of Hamilton, Halton, Peel, Toronto, York, and
+the Durham subdivisions within the Toronto Census Metropolitan Area
+(Figure \ref{fig:study-area-map}). According to the latest census
+[@statisticscanada2023], over 7.2 million residents live in this area,
+which is spread across around 7,300 square kilometres.
+
+```{r study-area-map, echo=FALSE, out.width="100%", fig.cap=paste0("Map of the study area (population density is classified using quintile breaks).")}
+
+knitr::include_graphics(paste0(figures_diretorio,"/location_map_v2.png"))
+```
+
+Regarding the primary data sources, this study uses data from two
+different sources: the latest Canadian Census (2021) from Statistics
+Canada to calculate objective accessibility; and the National Survey of
+Transport Poverty (NSTP) from the Mobilizing Justice Partnership
+[@tiznado-aitken] to obtain variables related to individuals' perceived
+accessibility and employment outcomes. The Census was selected due to
+its various socio-economic and demographic variables and due to the
+"Commuting to Work" questionnaire, allowing the identification of
+individuals in the labour force and including variables required to
+calculate job accessibility, such as place of work, commuting modes, and
+commuting duration. The Census also provides standardized spatial
+datasets with statistical and administrative geographical boundaries,
+including the Census Tract (CTs), which are used in this study as the
+spatial units used for calculating accessibility measures (obtained
+using the {cancensus} `R` package [@cancensus]). According to the Census
+[@statisticscanada2023], 3,868,120 individuals in the labour force
+reside in the study area, competing for a total of 3,043,730 job
+opportunities.
+
+The Census also provides the number of people in low income, which we
+use to assess accessibility gaps among low-income residents. Low income
+is defined using the Low-Income Measure, After-Tax (LIM-AT), a relative
+threshold set at 50% of the median adjusted after-tax household income,
+where each household's after-tax income is adjusted by dividing it by
+the square root of household size. According to the 2021 Census, around
+10% of the study area population lives in low income.
+
+For this study, only a sample of the NSTP was used. This sample
+corresponds to labour force respondents, whether employed or unemployed, residing in the GTHA who
+were asked, and answered, at least one of the two questions used as dependent variable. 
+Using a continuum
+scale from 0 (completely disagree) to 100 (completely agree), the
+respondents answered to what extent they agreed with the statements in
+Table \ref{tab:out-description}, namely *"There are too few jobs
+available for me in my ideal commuting time"* and *"I have had to
+decline employment opportunities because of my transport situation"*. In
+total, the NSTP sample refers to
+`r length(respondents_design$variables$fexp_final)` respondents that
+represent `r sum(respondents_design$variables$fexp_final)` individuals
+in the labour force (weighted sample).
+
+Since respondents could skip either of the questions, the two dependent variables are not observed for 
+the same individuals. Instead of restricting the analysis to respondents who answered both questions, each
+model uses all respondents who answered the corresponding question and have complete information on the
+explanatory variables: 2,480 respondents (representing 4,013,199 individuals) in the perceived accessibility model
+and 2,365 respondents (representing 3,859,826 individuals) in the declined job offers model. The descriptive statistics in Tables \ref{tab:out-description} and \ref{tab:var-description} refer to the combined sample
+of respondents who answered at least one of the two questions.
+
+```{r}
+vars <- c("FewJobs",
+          #"EasyToGo", "TravelTooLong", 
+          "DeclineEmployment")
+
+outcome_descriptions_table  <- tbl_svysummary(respondents_design, include = all_of(vars),
+                                          label = list(
+                                            FewJobs = "There are too few jobs available for me in my ideal commuting time",
+                                            EasyToGo = "With the transport options available to me, I can easily reach work",
+                                            DeclineEmployment = "I have had to decline employment opportunities because of my transport situation", 
+                                            TravelTooLong = "It takes too long to travel to work"), 
+  statistic = list(all_continuous() ~ "{mean} ({sd})", all_categorical() ~
+    "{n} ({p}%)"),
+  type = list(FewJobs = "continuous",
+                                            EasyToGo = "continuous",
+                                            DeclineEmployment = "continuous", 
+                                            TravelTooLong = "continuous"),
+  digits = all_continuous() ~ 2,
+  missing = "no") %>%
+  modify_header(label = "To what extent do you agree with the following statements?" )
+
+#outcome_descriptions_table
+
+outcome_descriptions_table_kable <- outcome_descriptions_table %>% 
+  as_kable_extra(format = "latex", booktabs = TRUE, longtable = FALSE, full_width = FALSE, caption = "\\label{tab:out-description}Weighted summary statistics of the dependent variables.") %>% 
+  kable_styling(font_size = 10) 
+
+outcome_descriptions_table_kable
+```
+
+### Objective accessibility inputs: labour force, job opportunities, and travel costs
+
+Calculating objective accessibility, as operationalized in this paper
+(see following section), requires three inputs: the number of
+opportunities at each destination, the population competing for them at
+each origin, and the cost of travelling between origins and
+destinations, which is translated into travel impedance through a
+mode-specific function.
+
+Using microdata from the Census, we calculated for each CT the number of
+people in the labour force that commute to work by walking, cycling,
+private vehicles (those who commute by car, truck, or van as a driver or
+passenger, and motorcycles or scooters), and public transit (those who
+commute by bus, subway, light rail, streetcar, commuter train, and
+passenger ferry). The labour force is defined as in the Canadian Census:
+civilians aged 15 and older who are employed or unemployed. We
+distributed remote workers according to the share of each transportation
+mode in each CT. Then, we summed the number of jobs in each CT
+considering the place of work mentioned by each worker.
+
+We calculated the travel times between origins and destinations for each
+travel mode using the {r5r} `R` package [@pereira2021a] with a street
+network obtained from OpenStreetMap. We used the General Transit Feed
+Specification (GTFS) obtained from the Canadian Public Transit Network
+Database [@statisticscanada] to retrieve the public transit schedule and
+coverage. Considering that our study area contains different transit
+agencies, we evaluated the GTFS files to identify a common date/week
+with public transit service. After this analysis, we set 8 a.m. (morning
+peak time) of December 22, 2025, as the trip departure time. Although
+this date falls during Christmas week, there were no differences in the
+public transit service schedules of the transit agencies due to the
+holiday, which makes this date representative of a regular weekday in
+terms of public transit travel time estimation. We also used Digital
+Elevation Models (DEM) from the Canadian Digital Surface Model (CDSM),
+with a spatial resolution of about 20 meters, to estimate the effect of
+declivity on walking and cycling times. For cycling trips, we defined a
+standard level of traffic stress (LTS) as tolerable for most mainstream
+adults. LTS defines the level of comfort or danger that a street
+presents for cyclists based on speed limits, lane counts, and
+infrastructure. The standard LTS defined in {r5r} [@pereira2021a]
+includes bike lanes with physical separation from multi-lane or
+higher-speed traffic. We set a maximum duration of 180 minutes (3 hours)
+for private vehicles and public transit trips, with a maximum walking
+time of 5 minutes to reach the vehicle and 15 minutes to reach the
+public transit stop/station; for walking and cycling trips, we set a
+maximum duration of 90 minutes (one and a half hours). After estimating
+the travel times between CTs, we assumed that all intra-CT trip
+durations are equal to 0.1 minute.
+
+Commute duration was used to calibrate Probability Density Functions
+(PDFs) to represent travel impedance, following the approach of Soukhov
+and Páez [-@soukhov2024a], Verma and Ukkusuri [-@verma2025], and Dos
+Santos et al. [-@dossantos2026], where the impedance value represents
+the probability that the trip will occur given a specific travel time.
+We used the {fitdistrplus} `R` package [@delignette2015fitdistrplus] and
+tested different functional forms (uniform, negative exponential, gamma,
+normal, and lognormal distributions) to select the best PDF for each
+mode of transportation and municipality, using as the selection criteria
+the lowest Akaike Information Criterion (AIC) value [@akaike1974]. The
+estimated impedance functions appear in Appendix
+\ref{tab:impedance_functions}.
+
+## Calculating objective accessibility
+
+In this study, we implement the multimodal spatial availability measure
+of @soukhov2024. This measure is a constrained indicator of
+accessibility that can account for multiple modes [see @soukhov2023;
+@soukhov2025]. This measure considers competition for opportunities,
+which prevents a single job opportunity from being available to more
+than one person. Competitive measures matter when considering employment
+outcomes because jobs are exclusive, and their use by one person
+prevents their use by another. In addition, this measure relies on a
+proportional allocation that balances the cost of travel and the
+population size, imposing a constrained calculation that allocates the
+opportunities to each origin. This ensures that, when all accessible
+jobs are summed, the sum is equal to the total number of opportunities
+in the region. Lastly, this measure is a more interpretable indicator
+since it returns scores in the units of opportunities.
+
+We calculated the multimodal spatial availability $V_i^m$ using Equation
+(\ref{eq:spatial-availability-multimodal}):
+
+\begin{equation}
+\label{eq:spatial-availability-multimodal}
+V^m_{i} = \sum_{j=1}^J O_j\ F^{tm}_{ij}
+\end{equation}
+
+where:
+
+-   $V^m_{i}$ is the spatial availability of opportunities at origin $i$
+    and travel mode $m$;
+-   $O_j$ is the number of opportunities at destination $j$;
+-   $F^{tm}_{ij}$ is a balancing factor allocating opportunities at $j$
+    to origin $i$ considering mode $m$.
+
+$F^{tm}_{ij}$ incorporates both population demand and travel impedance,
+defined according to Equation \ref{eq:multimodal-balancing-factors}:
+
+\begin{equation}
+\label{eq:multimodal-balancing-factors}
+F^{tm}_{ij} = \frac{F^{pm}_{i} \cdot F^{cm}_{ij}}{\sum_{m=1}^M \sum_{i=1}^N F^{pm}_{i} \cdot F^{cm}_{ij}}
+\end{equation}
+
+The population-based allocation factor is obtained by:
+
+-   $F^{pm}_{i} = \frac{P_{i}^m}{\sum_{m}\sum_{i} P_{i}^m}$
+
+Where $P_{i}^m$ represents the labour force at origin $i$ using mode $m$
+competing for the opportunities $O$ at the destination $j$.
+
+In turn, the travel impedance allocation factor is given by:
+
+-   $F_{ij}^{cm} = \frac{f^m(c_{ij}^m)}{\sum_{m} \sum_{i} f^m(c_{ij}^m)}$
+
+Where:
+
+-   $c^m_{ij}$ is the cost to travel between $i$ and $j$ for mode $m$;
+-   $f^m(c^m_{ij})$ is an impedance function representing the effect of
+    travel cost.
+
+## Modeling the relationship between objective accessibility, perceived accessibility, and employment outcomes
+
+In this study, we aim to define minimum levels of objective
+accessibility by identifying key thresholds in its relationship with
+perceived accessibility and employment outcomes. The underlying
+hypothesis of this strategy is that changes in the land-use and
+transport characteristics of a neighbourhood, captured and represented
+by objective accessibility, lead to changes in how residents perceive
+their ability to reach job opportunities and in their reported
+employment outcomes. We hypothesize that residents of neighbourhoods
+with more (objective) accessibility are less likely to perceive job
+scarcity or to report having declined job offers due to transport
+constraints, independent of their individual demographic and
+socioeconomic profiles. In our approach, we use objective accessibility
+not as a causal exposure in itself, but as a proxy for the underlying
+land-use and transport conditions that, as we hypothesize, shape
+individual perceptions and outcomes.
+
+Following the steps suggested by Huntington-Klein
+[-@huntington-klein2021], we draw a Directed Acyclic Graph (DAG) to
+graphically represent our hypothesis (Figure \ref{fig:DAG}). DAGs show a
+chain of hypothesized causal effects by using nodes to symbolize random
+variables and arrows to represent the causal effect between two random
+variables in the direction of the arrow [@cunningham2021causal;
+@huntington-klein2021].
+
+```{r DAG, echo=FALSE, out.width="100%", fig.cap=paste0("Directed acyclic graph (DAG) of objective accessibility on perceived accessibility.")}
+
+knitr::include_graphics(paste0(figures_diretorio,"/DAG_v2.png"))
+```
+
+We hypothesize that there is an association between objective
+accessibility, perceived accessibility, and employment outcomes.
+However, there are other ways in which they are connected, represented
+by the other nodes of the diagram. First, there are mediator components
+that influence the way a person perceives, or make use of, objective
+accessibility. Each individual perceives the same neighbourhood
+characteristics differently based on their capabilities and preferences,
+as well as their travel options and experiences. For instance, a person
+with a disability that prevents or makes it difficult for them to walk
+or cycle will probably not enjoy the benefits of active accessibility to
+the same extent as a person without such a disability
+[@church_accessibility_2003]; someone without a car will not take
+advantage of high car accessibility; someone without a monthly transit
+pass might take less public transit than someone with a transit pass,
+therefore reducing their potential for spatial interaction promoted by
+higher public transit accessibility.
+
+In addition, place of residence, and consequently an individual's
+neighbourhood accessibility, is also influenced by socioeconomic
+factors, with household income as the main driver of this decision, and
+also by demographic characteristics (such as gender, race, citizenship,
+among others). These socioeconomic and demographic factors not only
+influence where someone will live, but also shape how individuals
+experience travel and, consequently, make use of their neighbourhood
+accessibility.
+
+However, socioeconomic and demographic factors and the urban landscape
+of the place of residence are also linked through a common cause ($U_1$)
+that we cannot measure directly, such as generational wealth, which
+likely influences both someone's neighbourhood and their income level.
+Other unmeasured factors, such as residential self-selection and
+adaptive preference, likely affect objective accessibility, perceived
+accessibility, and employment outcomes ($U_2$).
+
+Because other paths link objective accessibility to perceived
+accessibility and employment outcomes, the observed association between
+them cannot be assumed to reflect the true effect of accessibility on
+how people experience and evaluate their access to employment
+opportunities. If objective accessibility is to be used as a benchmark
+or standard for equitable transportation planning, we believe it is
+important to apply methods that aim to isolate its association with
+perceived accessibility and employment outcomes, after accounting for
+these confounding mechanisms, instead of relying on a raw statistical
+association that may be inflated, offset, or masked by unobserved
+individual preferences and constraints. Our approach relies on, first,
+controlling for individual-level covariates capturing demographic,
+socioeconomic, and travel-related characteristics; and second, applying
+a framework using instrumental variables.
+
+Guided by the diagram and the supporting literature, we identified
+control variables corresponding to each node, following standard
+causal-diagram identification methods [@cunningham2021causal;
+@huntington-klein2021]. We selected the following variables:
+
+-   Objective accessibility (treatment): multimodal spatial availability
+    per person by transportation mode.
+-   Perceived accessibility (outcome 1): agreement with *"there are too
+    few jobs available for me in my ideal commuting time,"* obtained
+    from NSTP.
+-   Self-reported employment outcome (outcome 2): agreement with *"I
+    have had to decline employment opportunities because of my transport
+    situation,"* obtained from NSTP.
+-   Travel attitudes, capabilities, and preferences: most used
+    transportation mode; whether the preferred transportation mode
+    matches the most frequent mode; whether the individual has a monthly
+    or annual public transit pass; number of cars and bikes in the
+    household; and whether the person has any disability, all obtained
+    from NSTP.
+-   Socioeconomic and demographic: whether the person is Indigenous or
+    from a racialized population group; whether the person
+    self-identifies as a woman; or as a transgender or non-binary
+    person; age; household size and household income; and citizenship
+    (temporary visa or refugee), all obtained from NSTP.
+-   Urban landscape: population centre class (rural, small, medium, or
+    large urban population centre) and population density (dissemination
+    area level), obtained from Census.
+
+In total, we estimate two regression models, one for each dependent
+variable: perceived accessibility and declined job offers. Both models
+use the instrumental variable approach described in the following
+subsection, and each includes the three accessibility indicators
+(active, public transit, and private vehicle spatial availability per
+person), the interactions between active and transit accessibility and
+their respective user indicators, and the full set of control variables
+at the individual and household levels from the NSTP.
+
+Although respondents expressed their level of agreement on a continuous
+scale from 0 to 100, we treat these responses as ordinal measures, not
+interval measures. Agreement scales based on sliders do not guarantee
+that equal numerical differences reflect equal differences in
+perception: a change from 10 to 20 may not represent the same variation
+in agreement as a change from 80 to 90. Furthermore, respondents may use
+the scale in different ways, for example, by grouping their responses
+around the extremes or the midpoint. According to @liddell2018,
+analyzing ordinal responses as if they were metric can distort the
+estimated effects and inflate error rates. We can, however, have more
+confidence in the order of the responses, since a respondent who selects
+80 agrees more strongly than one who selects 60.
+
+Therefore, using respondent weights, we transformed the dependent
+variables into an ordered Likert scale based on their quintile position,
+categorizing them as: "Most Negative", "Negative", "Neutral",
+"Positive", and "Most Positive". The thresholds used for this
+categorization are presented in Table \ref{tab:outcomes_quintiles}.
+Since greater agreement with either statement indicates a worse
+situation, the highest quintile of agreement corresponds to "Most
+Negative". Quintiles also ensure a sufficient and balanced number of
+respondents in each category, which is needed for stable estimation of
+the ordinal models, and provide a middle category that serves as the
+neutral reference for the dependent variable.
+
+```{r outcomes-quintiles}
+quintales <- read.csv(paste0(standards_measures_diretorio,"outcomes_quantile.csv")) %>% 
+  filter(variable %in% c("FewJobs", "DeclineEmployment")) %>%
+  mutate(Outcome = case_when(variable == "FewJobs" ~ "Few jobs available in my ideal commuting time", 
+                             variable == "TravelTooLong" ~ "Travel too long to reach work", 
+                             variable == "EasyToGo" ~ "Easy to reach work", 
+                             variable == "DeclineEmployment" ~ "Declined job offers because of my transport situation")) %>% 
+  dplyr::select(-c(variable,`X0.`)) %>% relocate(Outcome) %>% 
+  kable(format = "latex", 
+        booktabs = TRUE, 
+        longtable = FALSE,
+        caption = "\\label{tab:outcomes_quintiles}Quintile thresholds used to categorize dependent variables.", align = NULL,
+    col.names = c("Outcome","20%","40%","60%","80%","100%")) %>%
+    kable_styling(full_width = FALSE, font_size = 10)
+
+quintales
+```
+
+Considering that the outcome is an ordinal categorical variable, we used
+weighted ordinal logistic regressions [@lumley2011] to model the
+relationship between the objective accessibility indicators and the
+categories of the dependent variables, using Equation
+\ref{eq:ordinal-logit}:
+
+\begin{equation}
+\label{eq:ordinal-logit}
+\log(\frac{P(Y\le j)}{P(Y > j)}) = \theta_j - (\beta_1 X_1 + \beta_2 X_2 + ... + \beta_p X_p)
+\end{equation}
+
+\noindent where $Y$ represents the response category of the respondent
+(ranging from "Most Negative" to "Most Positive"), and
+$X_1, X2, ..., X_p$ represent the set of explanatory variables, and
+$\theta_j$ and $\beta_p$ are unknown parameters to be estimated. The
+parameters $\beta_p$ are constant for all outcome categories and measure
+the change in the log-odds of reporting higher response categories
+associated with each explanatory variable, while $\theta_j$ represents
+the intercept separating the response categories.
+
+```{r vardescriptions}
+vars <- c("SA_pp_Active","SA_pp_Transit", "SA_pp_Car_motor", 
+          "Active_user", "Transit_user", "LongTermConditions", 
+          "CarNumber", "BikeNumber", "Match_mode", 
+          "Indigenous_or_racialized", "Temporary_or_refugee",  
+          "Woman_or_genderdiverse", "Age", "hh_size", "hh_income4", "Pop_density", "pc_class", "TransitAvailable", "TransitPass")
+
+label_list <- list(SA_pp_Active = "Active job accessibility per active traveller",
+              SA_pp_Transit = "Transit job accessibility per transit user",
+              SA_pp_Car_motor = "Private vehicle accessibility per user",
+              SA_pp_Active_IV = "Predicted active accessibility per user",
+              SA_pp_Transit_IV = "Predicted transit accessibility per user",
+              SA_pp_Car_IV = "Predicted private vehicle accessibility per user", 
+              Active_user = "Active commuter",
+              Transit_user = "Public transit user",
+              CarNumber = "Number of Cars",
+              BikeNumber = "Number of Bikes",
+              Match_mode = "Preferred mode match most frequent mode",
+              Indigenous_or_racialized = "Indigenous or racialized person",
+              Temporary_or_refugee = "Temporary visa or refugee",
+              LongTermConditions = "Person with disability",
+              Woman_or_genderdiverse = "Woman, transgender or non-binary person", 
+              Age = "Age", 
+              hh_size = "Household size",
+              hh_income4 = "Household income", 
+              Pop_density = "Population density (people/km2)", 
+              pc_class = "Population centre class",
+              TransitAvailable = "Public transit availability in the neighbourhood", 
+              TransitPass = "Monthly or annual public transit pass", 
+              SA_pp_Active_Res_IV = "Residuals: Active accessibility",
+              SA_pp_Transit_Res_IV = "Residuals: Transit accessibility",
+              SA_pp_Car_Res_IV = "Residuals: Private vehicle accessibility",
+              `SA_pp_Active:Active_user` = "Active mode interaction: accessibility × user", 
+              `SA_pp_Active_IV:Active_user` = "Active mode interaction: accessibility × user", 
+              `SA_pp_Transit_IV:Transit_user` = "Transit mode interaction: accessibility × user",
+              `SA_pp_Transit:Transit_user` = "Transit mode interaction: accessibility × user")
+
+type_list <- list(SA_pp_Active = "continuous",
+                  SA_pp_Active_IV = "continuous",
+              Active_user = "dichotomous",
+              SA_pp_Transit = "continuous",
+              SA_pp_Transit_IV = "continuous",
+              Transit_user = "dichotomous",
+              SA_pp_Car_motor = "continuous", 
+              SA_pp_Car_IV = "continuous", 
+              CarNumber = "continuous",
+              BikeNumber = "continuous",
+              Match_mode = "dichotomous",
+              Indigenous_or_racialized = "dichotomous",
+              Temporary_or_refugee = "dichotomous",
+              LongTermConditions = "dichotomous",
+              Woman_or_genderdiverse = "dichotomous", 
+              Age = "continuous", 
+              hh_size = "continuous",
+              hh_income4 = "categorical", 
+              Pop_density = "continuous", 
+              pc_class = "categorical",
+              TransitAvailable = "dichotomous", 
+              TransitPass = "dichotomous")
+
+var_descriptions_table <- tbl_svysummary(respondents_design, include = all_of(vars),
+                                          label = label_list, 
+  statistic = list(all_continuous() ~ "{mean} ({sd})", all_categorical() ~
+    "{n} ({p}%)"),
+  type = type_list,
+  digits = all_continuous() ~ 2,
+  missing = "no") %>%
+  modify_header(label = "Explanatory variables")
+
+var_descriptions_kable_table  <-  var_descriptions_table %>% 
+  as_kable_extra(format = "latex", booktabs = TRUE, longtable = FALSE, caption = "\\label{tab:var-description}Weighted summary statistics of the explanatory variables, based on the NSTP sample respondents who answered at least one
+of the two dependent-variable questions.")
+
+var_descriptions_kable_table
+
+# var_descriptions_table
+```
+
+Because of the high correlation between public transit and bicycle
+accessibility (with Pearson correlation above 0.80), and because only 61
+NSTP respondents (less than 3% of the sample) mentioned cycling as their
+main commuting mode, we combined walking and cycling into a single
+active transportation indicator, summing the jobs spatially available by
+each mode. Including bicycle accessibility as a separate indicator,
+given this small subsample and high collinearity with transit
+accessibility, would likely have caused convergence problems when
+creating our ordinal models. Fitting these models also requires a
+sufficient number of respondents within each category and combination of
+categories, which the small cycling subsample could not support.
+However, we acknowledge that this combined active measure does not
+account for the difference in travel speed between walking and cycling,
+which can be substantial, and may understate the accessibility gains
+cycling offers relative to walking over longer distances.
+
+Table \ref{tab:var-description} presents the variables included in the
+regression models and their descriptive statistics for the NSTP sample
+(weighted mean and weighted standard deviation for continuous and dummy
+variables, and weighted count and percentage for categorical variables,
+created using the {gtsummary} `R` package [@gtsummary]).
+
+### Instrumental variables
+
+The presence of $U_2$ in our DAG implies the possibility of bias caused
+by omitted variables that simultaneously affect objective accessibility,
+perceived accessibility, and employment outcomes - a source of
+endogeneity that compromises the consistency of the estimators
+[@antonakis2010; @cunningham2021causal; @huntington-klein2021]. We
+address this using an instrumental variable (IV) technique, where an
+instrument $Z$ must be correlated with the outcome only through
+objective accessibility. Examples of instrumental variables used in
+studies analyzing the relationship between employment outcomes and job
+accessibility include Euclidean distance from the spatial unit centroid
+to the nearest major road or employment subcenter [@delmelle2021;
+@jin2018], share of automobile ownership [@Hu2017], transit
+accessibility and car unavailability [@johnson2017], distance to rivers
+[@duarte2023; @luz2022], and population density [@bastiaanssen2021;
+@bastiaanssen2025].
+
+Two challenges arise in the search for relevant instruments: the
+likelihood of correlation between instruments and the error term
+increases with the strength of their correlation with the endogenous
+variable, while instruments only weakly correlated with the endogenous
+variable tend to perform poorly. Le Gallo and Páez [-@legallo2013]
+developed an approach that relies on the use of synthetic instruments
+derived from the spatial configuration of the data [see
+@getis_comparative_2002; @griffith_spatial_2003], which ensures high
+correlation with the treatment while, potentially, remaining exogenous
+to the outcome. Following this approach:
+
+1.  We built a queen-contiguity matrix for the census tracts to
+    represent spatial weights, expressing the existence of a
+    neighbouring relation as a binary relationship (1 for neighbours and
+    0 otherwise).
+2.  Then, we computed all eigenvectors associated with the contiguity
+    matrix. These eigenvectors are orthogonal to one another and
+    represent a portion of the variance in the spatial contiguity
+    matrix.
+3.  After this, we initialized a variable $S$ with value $0$ and
+    linearly regressed each accessibility indicator (the independent
+    variable) on each eigenvector and $S$. If the eigenvector
+    coefficient was significant (adopting a p-value $\leq$ 0.05), we
+    multiplied the eigenvector by its coefficient and added it to the
+    value of $S$. After this process, $S$ represents the spatial filter
+    associated with the accessibility indicator.
+
+All spatial filters presented a Pearson correlation above 0.88 with
+their respective accessibility measures and absolute correlations lower
+than 0.15 with the original continuous dependent variables (before
+transforming them into categorical variables), consistent with the
+relevance and exclusion conditions required for valid instruments. In
+addition, we performed Wald tests to evaluate the null hypothesis of
+weak instruments and insufficient explanatory power to predict objective
+accessibility, and Wu-Hausman tests to assess whether the accessibility
+indicators are endogenous. For the ordinal models, endogeneity is assessed through the statistical significance of the first-stage residuals in the second-stage regressions, which in the two-stage residual inclusion framework described below is a Hausman-type test of exogeneity [@terza2008; @wooldridge2010]. As a robustness check, we also report weak-instrument and Wu-Hausman tests for linear models estimated on the original continuous dependent variables (Appendix \ref{tab:iv-diagnostics}).
+
+Since our dependent variables are not linear, the popular technique of
+replacing endogenous variables by their first-stage predictors
+(two-stage least squares estimation) is not appropriate - the so-called
+"forbidden regression" in econometrics [@wooldridge2010;
+@cunningham2021causal; @huntington-klein2021]. Therefore, we applied the
+two-stage residual inclusion (2SRI) approach [@terza2008], in which, in
+the first stage, we estimated the accessibility indicators using a
+linear regression including all control variables plus spatial filters
+(our instrumental variables). Next, in the second-stage, the dependent
+variables were estimated using the accessibility measures, the control
+variables, and the residuals from the first-stage regressions. Both
+stages used respondent weights. In this approach, we use the regular
+treatment to predict the outcome, but also control for the unexplained
+part of the treatment.
+
+
+

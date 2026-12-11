@@ -1,0 +1,1376 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.9.29)  11 DEC 2026 13:45
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**manuscript.tex
+(./manuscript.tex
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-09-09>
+(./elsarticle.cls
+Document Class: elsarticle 2020/11/20, 3.3: Elsevier Ltd
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2026-09-09 L3 programming layer (loader) 
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count276
+)) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+Package: xparse 2025-10-09 L3 Experimental document command parser
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count277
+)
+\@bls=\dimen150
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/base/article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count278
+\c@section=\count279
+\c@subsection=\count280
+\c@subsubsection=\count281
+\c@paragraph=\count282
+\c@subparagraph=\count283
+\c@figure=\count284
+\c@table=\count285
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen151
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2026-05-17 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2026-05-17 v1.15 key=value parser (DPC)
+\KV@toks@=\toks17
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen152
+\Gin@req@width=\dimen153
+)
+\c@tnote=\count286
+\c@fnote=\count287
+\c@cnote=\count288
+\c@ead=\count289
+\c@author=\count290
+\@eadauthor=\toks18
+\c@affn=\count291
+\absbox=\box53
+\elsarticlehighlightsbox=\box54
+\elsarticlegrabsbox=\box55
+\keybox=\box56
+\Columnwidth=\dimen154
+\space@left=\dimen155
+\els@boxa=\box57
+\els@boxb=\box58
+\leftMargin=\dimen156
+\@enLab=\toks19
+\@sep=\skip51
+\@@sep=\skip52
+(./manuscript.spl) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/natbib/natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip53
+\bibsep=\skip54
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count292
+)
+\splwrite=\write3
+\openout3 = `manuscript.spl'.
+
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+(/home/dossanb/.TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count293
+\Gm@cntv=\count294
+\c@Gm@tempcnt=\count295
+\Gm@bindingoffset=\dimen157
+\Gm@wd@mp=\dimen158
+\Gm@odd@mp=\dimen159
+\Gm@even@mp=\dimen160
+\Gm@layoutwidth=\dimen161
+\Gm@layoutheight=\dimen162
+\Gm@layouthoffset=\dimen163
+\Gm@layoutvoffset=\dimen164
+\Gm@dimlist=\toks20
+)
+\appnamewidth=\dimen165
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/lm/lmodern.sty
+Package: lmodern 2015/05/01 v1.6.1 Latin Modern Fonts
+LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
+(Font)                  OT1/cmr/m/n --> OT1/lmr/m/n on input line 22.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `normal'
+(Font)                  OML/cmm/m/it --> OML/lmm/m/it on input line 23.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `normal'
+(Font)                  OMS/cmsy/m/n --> OMS/lmsy/m/n on input line 24.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `normal'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 25.
+LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 26.
+LaTeX Font Info:    Overwriting symbol font `letters' in version `bold'
+(Font)                  OML/cmm/b/it --> OML/lmm/b/it on input line 27.
+LaTeX Font Info:    Overwriting symbol font `symbols' in version `bold'
+(Font)                  OMS/cmsy/b/n --> OMS/lmsy/b/n on input line 28.
+LaTeX Font Info:    Overwriting symbol font `largesymbols' in version `bold'
+(Font)                  OMX/cmex/m/n --> OMX/lmex/m/n on input line 29.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 31.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
+(Font)                  OT1/cmss/m/n --> OT1/lmss/m/n on input line 32.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
+(Font)                  OT1/cmr/m/it --> OT1/lmr/m/it on input line 33.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 34.
+LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `bold'
+(Font)                  OT1/cmr/bx/n --> OT1/lmr/bx/n on input line 35.
+LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
+(Font)                  OT1/cmss/bx/n --> OT1/lmss/bx/n on input line 36.
+LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
+(Font)                  OT1/cmr/bx/it --> OT1/lmr/bx/it on input line 37.
+LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
+(Font)                  OT1/cmtt/m/n --> OT1/lmtt/m/n on input line 38.
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\@emptytoks=\toks21
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2026/05/19 v2.18d AMS math features
+\@mathmargin=\skip55
+For additional information on amsmath, use the `?' option.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks22
+\ex@=\dimen166
+)) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen167
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count296
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count297
+\leftroot@=\count298
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count299
+\DOTSCASE@=\count300
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box59
+\strutbox@=\box60
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen168
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count301
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count302
+\dotsspace@=\muskip18
+\c@parentequation=\count303
+\dspbrk@lvl=\count304
+\tag@help=\toks23
+\row@=\count305
+\column@=\count306
+\maxfields@=\count307
+\andhelp@=\toks24
+\eqnshift@=\dimen169
+\alignsep@=\dimen170
+\tagshift@=\dimen171
+\tagwidth@=\dimen172
+\totwidth@=\dimen173
+\lineht@=\dimen174
+\@envbody=\toks25
+\multlinegap=\skip56
+\multlinetaggap=\skip57
+\mathdisplay@stack=\toks26
+LaTeX Info: Redefining \[ on input line 2965.
+LaTeX Info: Redefining \] on input line 2966.
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/lineno/lineno.sty
+Package: lineno 2026/03/08 line numbers on paragraphs v5.9
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+(/home/dossanb/.TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+))
+\linenopenalty=\count308
+\output=\toks27
+\linenoprevgraf=\count309
+\linenumbersep=\dimen175
+\linenumberwidth=\dimen176
+\c@linenumber=\count310
+\c@pagewiselinenumber=\count311
+\c@LN@truepage=\count312
+\c@internallinenumber=\count313
+\c@internallinenumbers=\count314
+\quotelinenumbersep=\dimen177
+\bframerule=\dimen178
+\bframesep=\dimen179
+\bframebox=\box61
+\@LN@amsmath@ams@eqpen=\count315
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/generic/iftex/ifxetex.sty
+Package: ifxetex 2019/10/25 v0.7 ifxetex legacy package. Use iftex instead.
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/generic/iftex/ifluatex.sty
+Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/base/fixltx2e.sty
+Package: fixltx2e 2016/12/29 v2.1a fixes to LaTeX (obsolete)
+Applying: [2015/01/01] Old fixltx2e package on input line 46.
+
+Package fixltx2e Warning: fixltx2e is not required with releases after 2015
+(fixltx2e)                All fixes are now in the LaTeX kernel.
+(fixltx2e)                See the latexrelease package for details.
+
+Already applied: [0000/00/00] Old fixltx2e package on input line 53.
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks28
+\inpenc@posthook=\toks29
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2026-06-17 v7.01r Hypertext links for LaTeX
+(/home/dossanb/.TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+(/home/dossanb/.TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+(/home/dossanb/.TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+)
+\c@section@level=\count316
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+)
+\@linkdim=\dimen180
+\Hy@linkcounter=\count317
+\Hy@pagecounter=\count318
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2026-06-17 v7.01r Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count319
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2026-06-17 v7.01r Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `unicode' set `true' on input line 4070.
+Package hyperref Info: Hyper figures OFF on input line 4199.
+Package hyperref Info: Link nesting OFF on input line 4204.
+Package hyperref Info: Hyper index ON on input line 4207.
+Package hyperref Info: Plain pages OFF on input line 4214.
+Package hyperref Info: Backreferencing OFF on input line 4219.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4466.
+\c@Hy@tempcnt=\count320
+LaTeX Info: Redefining \url on input line 4805.
+\XeTeXLinkMargin=\dimen181
+(/home/dossanb/.TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+(/home/dossanb/.TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+))
+\Fld@menulength=\count321
+\Field@Width=\dimen182
+\Fld@charsize=\dimen183
+Package hyperref Info: Hyper figures OFF on input line 6091.
+Package hyperref Info: Link nesting OFF on input line 6096.
+Package hyperref Info: Hyper index ON on input line 6099.
+Package hyperref Info: backreferencing OFF on input line 6106.
+Package hyperref Info: Link coloring OFF on input line 6111.
+Package hyperref Info: Link coloring with OCG OFF on input line 6116.
+Package hyperref Info: PDF/A mode OFF on input line 6121.
+\Hy@abspage=\count322
+\c@Item=\count323
+\c@Hfootnote=\count324
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2026-06-17 v7.01r Hyperref driver for pdfTeX
+\Fld@listcount=\count325
+\c@bookmark@seq@number=\count326
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+(/home/dossanb/.TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+)
+\Hy@SectionHShift=\skip58
+)
+Package hyperref Info: Option `breaklinks' set `true' on input line 51.
+
+Package hyperref Warning: Option `bookmarks' has already been used,
+(hyperref)                setting the option has no effect on input line 51.
+
+Package hyperref Info: Option `colorlinks' set `false' on input line 51.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen184
+\lightrulewidth=\dimen185
+\cmidrulewidth=\dimen186
+\belowrulesep=\dimen187
+\belowbottomsep=\dimen188
+\aboverulesep=\dimen189
+\abovetopsep=\dimen190
+\cmidrulesep=\dimen191
+\cmidrulekern=\dimen192
+\defaultaddspace=\dimen193
+\@cmidla=\count327
+\@cmidlb=\count328
+\@aboverulesep=\dimen194
+\@belowrulesep=\dimen195
+\@thisruleclass=\count329
+\@lastruleclass=\count330
+\@thisrulewidth=\dimen196
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2026-01-28 v4.27 Multi-page Table package (DPC)
+\LTleft=\skip59
+\LTright=\skip60
+\LTpre=\skip61
+\LTpost=\skip62
+\LTchunksize=\count331
+\LTcapwidth=\dimen197
+\LT@head=\box62
+\LT@firsthead=\box63
+\LT@foot=\box64
+\LT@lastfoot=\box65
+\LT@gbox=\box66
+\LT@cols=\count332
+\LT@rows=\count333
+\c@LT@tables=\count334
+\c@LT@chunks=\count335
+\LT@p@ftn=\toks30
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/tools/array.sty
+Package: array 2026/02/24 v2.7b Tabular extension package (FMi)
+\col@sep=\dimen198
+\ar@mcellbox=\box67
+\extrarowheight=\dimen199
+\NC@list=\toks31
+\extratabsurround=\skip63
+\backup@length=\skip64
+\ar@cellbox=\box68
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip65
+\multirow@cntb=\count336
+\multirow@dima=\skip66
+\bigstrutjot=\dimen256
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/wrapfig/wrapfig.sty
+\wrapoverhang=\dimen257
+\WF@size=\dimen258
+\c@WF@wrappedlines=\count337
+\WF@box=\box69
+\WF@everypar=\toks32
+Package: wrapfig 2003/01/31  v 3.6
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count338
+\float@exts=\toks33
+\float@box=\box70
+\@float@everytoks=\toks34
+\@floatcapt=\box71
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/colortbl/colortbl.sty
+Package: colortbl 2026/05/01 v1.0l Color table columns (DPC)
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/graphics/color.sty
+Package: color 2026-05-17 v1.3f Standard LaTeX Color (DPC)
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package color Info: Driver file: pdftex.def on input line 149.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+new hooks used!!
+\minrowclearance=\skip67
+\rownum=\count339
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/pdflscape/pdflscape.sty
+Package: pdflscape 2025-06-23 v0.14 Display of landscape pages in PDF
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.sty
+Package: pdflscape-nometadata 2025-06-23 v0.14 Display of landscape pages in PDF (HO)
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/graphics/lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+)
+Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
+)) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/tools/tabularx.sty
+Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
+\TX@col@width=\dimen259
+\TX@old@table=\dimen260
+\TX@old@col=\dimen261
+\TX@target=\dimen262
+\TX@delta=\dimen263
+\TX@cols=\count340
+\TX@ftn=\toks35
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/xltabular/xltabular.sty
+Package: xltabular 2025/02/28 v0.2i `xltabular' package (hv,RN)
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/ltablex/ltablex.sty
+Package: ltablex 2014/08/13 v1.1 Modified tabularx
+)) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/threeparttable/threeparttable.sty
+Package: threeparttable 2003/06/13  v 3.0
+\@tempboxb=\box72
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/threeparttablex/threeparttablex.sty
+Package: threeparttablex 2013/07/23 v0.3 by daleif
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/environ/environ.sty
+Package: environ 2014/05/04 v0.3 A new way to define environments
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/trimspaces/trimspaces.sty
+Package: trimspaces 2009/09/17 v1.1 Trim spaces around a token list
+))
+\TPTL@width=\skip68
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/generic/ulem/ulem.sty
+\UL@box=\box73
+\UL@hyphenbox=\box74
+\UL@skip=\skip69
+\UL@hook=\toks36
+\UL@height=\dimen264
+\UL@pe=\count341
+\UL@pixel=\dimen265
+\ULC@box=\box75
+Package: ulem 2019/11/18
+\ULdepth=\dimen266
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/makecell/makecell.sty
+Package: makecell 2009/08/03 V0.1e Managing of Tab Column Heads and Cells
+\rotheadsize=\dimen267
+\c@nlinenum=\count342
+\TeXr@lab=\toks37
+) (/home/dossanb/.TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+LaTeX Info: Redefining \color on input line 762.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 82.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/lm/t1lmr.fd
+File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+No file manuscript.aux.
+\openout1 = `manuscript.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 82.
+LaTeX Font Info:    ... okay on input line 82.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
+))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: custom
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* hratio: 1:1
+* vratio: 1:1
+* modes: 
+* h-part:(L,W,R)=(64.75394pt, 468.0pt, 64.75394pt)
+* v-part:(T,H,B)=(111.52342pt, 622.0pt, 111.52342pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=468.0pt
+* \textheight=622.0pt
+* \oddsidemargin=-7.51605pt
+* \evensidemargin=-7.51605pt
+* \topmargin=-22.74657pt
+* \headheight=50.0pt
+* \headsep=12.0pt
+* \topskip=10.0pt
+* \footskip=18.0pt
+* \marginparwidth=65.0pt
+* \marginparsep=11.0pt
+* \columnsep=24.0pt
+* \skip\footins=24.0pt plus 2.0pt minus 12.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+Package hyperref Info: Link coloring OFF on input line 82.
+\@outlinefile=\write4
+\openout4 = `manuscript.out'.
+
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 124.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/lm/ot1lmr.fd
+File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 124.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/lm/omllmm.fd
+File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 124.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/lm/omslmsy.fd
+File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 124.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/lm/omxlmex.fd
+File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 124.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 124.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <5> on input line 124.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 124.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 124.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <8> on input line 124.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <6> on input line 124.
+LaTeX Font Info:    Calculating math sizes for size <> on input line 124.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <> on input line 124.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <0.7> on input line 124.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <0.5> on input line 124.
+
+Package natbib Warning: Citation `páez2012' on page 1 undefined on input line 129.
+
+
+Package natbib Warning: Citation `karner2020' on page 1 undefined on input line 132.
+
+
+Package natbib Warning: Citation `dossantos2026dig' on page 1 undefined on input line 132.
+
+
+Package natbib Warning: Citation `el-geneidy2022' on page 1 undefined on input line 135.
+
+
+Package natbib Warning: Citation `boisjoly2017' on page 1 undefined on input line 135.
+
+
+Package natbib Warning: Citation `lucas2019' on page 1 undefined on input line 143.
+
+
+Package natbib Warning: Citation `luz2022' on page 1 undefined on input line 143.
+
+
+Package natbib Warning: Citation `wee2011' on page 1 undefined on input line 145.
+
+
+Package natbib Warning: Citation `geurs2004' on page 1 undefined on input line 145.
+
+
+Package natbib Warning: Citation `kain1968' on page 1 undefined on input line 152.
+
+
+Package natbib Warning: Citation `kawabata2003' on page 1 undefined on input line 159.
+
+
+Package natbib Warning: Citation `matas2010' on page 1 undefined on input line 159.
+
+
+Package natbib Warning: Citation `bastiaanssen2025' on page 1 undefined on input line 159.
+
+
+Package natbib Warning: Citation `haddad2017' on page 1 undefined on input line 160.
+
+
+Package natbib Warning: Citation `pons2015' on page 1 undefined on input line 160.
+
+
+Package natbib Warning: Citation `levinson1998' on page 1 undefined on input line 161.
+
+
+Package natbib Warning: Citation `kawabata2007' on page 1 undefined on input line 161.
+
+
+Package natbib Warning: Citation `cui2019' on page 1 undefined on input line 161.
+
+
+Package natbib Warning: Citation `hu2017' on page 1 undefined on input line 163.
+
+
+Package natbib Warning: Citation `merlin2017' on page 1 undefined on input line 163.
+
+
+Package natbib Warning: Citation `verduzco-torres' on page 1 undefined on input line 166.
+
+
+Package natbib Warning: Citation `pan2020' on page 1 undefined on input line 169.
+
+
+Package natbib Warning: Citation `sharifiasl2023' on page 1 undefined on input line 169.
+
+
+Package natbib Warning: Citation `vanlent2025' on page 1 undefined on input line 169.
+
+
+Package natbib Warning: Citation `soukhov2023' on page 1 undefined on input line 185.
+
+
+Package natbib Warning: Citation `soukhov2024' on page 1 undefined on input line 185.
+
+
+Package natbib Warning: Citation `legallo2013' on page 1 undefined on input line 193.
+
+
+Package natbib Warning: Citation `dossantos2026' on page 1 undefined on input line 193.
+
+
+Overfull \hbox (2.22221pt too wide) has occurred while \output is active
+[] 
+ []
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\cnotenum' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@corref' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<let>-command' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\comma' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@fnmark' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<let>-command' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\comma' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@fnmark' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<let>-command' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\comma' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\<def>-command' on input line 199.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\@fnmark' on input line 199.
+
+[1
+
+{/home/dossanb/.TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/home/dossanb/.TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}{/home/dossanb/.TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}]
+
+Package natbib Warning: Citation `geurs2004' on page 2 undefined on input line 216.
+
+
+Package natbib Warning: Citation `geurs2026' on page 2 undefined on input line 221.
+
+
+Package natbib Warning: Citation `geurs2004' on page 2 undefined on input line 228.
+
+
+Package natbib Warning: Citation `verduzco-torres' on page 2 undefined on input line 230.
+
+
+Package natbib Warning: Citation `hansen1959' on page 2 undefined on input line 231.
+
+
+Package natbib Warning: Citation `pan2020' on page 2 undefined on input line 239.
+
+
+Package natbib Warning: Citation `morris1979' on page 2 undefined on input line 239.
+
+
+Package natbib Warning: Citation `shen1998' on page 2 undefined on input line 243.
+
+
+Package natbib Warning: Citation `Shen1998' on page 2 undefined on input line 244.
+
+
+Package natbib Warning: Citation `cheng2013' on page 2 undefined on input line 258.
+
+
+Package natbib Warning: Citation `pan2020' on page 2 undefined on input line 258.
+
+
+Package natbib Warning: Citation `verduzco-torres' on page 2 undefined on input line 260.
+
+
+Package natbib Warning: Citation `cervero1995' on page 2 undefined on input line 260.
+
+
+Package natbib Warning: Citation `cheng2013' on page 2 undefined on input line 264.
+
+[2]
+
+Package natbib Warning: Citation `allen2019' on page 3 undefined on input line 275.
+
+
+Package natbib Warning: Citation `dipaolo2017' on page 3 undefined on input line 275.
+
+
+Package natbib Warning: Citation `shen1998' on page 3 undefined on input line 279.
+
+
+Package natbib Warning: Citation `shen2001' on page 3 undefined on input line 280.
+
+
+Package natbib Warning: Citation `kawabata2003' on page 3 undefined on input line 283.
+
+
+Package natbib Warning: Citation `korsu2010' on page 3 undefined on input line 294.
+
+
+Package natbib Warning: Citation `tiznado-aitken' on page 3 undefined on input line 303.
+
+[3]
+
+Package natbib Warning: Citation `matas2010' on page 4 undefined on input line 362.
+
+
+Package natbib Warning: Citation `pereira2019' on page 4 undefined on input line 364.
+
+
+Package natbib Warning: Citation `bastiaanssen2025' on page 4 undefined on input line 366.
+
+
+Package natbib Warning: Citation `matas2010' on page 4 undefined on input line 375.
+
+
+Package natbib Warning: Citation `pereira2019' on page 4 undefined on input line 377.
+
+
+Package natbib Warning: Citation `bastiaanssen2025' on page 4 undefined on input line 378.
+
+
+Package natbib Warning: Citation `korsu2010' on page 4 undefined on input line 380.
+
+
+Package natbib Warning: Citation `shen1998' on page 4 undefined on input line 383.
+
+
+Package natbib Warning: Citation `shen2001' on page 4 undefined on input line 383.
+
+
+Package natbib Warning: Citation `kawabata2003' on page 4 undefined on input line 384.
+
+
+Package natbib Warning: Citation `shen1998' on page 4 undefined on input line 398.
+
+
+Package natbib Warning: Citation `shen2001' on page 4 undefined on input line 398.
+
+
+Package natbib Warning: Citation `kawabata2003' on page 4 undefined on input line 399.
+
+
+Package natbib Warning: Citation `pan2020' on page 4 undefined on input line 404.
+
+
+Package natbib Warning: Citation `sharifiasl2023' on page 4 undefined on input line 411.
+
+
+Package natbib Warning: Citation `vanlent2025' on page 4 undefined on input line 416.
+
+
+Package natbib Warning: Citation `vanlent2025' on page 4 undefined on input line 421.
+
+
+Package natbib Warning: Citation `geurs2026' on page 4 undefined on input line 424.
+
+
+Package natbib Warning: Citation `dipaolo2017' on page 4 undefined on input line 433.
+
+[4]
+
+Package natbib Warning: Citation `shen1998' on page 5 undefined on input line 448.
+
+
+Package natbib Warning: Citation `kain1968' on page 5 undefined on input line 463.
+
+
+Package natbib Warning: Citation `hu2015' on page 5 undefined on input line 468.
+
+
+Package natbib Warning: Citation `jin2018' on page 5 undefined on input line 472.
+
+
+Package natbib Warning: Citation `duarte2023' on page 5 undefined on input line 475.
+
+
+Package natbib Warning: Citation `delmelle2021' on page 5 undefined on input line 480.
+
+
+Package natbib Warning: Citation `bania2008' on page 5 undefined on input line 483.
+
+
+Package natbib Warning: Citation `dossantos2026' on page 5 undefined on input line 486.
+
+
+Package natbib Warning: Citation `hu2017' on page 5 undefined on input line 496.
+
+
+Package natbib Warning: Citation `merlin2017' on page 5 undefined on input line 505.
+
+
+Package natbib Warning: Citation `bastiaanssen2025' on page 5 undefined on input line 512.
+
+
+Package natbib Warning: Citation `matas2010' on page 5 undefined on input line 521.
+
+[5]
+
+LaTeX Warning: Reference `fig:study-area-map' on page 6 undefined on input line 544.
+
+
+Package natbib Warning: Citation `statisticscanada2023' on page 6 undefined on input line 546.
+
+<figures/study_area_census.png, id=47, 611.6451pt x 597.432pt>
+File: figures/study_area_census.png Graphic file (type png)
+<use figures/study_area_census.png>
+Package pdftex.def Info: figures/study_area_census.png  used on input line 552.
+(pdftex.def)             Requested size: 234.0pt x 228.55801pt.
+
+Package natbib Warning: Citation `cancensus' on page 6 undefined on input line 567.
+
+[6
+pdfTeX warning (ext4): destination with the same identifier (name{figure.1}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.581 
+      {/home/dossanb/.TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc} <./figures/study_area_census.png>]
+
+LaTeX Warning: Reference `fig:land_use' on page 7 undefined on input line 593.
+
+<figures/density_jobs_pop_education_cut.jpg, id=60, 1701.35625pt x 988.44281pt>
+File: figures/density_jobs_pop_education_cut.jpg Graphic file (type jpg)
+<use figures/density_jobs_pop_education_cut.jpg>
+Package pdftex.def Info: figures/density_jobs_pop_education_cut.jpg  used on input line 598.
+(pdftex.def)             Requested size: 468.0pt x 271.89049pt.
+
+LaTeX Warning: Reference `tab:job-education-matching' on page 7 undefined on input line 601.
+
+[7
+pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.619 
+       <./figures/density_jobs_pop_education_cut.jpg>]
+Overfull \hbox (6.7913pt too wide) in paragraph at lines 633--646
+ [][] 
+ []
+
+
+Package natbib Warning: Citation `DosSantos2026' on page 8 undefined on input line 648.
+
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 649.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+
+Package natbib Warning: Citation `pereira2021a' on page 8 undefined on input line 649.
+
+
+Package natbib Warning: Citation `statisticscanada' on page 8 undefined on input line 652.
+
+
+Package natbib Warning: Citation `soukhov2024a' on page 8 undefined on input line 653.
+
+
+Package natbib Warning: Citation `verma2025' on page 8 undefined on input line 654.
+
+
+Package natbib Warning: Citation `dossantos2026' on page 8 undefined on input line 654.
+
+
+Package natbib Warning: Citation `delignette2015fitdistrplus' on page 8 undefined on input line 659.
+
+
+Package natbib Warning: Citation `akaike1974' on page 8 undefined on input line 661.
+
+
+LaTeX Warning: Reference `fig:impedance_functions' on page 8 undefined on input line 661.
+
+<figures/impedance_functions_mode_education.jpg, id=67, 1896.08376pt x 1422.31375pt>
+File: figures/impedance_functions_mode_education.jpg Graphic file (type jpg)
+<use figures/impedance_functions_mode_education.jpg>
+Package pdftex.def Info: figures/impedance_functions_mode_education.jpg  used on input line 666.
+(pdftex.def)             Requested size: 351.0pt x 263.29755pt.
+
+Package natbib Warning: Citation `soukhov2024' on page 8 undefined on input line 676.
+
+
+Package natbib Warning: Citation `soukhov2023' on page 8 undefined on input line 679.
+
+
+Package natbib Warning: Citation `soukhov2025' on page 8 undefined on input line 679.
+
+
+LaTeX Warning: Reference `eq:spatial-availability-multimodal' on page 8 undefined on input line 687.
+
+[8
+pdfTeX warning (ext4): destination with the same identifier (name{table.1}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.716 \begin{equation}
+                      {/home/dossanb/.TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/home/dossanb/.TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc}] [9
+pdfTeX warning (ext4): destination with the same identifier (name{figure.3}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.755 T
+       o compare accessibility across origins with different population sizes, <./figures/impedance_functions_mode_education.jpg>]
+
+Package natbib Warning: Citation `dossantos2026b' on page 10 undefined on input line 774.
+
+
+Package natbib Warning: Citation `huntington-klein2021' on page 10 undefined on input line 783.
+
+
+LaTeX Warning: Reference `fig:DAG' on page 10 undefined on input line 783.
+
+
+Package natbib Warning: Citation `cunningham2021causal' on page 10 undefined on input line 786.
+
+
+Package natbib Warning: Citation `huntington-klein2021' on page 10 undefined on input line 786.
+
+
+Package natbib Warning: Citation `church_accessibility_2003' on page 10 undefined on input line 796.
+
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 825.
+(/home/dossanb/.TinyTeX/texmf-dist/tex/latex/lm/ts1lmr.fd
+File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+
+Package natbib Warning: Citation `lumley2011' on page 10 undefined on input line 850.
+
+
+LaTeX Warning: Reference `tab:var-description' on page 10 undefined on input line 860.
+
+
+Overfull \hbox (2.71101pt too wide) in paragraph at lines 846--863
+\T1/lmr/m/n/10 dressed through a control-function ap-proach. Em-ploy-ment in-come and com-mute du-ra-tion are log-transformed
+ []
+
+[10{/home/dossanb/.TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+Overfull \hbox (21.01768pt too wide) in alignment at lines 866--871
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (21.01768pt too wide) in alignment at lines 871--876
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (21.01768pt too wide) in alignment at lines 876--878
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (21.01768pt too wide) in alignment at lines 878--882
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (21.01768pt too wide) in alignment at lines 882--972
+ [] [] [] [] 
+ []
+
+[11]
+
+Package natbib Warning: Citation `antonakis2010' on page 12 undefined on input line 981.
+
+
+Package natbib Warning: Citation `delmelle2021' on page 12 undefined on input line 987.
+
+
+Package natbib Warning: Citation `jin2018' on page 12 undefined on input line 987.
+
+
+Package natbib Warning: Citation `johnson2017' on page 12 undefined on input line 988.
+
+
+Package natbib Warning: Citation `duarte2023' on page 12 undefined on input line 989.
+
+
+Package natbib Warning: Citation `luz2022' on page 12 undefined on input line 989.
+
+
+Package natbib Warning: Citation `bastiaanssen2021' on page 12 undefined on input line 990.
+
+
+Package natbib Warning: Citation `bastiaanssen2025' on page 12 undefined on input line 990.
+
+
+Package natbib Warning: Citation `legallo2013' on page 12 undefined on input line 994.
+
+
+Package natbib Warning: Citation `getis_comparative_2002' on page 12 undefined on input line 996.
+
+
+Package natbib Warning: Citation `griffith_spatial_2003' on page 12 undefined on input line 996.
+
+
+Package natbib Warning: Citation `dossantos2026b' on page 12 undefined on input line 999.
+
+
+Package natbib Warning: Citation `terza2008' on page 12 undefined on input line 1033.
+
+[12]
+
+Package natbib Warning: Citation `terza2008' on page 13 undefined on input line 1047.
+
+
+Package natbib Warning: Citation `wooldridge2010' on page 13 undefined on input line 1047.
+
+
+Package natbib Warning: Citation `matas2010' on page 13 undefined on input line 1054.
+
+
+Package natbib Warning: Citation `hu2017' on page 13 undefined on input line 1054.
+
+
+LaTeX Warning: Reference `fig:MMSA' on page 13 undefined on input line 1087.
+
+
+Package natbib Warning: Citation `DosSantos2027' on page 13 undefined on input line 1105.
+
+[13]
+
+LaTeX Warning: Reference `fig:MMSA_shares' on page 14 undefined on input line 1138.
+
+<figures/MMSA_pp_three_mode_education_cut.jpg, id=120, 1526.70375pt x 1078.78032pt>
+File: figures/MMSA_pp_three_mode_education_cut.jpg Graphic file (type jpg)
+<use figures/MMSA_pp_three_mode_education_cut.jpg>
+Package pdftex.def Info: figures/MMSA_pp_three_mode_education_cut.jpg  used on input line 1155.
+(pdftex.def)             Requested size: 468.0pt x 330.68182pt.
+<figures/MMSA_three_mode_education_heatmap.jpg, id=121, 1659.19875pt x 710.655pt>
+File: figures/MMSA_three_mode_education_heatmap.jpg Graphic file (type jpg)
+<use figures/MMSA_three_mode_education_heatmap.jpg>
+Package pdftex.def Info: figures/MMSA_three_mode_education_heatmap.jpg  used on input line 1159.
+(pdftex.def)             Requested size: 468.0pt x 200.44594pt.
+
+LaTeX Warning: Reference `tab:stage2-logit' on page 14 undefined on input line 1170.
+
+
+Package natbib Warning: Citation `hu2017' on page 14 undefined on input line 1191.
+
+
+Package natbib Warning: Citation `merlin2017' on page 14 undefined on input line 1192.
+
+
+Overfull \hbox (9.0177pt too wide) in alignment at lines 1206--1211
+ [] [] [] 
+ []
+
+
+Overfull \hbox (9.0177pt too wide) in alignment at lines 1211--1216
+ [] [] [] 
+ []
+
+
+Overfull \hbox (9.0177pt too wide) in alignment at lines 1216--1218
+ [] [] [] 
+ []
+
+
+Overfull \hbox (9.0177pt too wide) in alignment at lines 1218--1223
+ [] [] [] 
+ []
+
+
+Overfull \hbox (9.0177pt too wide) in alignment at lines 1223--1303
+ [] [] [] 
+ []
+
+[14] [15
+pdfTeX warning (ext4): destination with the same identifier (name{figure.4}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1303 \end{longtable}
+                      
+pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1303 \end{longtable}
+                       <./figures/MMSA_pp_three_mode_education_cut.jpg> <./figures/MMSA_three_mode_education_heatmap.jpg>] [16]
+
+LaTeX Warning: Reference `tab:stage2-linear' on page 17 undefined on input line 1311.
+
+
+LaTeX Warning: Reference `fig:effect_salary' on page 17 undefined on input line 1319.
+
+
+Package natbib Warning: Citation `haddad2017' on page 17 undefined on input line 1323.
+
+
+Package natbib Warning: Citation `pons2015' on page 17 undefined on input line 1325.
+
+
+Package natbib Warning: Citation `levinson1998' on page 17 undefined on input line 1352.
+
+
+Package natbib Warning: Citation `kawabata2007' on page 17 undefined on input line 1354.
+
+
+Package natbib Warning: Citation `cui2019' on page 17 undefined on input line 1358.
+
+[17]
+Overfull \hbox (6.7913pt too wide) in alignment at lines 1400--1405
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (6.7913pt too wide) in alignment at lines 1405--1410
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (6.7913pt too wide) in alignment at lines 1410--1412
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (6.7913pt too wide) in alignment at lines 1412--1417
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (6.7913pt too wide) in alignment at lines 1417--1489
+ [] [] [] [] 
+ []
+
+[18]
+
+Package natbib Warning: Citation `haddad2017' on page 19 undefined on input line 1503.
+
+
+Package natbib Warning: Citation `isacsson2015' on page 19 undefined on input line 1503.
+
+
+Package natbib Warning: Citation `dossantos2026' on page 19 undefined on input line 1503.
+
+<RDC_output/Santos_released/pred_linear_models_sig.png, id=149, 426.75435pt x 284.5029pt>
+File: RDC_output/Santos_released/pred_linear_models_sig.png Graphic file (type png)
+<use RDC_output/Santos_released/pred_linear_models_sig.png>
+Package pdftex.def Info: RDC_output/Santos_released/pred_linear_models_sig.png  used on input line 1506.
+(pdftex.def)             Requested size: 468.0pt x 311.99908pt.
+
+LaTeX Warning: Reference `tab:job-education-matching' on page 19 undefined on input line 1524.
+
+[19] [20
+pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.1544 
+        <./RDC_output/Santos_released/pred_linear_models_sig.png (PNG copy)>]
+
+Package natbib Warning: Citation `geurs2026' on page 21 undefined on input line 1550.
+
+
+Package natbib Warning: Citation `vanlent2025' on page 21 undefined on input line 1550.
+
+
+Package natbib Warning: Citation `hu2017' on page 21 undefined on input line 1573.
+
+
+Package natbib Warning: Citation `dossantos2026' on page 21 undefined on input line 1582.
+
+
+Package natbib Warning: Citation `cunningham2021causal' on page 21 undefined on input line 1585.
+
+
+Package natbib Warning: Citation `huntington-klein2021' on page 21 undefined on input line 1585.
+
+
+Package natbib Warning: Citation `tiznado-aitken' on page 21 undefined on input line 1618.
+
+[21]
+
+Package natbib Warning: Citation `páez2021' on page 22 undefined on input line 1700.
+
+
+Package natbib Warning: Citation `arribas-bel2021' on page 22 undefined on input line 1700.
+
+[22]
+
+Package natbib Warning: Citation `CommuteCA' on page 23 undefined on input line 1720.
+
+
+Package natbib Warning: Citation `cancensus' on page 23 undefined on input line 1721.
+
+
+Package natbib Warning: Citation `pereira2021a' on page 23 undefined on input line 1721.
+
+
+Package natbib Warning: Citation `lumley2011' on page 23 undefined on input line 1722.
+
+
+Package natbib Warning: Citation `gtsummary' on page 23 undefined on input line 1722.
+
+
+Package natbib Warning: Citation `delignette2015fitdistrplus' on page 23 undefined on input line 1723.
+
+
+Package natbib Warning: Citation `tmap' on page 23 undefined on input line 1723.
+
+
+Package natbib Warning: Citation `sf' on page 23 undefined on input line 1724.
+
+
+Package natbib Warning: Citation `tidyverse' on page 23 undefined on input line 1725.
+
+
+Package natbib Warning: Citation `ggplot2' on page 23 undefined on input line 1725.
+
+
+Package natbib Warning: Citation `dplyr' on page 23 undefined on input line 1726.
+
+
+Package natbib Warning: Citation `tidyr' on page 23 undefined on input line 1726.
+
+No file manuscript.bbl.
+
+Package natbib Warning: There were undefined citations.
+
+[23] (./manuscript.aux)
+ ***********
+LaTeX2e <2026-06-01>
+L3 programming layer <2026-09-09>
+ ***********
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
+
+Package rerunfilecheck Warning: File `manuscript.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `manuscript.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  702A4A202E5EF53D653C328F402B93F2;5094.
+ ) 
+Here is how much of TeX's memory you used:
+ 13334 strings out of 469040
+ 209520 string characters out of 5457008
+ 668240 words of memory out of 5000000
+ 42126 multiletter control sequences out of 15000+600000
+ 701066 words of font info for 98 fonts, out of 8000000 for 9000
+ 14 hyphenation exceptions out of 8191
+ 72i,10n,79p,1483b,611s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmex10.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi10.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi5.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi7.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr5.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr6.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr7.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr8.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmr9.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmri7.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmri8.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmri9.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy6.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy7.pfb></home/dossanb/.TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb>
+Output written on manuscript.pdf (23 pages, 3066186 bytes).
+PDF statistics:
+ 297 PDF objects out of 1000 (max. 8388607)
+ 217 compressed objects within 3 object streams
+ 70 named destinations out of 1000 (max. 500000)
+ 31 words of extra memory for PDF output out of 10000 (max. 10000000)
+

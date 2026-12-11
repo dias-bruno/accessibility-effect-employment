@@ -94,6 +94,20 @@ library(tidyr) # To create tidy data
 library(ggplot2) # A Grammar of Graphics
 ```
 
+Creating directories to export files:
+
+```{r directory-export}
+# Update the address to export the data, if necessary
+diretorio_export <- paste0(here(),"/data-raw/output/GTAH/CT/accessibility-measures-v3/") 
+diretorio_export_figures <- paste0(here(),"/data-raw/output/GTAH/CT/accessibility-figures-v3/") 
+
+if(!dir.exists(diretorio_export)){
+  dir.create(diretorio_export, recursive = TRUE)}
+
+if(!dir.exists(diretorio_export_figures)){
+  dir.create(diretorio_export_figures, recursive = TRUE)}
+```
+
 # Measuring accessibility
 
 In transportation research, accessibility is a location-based
@@ -440,6 +454,9 @@ for(pcd in code){
 
 
 specific_function
+
+write.csv(specific_function, 
+          paste0(diretorio_export, "impedance_functions_mode.csv"), row.names=FALSE)
 ```
 
 We will create a graph using a common interval, defined by the variable `max_dur`, to visualize these impedance functions and how the population's behaviour when commuting to work varies depending on transportation mode. 
@@ -474,7 +491,15 @@ impedance_functions_plot <- tld_theoretical %>%
        color = "Transportation mode") + 
   theme(strip.text = element_text(face = "bold", hjust = 0))
 
-impedance_functions_plot
+ggsave(file = paste0(diretorio_export_figures, "impedance_functions_mode.jpg"), 
+       plot = impedance_functions_plot,
+       width = 14, 
+       height = 8, 
+       units = "cm", 
+       dpi = 300)
+
+knitr::include_graphics(paste0(diretorio_export_figures,
+                               "/impedance_functions_mode.jpg"))
 ```
 
 # Reading and preparing the travel matrix table
@@ -776,8 +801,6 @@ SA_mode_active <- SA_mode_active %>%
 
 # Matching Multimodal Spatial Availability 
 
-# Matching Multimodal Spatial Availability 
-
 Now, instead of allowing the entire labour force to compete for all jobs, we group the labour force according to their level of education, and group job opportunities according to their TEER occupational category. Each population segment then competes for each type of opportunity in proportion to how often that segment is observed to hold that type of job.
 
 The idea is to apply the same proportional-allocation logic used for spatial availability, but separately for each opportunity type $t$. Having $m$ as the transportation mode, $q$ as the population segment (e.g., education level), and $t$ the opportunity type (e.g., TEER category), we define $Q_t$ as the set of population segments allowed to compete for opportunity type $t$.
@@ -879,8 +902,11 @@ for(pcd in code){
 }
 
 impfunc_education
-```
 
+write.csv(impfunc_education, 
+          paste0(diretorio_export, 
+                 "impedance_functions_mode_education.csv"), row.names=FALSE)
+```
 Having the calibrated functions for different education levels, we now can plot a graph to visualize them: 
 
 ```{r fig.fullwidth=TRUE}
@@ -905,17 +931,39 @@ impfunc_education_plot <- tld_theoretical_education %>%
   mutate(Education = factor(Education, 
                             levels = c("High school or no certificate",
                                        "College or apprenticeship certificate",
-                                       "University certificate or higher"))) %>% 
+                                       "University certificate or higher")), 
+         pcd_labels = case_when(code == "3518" ~ "Durham",
+                                code == "3519" ~ "York",
+                                code == "3520" ~ "Toronto",
+                                code == "3521" ~ "Peel",
+                                code == "3524" ~ "Halton",
+                                code == "3525" ~ "Hamilton")) %>% 
   ggplot(aes(x=t, y=f, color = Education)) +
-  geom_line(size = 0.75, alpha = 0.9) + 
+  geom_line(size = 0.75, alpha = 0.75) + 
   theme_minimal() +
-  facet_grid(code ~ PwMode_label) + 
+  facet_grid(PwMode_label ~ pcd_labels, scales = "free_y") + 
   labs(x = "Trip duration (in minutes)", 
        y = "Density", 
        color = "Education level") + 
-  theme(strip.text = element_text(face = "bold", hjust = 0))
+  theme(strip.text = element_text(face = "bold", hjust = 0)) +   
+  theme(legend.position = "bottom", legend.direction = "vertical")
 
-impfunc_education_plot
+ggsave(file = paste0(diretorio_export_figures, "impedance_functions_mode_education.jpg"), 
+       plot = impfunc_education_plot,
+       width = 16, 
+       height = 12, 
+       units = "cm", 
+       dpi = 300)
+
+ggsave(file = paste0("~/Documents/packages/accessibility-effect-employment/paper/figures/", "impedance_functions_mode_education.jpg"), 
+       plot = impfunc_education_plot,
+       width = 16, 
+       height = 12, 
+       units = "cm", 
+       dpi = 300)
+
+knitr::include_graphics(paste0(diretorio_export_figures,
+                               "/impedance_functions_mode_education.jpg"))
 ```
 
 Now, we calculate the impedance value `f` for each population group (considering their education and transportation mode) when moving from a origin to a destination: 
@@ -1002,6 +1050,22 @@ The shares of each education-mode combination sum to one across TEER categories:
 pcd_categories_share %>% 
   group_by(PCD, Education, PwMode_label) %>% 
   summarise(total_share = sum(share_employed))
+```write.csv(job_education_matching, 
+          paste0("~/Documents/packages/accessibility-effect-employment/paper/RDC_output/Santos_released/", "job_education_matching.csv"), row.names=FALSE)
+For paper:
+
+```{r}
+job_education_matching <- pcd_employed_categories %>% 
+ filter(PCD %in% code) %>% 
+  group_by(PCD, Education, PwMode_label) %>% 
+  mutate(total_employed_pop = sum(employed_pop, na.rm = TRUE),
+         share_employed = employed_pop / total_employed_pop) %>% 
+  ungroup() %>% 
+  group_by(Education, TEER) %>% 
+  summarise(total_employed_pop = sum(employed_pop, na.rm = TRUE), .groups = "drop") %>% 
+  group_by(TEER) %>% 
+  mutate(share_employed = total_employed_pop / sum(total_employed_pop)) %>% 
+  ungroup()
 ```
 
 As we did before, we create an accessibility table that contains all information required to calculate accessibility: origin, destination, population segment, opportunity type, travel time, and impedance value, and the matching share of each segment for each opportunity type: 
@@ -1271,16 +1335,6 @@ The final step is to save the main intermediate and final tables so they can be 
 
 # Export tables
 
-Creating the directory:
-
-```{r directory-export}
-# Update the address to export the data, if necessary
-diretorio_export <- paste0(here(),"/data-raw/output/GTAH/CT/accessibility-measures-v3/") 
-
-if(!dir.exists(diretorio_export)){
-  dir.create(diretorio_export, recursive = TRUE)}
-```
-
 Export the original files for future consultations:
 ```{r export-original-files}
 # HT tables
@@ -1308,4 +1362,33 @@ write.csv(SA_mode_active_match,
           paste0(diretorio_export, "SA_mode_active_match.csv"), row.names=FALSE)
 write.csv(SA_mode_education_active_match, 
           paste0(diretorio_export, "SA_mode_education_active_match.csv"), row.names=FALSE)
+```
+
+Land use files: 
+
+```{r}
+skill_match_land_use <- data.frame(Education = c("University certificate or higher",
+                                        "College or apprenticeship certificate",
+                                        "High school or no certificate"),
+  TEER = c("Management or professional (0 - 1)",
+           "College or apprenticeship (2 - 3)",
+           "High school or short-term experience (4 - 5)"))
+
+land_use_by_education <- lf_education %>% 
+  group_by(CTUID, Education) %>% 
+  summarize(labour_force = sum(labour_force, na.rm=TRUE)) %>% 
+  left_join(skill_match_land_use, by = "Education") %>%
+  left_join(jobs_TEER, by = c("CTUID", "TEER"))
+
+write.csv(land_use_by_education, 
+          paste0(diretorio_export, "land_use_by_education.csv"), row.names=FALSE)
+
+write.csv(pcd_categories_share, 
+          paste0(diretorio_export, "pcd_categories_share.csv"), row.names=FALSE)
+
+write.csv(job_education_matching, 
+          paste0(diretorio_export, "job_education_matching.csv"), row.names=FALSE)
+
+write.csv(job_education_matching, 
+          paste0("~/Documents/packages/accessibility-effect-employment/paper/RDC_output/Santos_released/", "job_education_matching.csv"), row.names=FALSE)
 ```

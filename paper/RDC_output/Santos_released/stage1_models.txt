@@ -1,0 +1,166 @@
+==== Active Accessibility (1-stage) ===== 
+
+Call:
+svyglm(formula = as.formula(paste("MMSA_pp_Active ~ ", fs_rs_MMSA)), 
+    design = design_respondents)
+
+Survey design:
+svydesign(ids = ~1, data = respondents_filtered, weights = ~CompW1)
+
+Coefficients:
+                                                                    Estimate Std. Error  t value Pr(>|t|)    
+(Intercept)                                                        5.588e-02  4.353e-04  128.364  < 2e-16 ***
+Sf_MMSA_pp_Active                                                  8.406e-01  8.471e-03   99.234  < 2e-16 ***
+Sf_MMSA_pp_Car                                                    -1.938e-02  5.788e-04  -33.479  < 2e-16 ***
+Sf_MMSA_pp_Transit                                                -2.517e-02  1.639e-03  -15.356  < 2e-16 ***
+EducationCollege or apprenticeship certificate                    -1.595e-02  1.384e-04 -115.214  < 2e-16 ***
+EducationHigh school or no certificate                            -2.867e-02  1.781e-04 -160.981  < 2e-16 ***
+AGE                                                                8.590e-07  5.393e-06    0.159   0.8734    
+GenderWoman+                                                      -2.078e-05  1.328e-04   -0.157   0.8756    
+DisabilityYes                                                      7.310e-05  2.383e-04    0.307   0.7591    
+Temporary_or_refugeeYes                                           -1.075e-03  2.645e-04   -4.065 4.80e-05 ***
+Visible_minorityYes                                               -1.882e-03  1.440e-04  -13.072  < 2e-16 ***
+Single_parentYes                                                   1.415e-04  2.920e-04    0.485   0.6278    
+CFKID0T5                                                          -1.137e-04  1.831e-04   -0.621   0.5347    
+CFCNT_PP                                                          -4.235e-05  7.363e-05   -0.575   0.5652    
+Pop_centreMedium                                                   4.243e-03  4.225e-04   10.043  < 2e-16 ***
+Pop_centreSmall                                                    5.279e-03  5.884e-04    8.972  < 2e-16 ***
+Pop_centreRural                                                   -2.563e-04  5.006e-04   -0.512   0.6087    
+Pop_density                                                        4.483e-09  1.123e-09    3.993 6.53e-05 ***
+Tenu_labelRenter                                                  -3.966e-04  2.124e-04   -1.867   0.0619 .  
+DTYPE_labelRow house, duplex, or single-attached                   1.136e-03  2.064e-04    5.506 3.68e-08 ***
+DTYPE_labelLow-rise apartment                                      3.728e-03  3.438e-04   10.843  < 2e-16 ***
+DTYPE_labelHigh-rise apartment                                     3.538e-03  2.435e-04   14.527  < 2e-16 ***
+DTYPE_labelMobile/movable dwellings                               -2.858e-03  4.948e-03   -0.578   0.5635    
+Built_label2001 to 2010                                           -3.138e-03  2.781e-04  -11.285  < 2e-16 ***
+Built_label1991 to 2000                                           -2.497e-03  2.977e-04   -8.387  < 2e-16 ***
+Built_label1971 to 1990                                           -7.045e-03  2.657e-04  -26.513  < 2e-16 ***
+Built_label1961 to 1970                                           -8.856e-03  3.145e-04  -28.158  < 2e-16 ***
+Built_label1960 or older                                          -4.245e-03  3.117e-04  -13.621  < 2e-16 ***
+STIR                                                               2.773e-08  7.860e-08    0.353   0.7242    
+BEDNEED                                                           -9.018e-04  7.104e-05  -12.695  < 2e-16 ***
+Rpair_labelYes                                                     2.356e-04  3.043e-04    0.774   0.4387    
+Sf_MMSA_pp_Active:EducationCollege or apprenticeship certificate   1.131e-01  1.202e-02    9.409  < 2e-16 ***
+Sf_MMSA_pp_Active:EducationHigh school or no certificate           1.548e-01  8.578e-03   18.047  < 2e-16 ***
+EducationCollege or apprenticeship certificate:Sf_MMSA_pp_Car      2.337e-02  8.455e-04   27.646  < 2e-16 ***
+EducationHigh school or no certificate:Sf_MMSA_pp_Car              9.381e-03  1.398e-03    6.709 1.96e-11 ***
+EducationCollege or apprenticeship certificate:Sf_MMSA_pp_Transit -1.096e-02  2.684e-03   -4.081 4.48e-05 ***
+EducationHigh school or no certificate:Sf_MMSA_pp_Transit         -1.918e-01  5.954e-03  -32.218  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for gaussian family taken to be 0.001234247)
+
+Number of Fisher Scoring iterations: 2
+
+==== Transit Accessibility (1-stage) ===== 
+
+Call:
+svyglm(formula = as.formula(paste("MMSA_pp_Transit ~ ", fs_rs_MMSA)), 
+    design = design_respondents)
+
+Survey design:
+svydesign(ids = ~1, data = respondents_filtered, weights = ~CompW1)
+
+Coefficients:
+                                                                    Estimate Std. Error  t value Pr(>|t|)    
+(Intercept)                                                        1.476e-01  3.939e-04  374.608  < 2e-16 ***
+Sf_MMSA_pp_Active                                                 -6.196e-02  3.311e-03  -18.712  < 2e-16 ***
+Sf_MMSA_pp_Car                                                     1.647e-02  6.241e-04   26.385  < 2e-16 ***
+Sf_MMSA_pp_Transit                                                 9.092e-01  1.771e-03  513.459  < 2e-16 ***
+EducationCollege or apprenticeship certificate                    -3.720e-02  1.733e-04 -214.707  < 2e-16 ***
+EducationHigh school or no certificate                            -5.728e-02  1.570e-04 -364.849  < 2e-16 ***
+AGE                                                               -3.412e-05  4.588e-06   -7.436 1.04e-13 ***
+GenderWoman+                                                      -5.855e-05  1.210e-04   -0.484  0.62842    
+DisabilityYes                                                      6.386e-05  2.189e-04    0.292  0.77045    
+Temporary_or_refugeeYes                                           -4.082e-04  2.376e-04   -1.718  0.08582 .  
+Visible_minorityYes                                                4.342e-03  1.374e-04   31.593  < 2e-16 ***
+Single_parentYes                                                  -1.165e-03  2.566e-04   -4.540 5.63e-06 ***
+CFKID0T5                                                           4.976e-05  1.745e-04    0.285  0.77553    
+CFCNT_PP                                                          -1.195e-03  6.584e-05  -18.147  < 2e-16 ***
+Pop_centreMedium                                                  -1.990e-02  3.126e-04  -63.649  < 2e-16 ***
+Pop_centreSmall                                                   -2.357e-02  3.420e-04  -68.919  < 2e-16 ***
+Pop_centreRural                                                   -9.225e-03  3.870e-04  -23.833  < 2e-16 ***
+Pop_density                                                        1.144e-08  1.280e-09    8.941  < 2e-16 ***
+Tenu_labelRenter                                                   1.906e-05  2.013e-04    0.095  0.92458    
+DTYPE_labelRow house, duplex, or single-attached                   4.017e-03  1.679e-04   23.930  < 2e-16 ***
+DTYPE_labelLow-rise apartment                                      9.686e-03  3.248e-04   29.824  < 2e-16 ***
+DTYPE_labelHigh-rise apartment                                     1.884e-02  2.481e-04   75.926  < 2e-16 ***
+DTYPE_labelMobile/movable dwellings                               -6.780e-03  3.049e-03   -2.224  0.02618 *  
+Built_label2001 to 2010                                            2.861e-04  2.327e-04    1.229  0.21896    
+Built_label1991 to 2000                                            1.927e-03  2.434e-04    7.918 2.42e-15 ***
+Built_label1971 to 1990                                            4.331e-03  2.306e-04   18.778  < 2e-16 ***
+Built_label1961 to 1970                                            6.384e-03  2.898e-04   22.031  < 2e-16 ***
+Built_label1960 or older                                           9.871e-03  2.902e-04   34.016  < 2e-16 ***
+STIR                                                               1.387e-07  6.859e-08    2.022  0.04317 *  
+BEDNEED                                                            2.042e-04  6.248e-05    3.268  0.00108 ** 
+Rpair_labelYes                                                     7.317e-04  2.950e-04    2.481  0.01311 *  
+Sf_MMSA_pp_Active:EducationCollege or apprenticeship certificate   2.648e-02  4.323e-03    6.125 9.10e-10 ***
+Sf_MMSA_pp_Active:EducationHigh school or no certificate           6.582e-02  3.318e-03   19.838  < 2e-16 ***
+EducationCollege or apprenticeship certificate:Sf_MMSA_pp_Car      6.199e-03  8.685e-04    7.138 9.48e-13 ***
+EducationHigh school or no certificate:Sf_MMSA_pp_Car             -2.220e-04  8.009e-04   -0.277  0.78167    
+EducationCollege or apprenticeship certificate:Sf_MMSA_pp_Transit -1.008e-01  3.174e-03  -31.766  < 2e-16 ***
+EducationHigh school or no certificate:Sf_MMSA_pp_Transit         -9.425e-02  3.036e-03  -31.050  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for gaussian family taken to be 0.001029465)
+
+Number of Fisher Scoring iterations: 2
+
+==== Car Accessibility (1-stage) ===== 
+
+Call:
+svyglm(formula = as.formula(paste("MMSA_pp_Car ~ ", fs_rs_MMSA)), 
+    design = design_respondents)
+
+Survey design:
+svydesign(ids = ~1, data = respondents_filtered, weights = ~CompW1)
+
+Coefficients:
+                                                                    Estimate Std. Error  t value Pr(>|t|)    
+(Intercept)                                                        1.066e+00  1.050e-03 1015.440  < 2e-16 ***
+Sf_MMSA_pp_Active                                                 -1.359e-01  8.274e-03  -16.430  < 2e-16 ***
+Sf_MMSA_pp_Car                                                     8.732e-01  1.745e-03  500.414  < 2e-16 ***
+Sf_MMSA_pp_Transit                                                 1.947e-01  4.422e-03   44.030  < 2e-16 ***
+EducationCollege or apprenticeship certificate                    -1.625e-01  5.053e-04 -321.642  < 2e-16 ***
+EducationHigh school or no certificate                            -2.583e-01  4.934e-04 -523.452  < 2e-16 ***
+AGE                                                                9.192e-05  1.215e-05    7.566 3.87e-14 ***
+GenderWoman+                                                      -8.124e-04  3.160e-04   -2.571  0.01015 *  
+DisabilityYes                                                     -3.078e-03  5.731e-04   -5.371 7.85e-08 ***
+Temporary_or_refugeeYes                                            1.314e-03  6.102e-04    2.154  0.03126 *  
+Visible_minorityYes                                                1.572e-02  3.395e-04   46.292  < 2e-16 ***
+Single_parentYes                                                  -3.056e-03  6.656e-04   -4.591 4.40e-06 ***
+CFKID0T5                                                          -1.884e-03  4.500e-04   -4.186 2.85e-05 ***
+CFCNT_PP                                                          -5.209e-04  1.702e-04   -3.060  0.00221 ** 
+Pop_centreMedium                                                  -4.463e-02  1.412e-03  -31.619  < 2e-16 ***
+Pop_centreSmall                                                   -1.047e-01  1.850e-03  -56.589  < 2e-16 ***
+Pop_centreRural                                                   -7.453e-02  1.874e-03  -39.778  < 2e-16 ***
+Pop_density                                                        1.341e-08  1.032e-09   12.997  < 2e-16 ***
+Tenu_labelRenter                                                  -6.883e-04  5.489e-04   -1.254  0.20980    
+DTYPE_labelRow house, duplex, or single-attached                   1.391e-03  4.334e-04    3.210  0.00133 ** 
+DTYPE_labelLow-rise apartment                                      1.111e-02  7.539e-04   14.734  < 2e-16 ***
+DTYPE_labelHigh-rise apartment                                     1.628e-02  6.380e-04   25.510  < 2e-16 ***
+DTYPE_labelMobile/movable dwellings                               -4.823e-02  9.788e-03   -4.927 8.35e-07 ***
+Built_label2001 to 2010                                           -1.992e-03  6.823e-04   -2.919  0.00351 ** 
+Built_label1991 to 2000                                            2.241e-03  6.869e-04    3.262  0.00111 ** 
+Built_label1971 to 1990                                            8.352e-03  6.488e-04   12.874  < 2e-16 ***
+Built_label1961 to 1970                                            1.520e-02  7.765e-04   19.579  < 2e-16 ***
+Built_label1960 or older                                           9.193e-03  7.872e-04   11.678  < 2e-16 ***
+STIR                                                               6.616e-08  1.920e-07    0.344  0.73047    
+BEDNEED                                                            2.223e-03  1.616e-04   13.758  < 2e-16 ***
+Rpair_labelYes                                                     9.135e-04  7.146e-04    1.278  0.20116    
+Sf_MMSA_pp_Active:EducationCollege or apprenticeship certificate   8.146e-02  1.193e-02    6.831 8.44e-12 ***
+Sf_MMSA_pp_Active:EducationHigh school or no certificate           1.320e-01  8.284e-03   15.939  < 2e-16 ***
+EducationCollege or apprenticeship certificate:Sf_MMSA_pp_Car      2.208e-02  2.622e-03    8.420  < 2e-16 ***
+EducationHigh school or no certificate:Sf_MMSA_pp_Car              2.661e-02  2.651e-03   10.037  < 2e-16 ***
+EducationCollege or apprenticeship certificate:Sf_MMSA_pp_Transit -7.048e-02  9.155e-03   -7.698 1.39e-14 ***
+EducationHigh school or no certificate:Sf_MMSA_pp_Transit         -5.771e-02  9.658e-03   -5.975 2.30e-09 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for gaussian family taken to be 0.007057196)
+
+Number of Fisher Scoring iterations: 2
+
+

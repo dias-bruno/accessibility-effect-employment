@@ -1,0 +1,1731 @@
+\documentclass[preprint, 3p,
+authoryear]{elsarticle} %review=doublespace preprint=single 5p=2 column
+%%% Begin My package additions %%%%%%%%%%%%%%%%%%%
+
+\usepackage[hyphens]{url}
+
+  \journal{An awesome journal} % Sets Journal name
+
+\usepackage{graphicx}
+%%%%%%%%%%%%%%%% end my additions to header
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,amsmath}
+% TODO: Currently lineno needs to be loaded after amsmath because of conflict
+% https://github.com/latex-lineno/lineno/issues/5
+\usepackage{lineno} % add
+\usepackage{ifxetex,ifluatex}
+\usepackage{fixltx2e} % provides \textsubscript
+% use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[utf8]{inputenc}
+\else % if luatex or xelatex
+  \usepackage{fontspec}
+  \ifxetex
+    \usepackage{xltxtra,xunicode}
+  \fi
+  \defaultfontfeatures{Mapping=tex-text,Scale=MatchLowercase}
+  \newcommand{\euro}{€}
+\fi
+% use microtype if available
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\usepackage[]{natbib}
+\bibliographystyle{elsarticle-harv}
+
+\ifxetex
+  \usepackage[setpagesize=false, % page size defined by xetex
+              unicode=false, % unicode breaks when used with xetex
+              xetex]{hyperref}
+\else
+  \usepackage[unicode=true]{hyperref}
+\fi
+\hypersetup{breaklinks=true,
+            bookmarks=true,
+            pdfauthor={},
+            pdftitle={Multimodal and employment matching accessibility and its effect on employment outcomes},
+            colorlinks=false,
+            urlcolor=blue,
+            linkcolor=magenta,
+            pdfborder={0 0 0}}
+
+\setcounter{secnumdepth}{5}
+% Pandoc toggle for numbering sections (defaults to be off)
+
+
+% tightlist command for lists without linebreak
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{float}
+\usepackage{colortbl}
+\usepackage{pdflscape}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{threeparttable}
+\usepackage{threeparttablex}
+\usepackage[normalem]{ulem}
+\usepackage{makecell}
+\usepackage{xcolor}
+
+
+
+\begin{document}
+
+
+\begin{frontmatter}
+
+  \title{Multimodal and employment matching accessibility and its effect
+on employment outcomes}
+    \author[Some Institute of Technology]{Alice Anonymous%
+  \corref{cor1}%
+  \fnref{1}}
+   \ead{alice@example.com} 
+    \author[Another University]{Bob Security%
+  %
+  }
+   \ead{bob@example.com} 
+    \author[Another University]{Cat Memes%
+  %
+  \fnref{2}}
+   \ead{cat@example.com} 
+    \author[Some Institute of Technology]{Derek Zoolander%
+  %
+  \fnref{2}}
+   \ead{derek@example.com} 
+      \affiliation[Some Institute of Technology]{
+    organization={Big Wig University},addressline={1 main
+street},city={Gotham},postcode={123456},state={State},country={United
+States},}
+    \affiliation[Another University]{
+    organization={Department},addressline={A street
+29},city={Manchester,},postcode={2054 NX},country={The Netherlands},}
+    \cortext[cor1]{Corresponding author}
+    \fntext[1]{This is the first author footnote.}
+    \fntext[2]{Another author footnote.}
+  
+  \begin{abstract}
+  This is the abstract. It consists of two paragraphs.
+  \end{abstract}
+    \begin{keyword}
+    keyword1 \sep 
+    keyword2
+  \end{keyword}
+  
+ \end{frontmatter}
+
+\section{Introduction}\label{introduction}
+
+Accessibility, the ease of reaching spatially distributed opportunities
+and destinations \citep{páez2012}, is one of the main outcomes of urban
+development. Providing people with sufficient access to opportunities is
+one of the ways in which transportation can promote a dignified life
+\citep{karner2020, dossantos2026dig}. Therefore, researchers and
+transportation planners increasingly agree that the goal of transport
+policy should be to improve accessibility
+\citep{el-geneidy2022, boisjoly2017}, in contrast with traditional
+planning approaches that have prioritized mobility, favouring private
+automobile use and higher speeds as solutions to congestion and long
+commutes.
+
+Transportation poverty emerges when socially and economically
+disadvantaged populations are prevented from accessing essential
+services, employment, and other activities because of failures in the
+transportation and land use systems \citep{lucas2019, luz2022}. Since
+accessibility is a product of both the performance of the transportation
+system and land use patterns \citep{wee2011, geurs2004}, particularly
+the spatial distribution of the population and of opportunities, it is
+often used to represent the interaction between these two systems in
+studies of transport poverty. Following this concept, the lack of
+accessibility should be associated with worse individual outcomes,
+including employment outcomes, such as lower employment rates, lower
+income, and longer commutes, an idea that goes back to the spatial
+mismatch hypothesis \citep{kain1968}. For this reason, scholars argue
+that studies explicitly linking accessibility levels with the experience
+of accessibility are necessary to support the use of accessibility in
+transportation planning and policy.
+
+Overall, studies linking accessibility to employment outcomes have
+produced mixed results. Some show positive associations with employment
+status \citep{kawabata2003, matas2010, bastiaanssen2025}, income
+\citep{haddad2017, pons2015}, and commute duration
+\citep{levinson1998, kawabata2007, cui2019}, while others show weak or
+no associations \citep[ = RECHECK BECAUSE I'M NOT
+SURE]{hu2017, merlin2017}. These studies generally follow one of two
+approaches. The first and more common, assumes that people in the labour
+force are equally attracted to all types of employment
+\citep{verduzco-torres}. The second considers job matching, but
+restricts people with different skill levels to job opportunities that
+strictly match their education, without access to other types of
+opportunities \citep{pan2020, sharifiasl2023, vanlent2025}. It is true
+that jobs do not attract the labour force in exactly the same way, and
+that employment requirements filter the workers who can access these
+opportunities. However, the labour market is more complex and people who
+do not meet all the formal requirements, or who are overqualified, can
+also take a job, as a phenomena known as underqualification and
+overqualification. Based on this, we argue that to properly include job
+matching in accessibility measures, researchers should \emph{weight}
+workers' skills and job requirements instead of preventing people with
+different skills from interacting with opportunities.
+
+This study addresses the following research question: how is
+accessibility associated with employment outcomes when job--education
+matching is properly weighted? To answer this question, we first propose
+the Matching Multimodal Spatial Availability (MMSA), a new measure of
+accessibility that expand the expand the family of spatial availability
+measure of \citet{soukhov2023} and \citet{soukhov2024}, to capture
+access to different types of opportunities among workers with distinct
+educational levels while also accounting for multiple modes of
+transportation. Then, we connect these MMSA indicators with employment
+outcomes to investigate how accessibility is associated with employment
+status, and we evaluate whether higher accessibility is associated with
+higher employment income and shorter commutes. To address potential
+endogeneity, we use instrumental variables based on spatial filters
+\citep{legallo2013, dossantos2026}. To develop this study we used the
+individual-level microdata of the 2021 Canadian Census, classifying the
+labour force by educational attainment and by the mode of transportation
+used to commute to work, and classifying workplaces by the Training,
+Education, Experience and Responsibilities (TEER) categories of the 2021
+National Occupational Classification (NOC).
+
+After this introduction, the paper is structured as follows. Section 2
+provides a brief literature review on how job accessibility measures are
+usually operationalized and on the relationships identified between
+these measures and employment outcomes. Section 3 presents the materials
+and methods, covering the study area and data sources, the matching
+multimodal spatial availability measure used to calculate job
+accessibility, and how we modelled the relationship between
+accessibility and employment outcomes. Section 4 presents and discusses
+the results. Section 5 critically analyzes the study and presents its
+limitations. Finally, Section 6 concludes with final considerations.
+
+\section{Literature review}\label{literature-review}
+
+\subsection{Job accessibility
+measures}\label{job-accessibility-measures}
+
+\citet{geurs2004} defined accessibility as \emph{``the extent to which
+land-use and transport systems enable (groups of) individuals to reach
+activities or destinations by means of a (combination of) transport
+mode(s)''}. Later work added that this access occurs ``at various times
+of the day'' to explicitly add the a temporal dimension {[}CITE{]}. More
+recently, \citet{geurs2026} updated the definition to include digital
+communication systems as a fifth component, recognizing that individuals
+can participate in activities and reach destinations online, through
+transport modes, or both, in hybrid physical-virtual spaces.
+
+Studies in urban planning and geography typically use location-based
+measures to represent accessibility {[}{[}CITAR RAFA{]};
+\citet{geurs2004}{]}, because these measures are flexible, easy to
+interpret, while approximating to the conceptual definition of
+accessibility \citep{verduzco-torres}. The most common are based on the
+gravity model of \citet{hansen1959}, which treats accessibility as a
+characteristic of a location and assumes that everyone living there has
+equal access to spatially distributed opportunities. Hansen considered
+the number of opportunities a person can reach to be proportional to the
+sum of opportunities at each destination, discounted by the travel cost
+to reach it. Despite its advantages, this measure does not account for
+competition on the demand side. Competition should be considered for
+opportunities such as jobs, since each position can be filled by only
+one worker \citep{pan2020, morris1979} and for presenting a better
+relationship to with employment outcomes {[}CITE ANNA-MATAS{]}.
+
+Several approaches to account for demand-side competition have been
+proposed, of which \citet{shen1998} is perhaps the best known.
+\citet{Shen1998} refined the Hansen-type measure by accounting for
+competition among low-wage workers commuting by car and public transit
+in the Boston metropolitan area, USA. When formulating his measure, Shen
+recognized that demand is not uniformly distributed across space and
+that some opportunities, such as jobs, have limited capacity. The
+measure allows accessibility to be compared across modes, because it
+computes accessibility for groups travelling by different modes while
+accounting for their competition for jobs. In addition, the
+population-weighted average of his accessibility scores equals the ratio
+of the total number of opportunities to the total number of people
+seeking them.
+
+However, most employment accessibility measures assume the unrealistic
+condition that workers' education, skills and experience match all
+available jobs \citep{cheng2013, pan2020}. Even when competition is
+included, workers are generally assumed to be equally attracted to all
+types of employment \citep{verduzco-torres}. \citet{cervero1995} found
+that incorporating occupational matching strongly affects employment
+accessibility results, and other studies have shown that accessibility
+depends not only on spatial proximity but also on the match between the
+labour force and job opportunities \citep{cheng2013}.
+
+\subsubsection{Supply and demand}\label{supply-and-demand}
+
+Our review of the literature suggests that, when location-based measures
+are used to evaluate the availability of jobs, supply (opportunities)
+and demand (population) can be treated in three ways: (i) general, (ii)
+restricted or (iii) segmented. The general case, which is the most
+common, does not categorize either supply or demand: all jobs in the
+study area are available to the whole demand, treated as a single group.
+For instance, all employment opportunities are distributed to the entire
+labour force \citep[e.g.,][]{allen2019, dipaolo2017}.
+
+In the restricted case, only one category of supply and one target group
+are considered, and the remaining supply and demand are excluded. For
+instance, \citet{shen1998} distributed low-wage jobs only to low-wage
+workers, and \citet{shen2001} distributed job openings suitable for
+less-educated workers only to less-educated unemployed job seekers, both
+in the Boston metropolitan area. In a study of Boston, San Francisco and
+Los Angeles, \citet{kawabata2003} distributed only low-skilled job
+openings to low-skilled unemployed job seekers. Although this approach
+targets specific opportunities and populations, it provides no
+information on how the excluded jobs and groups affect the accessibility
+of the group under analysis.
+
+In the segmented case, supply and demand are divided into categories so
+that the skills of the population match the job categories. Jobs may be
+split by requirement level, and the population by skill level or
+socio-economic group, so that jobs are distributed only to workers whose
+skills match each job's requirements. In the Paris region,
+\citet{korsu2010} restricted their analysis to low-skilled jobs and
+workers but segmented both into two socio-professional catThe main
+objective of this study was to propose a model-based methodology to
+define equity standards for transportation planning, based on the
+relationship between objective job accessibility, people's perceived
+accessibility, and an employment outcome. The study area covers
+municipalities around the cities of Toronto and Hamilton, in southern
+Ontario, Canada. To this end, we used data from the 2021 Census of
+Population and the recently released National Survey on Transport
+Poverty \citep{tiznado-aitken}, combining (place-based) objective
+accessibility measures with variables at the individual level.
+
+Our approach is distinguished from other studies by translating
+estimated associations between objective accessibility, perceived
+accessibility, and an employment outcome into planning thresholds and by
+proposing thresholds based on objective accessibility calculated from
+spatial land-use and transport data and validating them against how
+accessibility is actually experienced by residents. Although the
+proposed standards are presented at the neighbourhood level, they
+indirectly also incorporate individual-level characteristics, since
+these standards are obtained from individuals' self-reported perceptions
+and outcomes in the NSTP. In this way, these thresholds can assist
+policymakers in interpreting how different levels of objective
+accessibility are associated with residents' perceived ability to reach
+employment opportunities under existing social and spatial constraints.
+This increases the potential for government adoption and enhances the
+comprehensibility and relevance of such standards for community members
+and those experiencing unequal accessibility. Furthermore, identifying
+sufficient job accessibility levels can help assess and highlight areas
+at higher risk of transport poverty, particularly those with a higher
+presence of transport-disadvantaged populations.
+
+Objective accessibility models were created using multimodal spatial
+availability per person, considering walking and cycling (later combined
+as active transportation), public transit, and private vehicles.
+
+Both models were statistically significant overall (Wald F-tests, p
+\textless{} 0.001). In the perceived accessibility model, the public
+transit accessibility estimates are consistent with our hypothesized
+relationship, with a one-standard-deviation increase in transit
+accessibility (about 0.09 jobs per transit user) associated with 25\%
+higher odds of being in a more positive response category (p \textless{}
+0.05). For active travellers, the combined association is close to null
+in both models.
+
+Using the perception-based model and for the public transit mode, we
+suggest equity standards based on the accessibility threshold that
+results in a higher likelihood of positive perceptions for people from
+transport-disadvantaged groups. We suggest three equity standards: a
+conservative standard (0.18 jobs reached by public transit per transit
+user), an intermediate standard (0.27), and a progressive standard
+(0.36).
+
+Our results show that most of the study area falls short of the proposed
+equity standards, regardless of their category (conservative,
+intermediate, or progressive). About 72\% of the study area population
+and 62\% of the low-income population live in areas with transit
+accessibility below the conservative standard, while 93\% of the general
+population and 89\% of the low-income population live in areas below the
+intermediate standard, and almost the entire study area population lives
+below the progressive standard.
+
+Finally, we believe our study contributes to the ongoing discussion of
+equity in transportation, and that equity standards based on, or
+inspired by, our methodology can serve as a model-based starting point
+for debate among residents and other stakeholders within a participatory
+and democratic process to collectively define the most appropriate
+standard.egories: blue-collar, and clerical, sales and domestic.
+\citet{matas2010} segmented jobs into five education levels and assigned
+them to women in Barcelona and Madrid with the corresponding level of
+education. In Rio de Janeiro, Brazil, \citet{pereira2019} segmented
+formal jobs into three education levels and matched them to residents
+according to household income. More recently, \citet{bastiaanssen2025}
+segmented jobs by education level and computed Hansen-type accessibility
+for the entire working-age population of the Netherlands, also segmented
+by education.
+
+\subsubsection{Transportation mode}\label{transportation-mode}
+
+Similarly, transportation mode can be treated in three ways: single,
+separate or joint. In the single case, accessibility is computed for one
+mode, such as public transit in \citet{matas2010}, or for several modes
+merged into a composite, such as walking and public transit in
+\citet{pereira2019}, or cycling and public transit in
+\citet{bastiaanssen2025}. In the separate case, more than one mode is
+considered, but accessibility for each mode is computed on its own; in
+\citet{korsu2010}, for example, each worker is assigned car or public
+transit travel times depending on car availability. In the joint case,
+the demand from all modes competes for, or is allocated to, the same
+supply in a single calculation, as in \citet{shen1998}, \citet{shen2001}
+and \citet{kawabata2003}, all of which consider car and public transit.
+In the studies we reviewed, the joint case appears only in competitive
+measures.
+
+\subsubsection{Integration of supply, demand and
+mode}\label{integration-of-supply-demand-and-mode}
+
+The way supply, demand and transportation modes interact defines the
+degree of integration of an accessibility measure. When competition is
+not considered, the analysis is independent. Each population group
+counts the jobs it can reach by each mode, and neither groups nor modes
+affect one another. When competition is considered, integration has so
+far been only partial, because competition takes place across modes or
+across demand groups, but not across segmented demand and modes
+together. In \citet{shen1998}, \citet{shen2001} and
+\citet{kawabata2003}, for instance, car and public transit users compete
+for the same jobs. However, supply and demand are restricted to a single
+group in these studies, so competition occurs only between modes.
+
+Few studies have combined competition with both job matching and
+multiple modes. For Greater Houston, USA, \citet{pan2020} segmented jobs
+into white-collar and blue-collar positions and matched them to
+unemployed job seekers. Job seekers with an associate degree or higher
+were matched to white-collar jobs, while those with a high-school
+education or less, or living in poverty, were matched to blue-collar
+jobs. Adapting Shen's measure, the authors let job seekers travelling by
+car, drive-to-transit and walk-to-transit compete for the matched jobs.
+For Dallas-Fort Worth, USA, \citet{sharifiasl2023} also segmented jobs
+into blue-collar and white-collar positions. They divided workers into
+low-skilled (high school or less) and high-skilled (associate degree or
+higher) groups while also splitting each group by car and transit use,
+and computed Shen-type accessibility with competition between modes
+within each job type. For the Netherlands, \citet{vanlent2025} segmented
+supply into over 30 categories of occupation and education and assigned
+synthetic workers (agents) to the same categories through one-to-one
+matching. They computed a Hansen version, not including competition, an
+a Shen-type version in which car, public transport and bicycle users
+compete for the matched jobs. \citet{vanlent2025} also presents the
+innovation of including decay functions that vary by the number of
+teleworking days as a way to include the digital component of
+accessibility proposed by \citet{geurs2026}.
+
+Despite these advances, integration remains partial in all three
+studies. Job matching is treated as exclusive, meaning that jobs of a
+given type are available only to the workers deemed qualified for them.
+As a result, each job-worker segment behaves as a separate labour
+market, and competition, when is present, occurs only between modes
+within a segment. In practice, however, matching reflects a tendency
+rather than a rule. Workers often hold jobs that require more or less
+education than they have \citep{dipaolo2017}. In our study area, for
+example, approximately 45\% of jobs are held by workers whose education
+level differs from the level the position typically requires (calculated
+from the 2021 Census of Population). Job search and hiring depend on
+many factors besides formal qualifications, including experience, skills
+acquired on the job, social networks and local labour market conditions.
+Exclusive matching therefore ignores that workers outside a segment may
+compete for the same jobs, and that workers in a segment may hold jobs
+outside their best-matching category.
+
+We therefore argue that two simplifications should be avoided when
+measuring job accessibility. The first, which scholars have increasingly
+tried to overcome, is assuming that all jobs are equally available to
+all workers. The second, not recognized in any of the studies we
+reviewed, is restricting each job to the workers formally qualified for
+it. Building on \citet{shen1998}, we argue that opportunities are
+located where demand varies not only in size but also in composition,
+since the workers who could fill a given job differ in their skills and
+travel by different modes. Accessibility to a job therefore depends on
+the size of the demand that can reach its location, on how much of that
+demand matches the job's requirements, and on the modes through which
+that demand travels. To better approximate the accessibility that
+individuals actually experience, we weight the population of each
+education and mode segment by the observed share of its workers holding
+each type of job, and let all segments and modes compete jointly for
+every job of that type in a single, singly constrained calculation.
+
+\subsection{Job accessibility effect on employment
+outcomes}\label{job-accessibility-effect-on-employment-outcomes}
+
+Since Kain \citeyearpar{kain1968} proposed the spatial mismatch
+hypothesis, which states that disadvantaged populations living in
+inner-city neighbourhoods have lower access to regional jobs, empirical
+studies have produced conflicting evidence on whether higher job
+accessibility is associated with better employment outcomes
+\citep{hu2015}. Kawabata (2003) found that higher transit accessibility
+to job opportunities is associated with a higher likelihood of being
+employed and of working 30 hours or more per week for workers without
+cars in San Francisco and Los Angeles. Jin and Paulsen
+\citeyearpar{jin2018} found that increases in job accessibility were
+associated with lower unemployment rates in the Chicago metropolitan
+area between 2000 and 2010. Similarly, Duarte et al.
+\citeyearpar{duarte2023} found that job accessibility had a positive
+effect on the probability of being employed in the São Paulo
+metropolitan region and, for women specifically, was associated with
+higher labour market participation and lower job informality. Other
+studies, however, found no or contrating relationship.
+\citet{delmelle2021} found that neighbourhood employment rates were not
+associated with car accessibility, even when comparing populations of
+different income groups in the Charlotte metropolitan area, North
+Carolina, USA. Similarly, \citet{bania2008}, in a study of women leaving
+welfare in Ohio, USA, found that job accessibility had no significant
+effect on employment status, earnings, hourly wages, or weekly hours
+worked. \citet{dossantos2026} found that higher active accessibility (a
+composite of walking and cycling) was associated with a higher
+probability of declining a job offer because of transportation-related
+reasons among residents of the Greater Toronto and Hamilton Area (GTAH).
+However, this negative effect was almost entirely annulled among active
+travellers.
+
+Part of this inconsistency may arise from the diversity of accessibility
+measures used and the absence of a standardized methodology to
+calculating accessibility, as well as from differences in the effect of
+accessibility across population groups. \citet{hu2017} analyzed six
+household income groups in the Los Angeles metropolitan area, using a
+Shen-type accessibility to the jobs suitable to each income group. The
+author found that job accessibility increased the probability of
+employment for middle- and low-income groups but had no effect on the
+lowest-income group. Greater job accessibility was also associated with
+shorter commuting distances for all groups except the lowest-income
+group. Studies that specifically examine the effect of accessibility
+across education groups have also produced mixed results. In a study of
+Los Angeles, \citet{merlin2017} found that both the statistical
+significance and the size of the effect of accessibility increase with
+educational attainment, and that this effect is stronger for
+accessibility measures that account for competition. The authors argue
+that the weaker effect for less-educated groups may arise from aspatial
+barriers, such as labour market readiness and limited social networks,
+that outweigh the effects of job accessibility. In contrast,
+\citet{bastiaanssen2025} combined a public transport-and-bicycle
+accessibility measure with micro data on the full working-age population
+of the Netherlands, segmented by education level, to evaluate the effect
+of accessibility on employment probability. They found that
+less-educated groups tend to have lower accessibility, because jobs for
+less-educated workers are more often located outside city centres,
+whereas jobs for more highly educated workers tend to be concentrated in
+and around them. Accessibility was positively and significantly
+associated with employment probability for all education groups,
+particularly for low-educated individuals. Similarly, \citet{matas2010},
+in a study of female residents of Barcelona and Madrid, found that
+higher accessibility is associated with higher employment probability,
+and that the intensity of this effect tends to decrease with educational
+attainment.
+
+These previous studies show that the effect of accessibility on
+employment outcomes remains unclear, especially when jobs are matched to
+workers and workers from different education groups and transportation
+modes can compete for jobs across segments. This study addresses this
+gap by examining how the proposed measure is associated with employment
+status, employment income and commute duration across education groups
+and commuting modes.
+
+\section{Materials and methods}\label{materials-and-methods}
+
+\subsection{Study area and data
+sources}\label{study-area-and-data-sources}
+
+Our study area is the Greater Toronto and Hamilton Area (GTHA), in
+Ontario, Canada. It refers to the Census Divisions of Toronto and to the
+municipalities of Durham (subdivisions within the Toronto Census
+Metropolitan Area), Halton, Hamilton, Peel and York (Figure
+\ref{fig:study-area-map}). The study area covers approximately 7,300
+km\(^2\) and is home to more than 7.2 million people
+\citep{statisticscanada2023}. The 2021 Canadian Census is our primary
+data source and we use it both to calculate accessibility and to obtain
+individual-level socio-economic variables and employment outcomes.
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.5\linewidth]{figures/study_area_census} 
+
+}
+
+\caption{Map of the study area (we classified population density using quintile breaks).}\label{fig:study-area-map}
+\end{figure}
+
+\subsection{Matching Multimodal Spatial
+Availaibility}\label{matching-multimodal-spatial-availaibility}
+
+\subsubsection{Labour force, job opportunities and estimated travel
+time}\label{labour-force-job-opportunities-and-estimated-travel-time}
+
+We used Census Tracts (CTs) as the spatial units of analysis. All
+boundary files were obtained from Statistics Canada's standardized
+geographic files using the \{cancensus\} R package \citep{cancensus}.
+From the Census microdata, we estimated the labour force (as defined by
+the Census) in each CT by highest level of education and commuting mode.
+We grouped education into ``High school or no certificate''; ``College
+or apprenticeship certificate'', which covers postsecondary certificates
+and diplomas below the university level; and ``University certificate or
+higher''. We also grouped commuting modes into walking, cycling, private
+vehicle (car, truck or van, as driver or passenger, and motorcycle or
+scooter) and public transit (bus, subway, light rail, streetcar,
+commuter train and passenger ferry). People without a commute were
+classified as ``Other or non-commuter'', which includes those who worked
+from home or had no fixed workplace, as well as unemployed people. Then,
+we redistributed ``Other and non-commuters'' across commuting modes in
+proportion to the mode shares of each education level in their CT.
+
+Job opportunities were counted by CT using each worker's reported place
+of work and were classified by the Training, Education, Experience and
+Responsibilities (TEER) categories of the 2021 National Occupational
+Classification (NOC). We categorized jobs into ``Management and
+professional'' (TEER 0 and 1), to refer to management and professional
+occupations that usually require a university degree or experience and
+expertise from a related occupation; ``College or apprenticeship'' (TEER
+2 and 3), which usually require a postsecondary program or
+apprenticeship training; and into ``High school or short-term
+experience'' (TEER 4 and 5), referring to jobs which usually require
+secondary school or a short work demonstration, with no formal
+educational requirement. Figure \ref{fig:land_use} presents the spatial
+distribution of the labour force by education level and of jobs by TEER
+category divided by the area of each CT.
+
+\begin{figure}
+\includegraphics[width=1\linewidth]{figures/density_jobs_pop_education_cut} \caption{Density of the labour force by highest education level and of jobs by TEER category.}\label{fig:land_use}
+\end{figure}
+
+Table \ref{tab:job-education-matching} shows the distribution of the
+employed population, including remote workers, by highest level of
+education and by the TEER category of their jobs in the study area. We
+omitted the modes of transportation to make the job matching easier to
+visualize. The table highlights the importance of letting workers
+compete for jobs that do not fully match their education, reinforcing
+the idea that job matching should be treated as a weighted tendency and
+not as an exclusion criterion when workers compete for jobs. Most jobs
+that require only high school and short-term experience (53.7\%) are
+held by the least-educated group. However, 25.2\% of these jobs are held
+by workers wit a university degree or higher, and 21.1\% by workers with
+a college certificate or similar. Only about 36\% of the jobs for
+college andh apprenticeship workers are held by workers with this
+education level, the lowest matching share between education and job
+categories, and almost the same share as university-educated workers
+(35.2\%). Around 75\% of management and professional positions are held
+by workers with a university degree or higher, but workers with a high
+school diploma or less also hold a share of these jobs (11.4\%).
+
+The table shows two phenomena in the labour market of the study area.
+The first is underqualification, with 28.8\% of college and
+apprenticeship positions and 24.6\% of management and professional
+positions held by workers with lower education levels. The second is
+overqualification, with 46.3\% of high school and short-term experience
+jobs and 35.2\% of college jobs held by workers with higher education
+levels.
+
+\begin{table}[!h]
+\centering
+\caption{\label{tab:unnamed-chunk-1}\label{tab:job_education_matching}Employed population by highest level of education and Training, Education, Experience and Responsibilities (TEER) job category.}
+\centering
+\fontsize{8}{10}\selectfont
+\begin{tabular}[t]{>{\raggedright\arraybackslash}p{6cm}>{\centering\arraybackslash}p{3cm}>{\centering\arraybackslash}p{3cm}>{\centering\arraybackslash}p{3cm}}
+\toprule
+\multicolumn{1}{c}{ } & \multicolumn{3}{c}{TEER category} \\
+\cmidrule(l{3pt}r{3pt}){2-4}
+Highest level of education & High school or short-term experience & College or apprenticeship & Management or professional\\
+\midrule
+High school or no certificate & 686,280 (53.7\%) & 389,615 (28.8\%) & 171,135 (11.4\%)\\
+College or apprenticeship certificate & 269,905 (21.1\%) & 487,525 (36.0\%) & 197,995 (13.2\%)\\
+University certificate or higher & 322,415 (25.2\%) & 477,160 (35.2\%) & 1,128,770 (75.4\%)\\
+\bottomrule
+\multicolumn{4}{l}{\rule{0pt}{1em}\textit{Note:}}\\
+\multicolumn{4}{l}{\rule{0pt}{1em}Number of employed workers and share of each education level within each TEER category.}\\
+\end{tabular}
+\end{table}
+
+Travel times between CTs were taken from \citet{DosSantos2026}, who
+estimated them with the \{r5r\} \texttt{R} package \citep{pereira2021a}.
+Their routing combined an OpenStreetMap street network, General Transit
+Feed Specification (GTFS) data from the Canadian Public Transit Network
+Database \citep{statisticscanada} and Digital Elevation Models from the
+Canadian Digital Surface Model (CDSM). Following \citet{soukhov2024a},
+\citet{verma2025} and \citet{dossantos2026}, we represented travel
+impedance with probability density functions (PDFs) calibrated on
+observed commute durations. For each combination of commuting mode,
+education level and municipality, we fitted uniform, negative
+exponential, gamma, normal and lognormal distributions with the
+\{fitdistrplus\} R package \citep{delignette2015fitdistrplus} and kept
+the one with the lowest Akaike Information Criterion (AIC)
+\citep{akaike1974}. Figure \ref{fig:impedance_functions} shows the
+calibrated impedance functions used to calculate accessibility.
+
+\begin{figure}
+
+{\centering \includegraphics[width=0.75\linewidth]{figures/impedance_functions_mode_education} 
+
+}
+
+\caption{Impedance functions calibrated by each category of education level and transportation mode in each municipality of the Study area.}\label{fig:impedance_functions}
+\end{figure}
+
+\subsubsection{Creating the measure}\label{creating-the-measure}
+
+We expanded the multimodal spatial availability measure of
+\citet{soukhov2024} to account for job matching between education levels
+and occupation types. The multimodal spatial availability measure is a
+singly constrained accessibility indicator that accounts for competition
+and for multiple modes \citep{soukhov2023, soukhov2025}. It allocates
+the opportunities at each destination to origins and modes in proportion
+to their population and to the impedance of travelling between them. As
+a result, the accessible jobs summed across all origins equal the total
+number of jobs in the region, and the scores can be interpreted directly
+as numbers of jobs.
+
+Spatial availability for origin \(i\) and mode \(m\) is given by
+Equation \ref{eq:spatial-availability-multimodal}:
+
+\begin{equation}
+\label{eq:spatial-availability-multimodal}
+V^{m}_{i} = \sum_{j=1}^{J} O_{j} \, \frac{F^{p,m}_{i} \, F^{c,m}_{ij}}{\sum_{m=1}^{M} \sum_{i=1}^{N} F^{p,m}_{i} \, F^{c,m}_{ij}}
+\end{equation}
+
+where \(O_{j}\) is the number of opportunities at destination \(j\).
+\(F^{p,m}_{i} = \frac{P^{m}_{i}}{\sum_{m=1}^{M} \sum_{i=1}^{N} P^{m}_{i}}\)
+is the share of the competing labour force located at origin \(i\) and
+using mode \(m\).
+\(F^{c,m}_{ij} = \frac{f^{m}(c_{ij})}{\sum_{m=1}^{M} \sum_{i=1}^{N} f^{m}(c_{ij})}\)
+is the share of the travel impedance to destination \(j\) that
+corresponds to origin \(i\) and mode \(m\), where \(f^{m}\) is the
+impedance function of mode \(m\) applied to the travel cost \(c_{ij}\).
+
+To incorporate job matching in the spatial availability measure, we
+propose the Matching Multimodal Spatial Availability (MMSA). To create
+MMSA, we segment the labour force by level of education \(q\) and job
+opportunities by occupation type \(t\). Because the match between
+workers and jobs is not determined only by formal education, we allow
+all education levels to compete for all occupation types. Instead of
+restricting each type of job to the labour force formally qualified for
+it, we weight the population of each segment by the observed share of
+its workers holding each type of job. We refer to this approach as
+weighted matching, where \(E^{m,q,t}\) is the number of employed workers
+with education \(q\), using mode \(m\) and working in an occupation of
+type \(t\), the matching share is computed by:
+
+\begin{equation}
+\label{eq:matching-share}
+s^{t \mid m,q} = \frac{E^{m,q,t}}{\sum_{t=1}^{T} E^{m,q,t}}
+\end{equation}
+
+and the population of segment \(q\) using mode \(m\) at origin \(i\)
+that competes for jobs of type \(t\) is
+\(P^{m,q,t}_{i} = P^{m,q}_{i} \cdot s^{t \mid m,q}\). The matching
+shares of each segment sum to one, therefore each worker is split across
+occupation types and counted only once, so that
+\(\sum_{t} P^{m,q,t}_{i} = P^{m,q}_{i}\) (the complete set of weights
+calculated for the study area is provided as supplementary material).
+Then, for each type of job, labour force from all education segments and
+modes compete together, each weighted by their matching share:
+
+\begin{equation}
+\label{eq:mmsa}
+MMSA^{m,q,t}_{i} = \sum_{j=1}^{J} O^{t}_{j} \, \frac{F^{p,m,q,t}_{i} \, F^{c,m,q,t}_{ij}}{\sum_{q=1}^{Q} \sum_{m=1}^{M} \sum_{i=1}^{N} F^{p,m,q,t}_{i} \, F^{c,m,q,t}_{ij}}
+\end{equation}
+
+where \(O^{t}_{j}\) is the number of jobs of type \(t\) at destination
+\(j\).
+\(F^{p,m,q,t}_{i} = \frac{P^{m,q,t}_{i}}{\sum_{q}\sum_{m}\sum_{i} P^{m,q,t}_{i}}\)
+is the share of the population competing for jobs of type \(t\) that
+comes from origin \(i\), segment \(q\) and mode \(m\).
+\(F^{c,m,q,t}_{ij} = \frac{f^{m,q}(c_{ij})}{\sum_{q}\sum_{m}\sum_{i} f^{m,q}(c_{ij})}\)
+is the corresponding share of the travel impedance to destination \(j\),
+where \(f^{m,q}\) is the impedance function calibrated for mode \(m\)
+and education segment \(q\). Considering that each segment has its own
+impedance function, two people travelling the same duration by the same
+mode can have different impedance if they belong to different education
+groups.
+
+As the origianl spatial availability created by Soukhov, the MMSA is
+also a constrained measure that preserves the property of allocating
+each opportunity exactly once. Therefore, the values summed across
+origins, segments and modes is equal to the total number of jobs of that
+type in the region and the output score remains as units of jobs.
+
+To compare accessibility across origins with different population sizes,
+we divided the final scores (units of jobs) by the population of each
+segment, obtaining the MMSA per person \(MMSA^{m,q}_{pp,i}\). MMSA per
+person means the number of jobs available per worker of education \(q\)
+using mode \(m\) at origin \(i\), obtained by summing jobs spatially
+available across all occupation types and dividing them by the
+population of the segment:
+
+\begin{equation}
+\label{eq:mmsa-per-person}
+MMSA^{m,q}_{pp,i} = \frac{\sum_{t=1}^{T} MMSA^{m,q,t}_{i}}{P^{m,q}_{i}}
+\end{equation}
+
+\subsection{Modeling the relationship between job accessibility and
+employment
+outcomes}\label{modeling-the-relationship-between-job-accessibility-and-employment-outcomes}
+
+Our methodology follows the approach developed in our previous study of
+objective accessibility, perceived accessibility and employment outcomes
+in the GTHA \citep{dossantos2026b}, in which we adapted to the matching
+measure and to other three employment outcomes. We hypothesize residents
+of neighbourhoods with higher job accessibility are more likely to be
+employed and, among those who commute to work, to earn higher employment
+incomes and have shorter commutes, regardless of their demographic and
+socioeconomic profiles.
+
+To make the assumptions behind this hypothesis explicit, we represent it
+as a Directed Acyclic Graph (DAG), following
+\citet{huntington-klein2021} (Figure \ref{fig:DAG}). In a DAG, each node
+is a variable and each arrow is a hypothesized causal effect, pointing
+from cause to outcome
+\citep{cunningham2021causal, huntington-klein2021}. The diagram makes it
+possible to identify which variables must be controlled for, and which
+relationships cannot be addressed by controls alone.
+
+Beyond the direct path from accessibility to employment outcomes, the
+DAG includes other ways in which they are connected. Individual's
+capabilities, travel options and preferences impact how much of the
+accessibility available in their neighbourhood they can actually enjoy.
+A person whose disability makes walking or cycling difficult, for
+example, is unlikely to benefit from active accessibility as much as
+someone without such limitations \citep{church_accessibility_2003}. In
+terms of socioeconomic factor, education, income, gender, race and
+immigration status influence where people can afford or choose to live,
+and therefore the accessibility of their neighbourhood, but they also
+affect employment, income and travel directly.
+
+Other factors cannot be observed, such generational wealth, and they may
+shape both a household's place of residence and its members' labour
+market outcomes (represented by \(U_1\)). Residential self-selection, in
+which people choose where to live partly based on their employment
+prospects and travel preferences, may also link accessibility and
+employment outcomes through factors we do not observe (\(U_2\)). Because
+of these alternative paths, the raw association between accessibility
+and employment outcomes may overstate, understate or hide the effect of
+accessibility. We address this problem in two ways by controlling for
+individual, household characteristics, environment characteristics; and
+by using instrumental variables to account, at least partially, for
+unobserved factors.
+
+Based on our hypothesis, we estimate the effect of accessibility on
+three outcomes. For the labour force as a whole, we model employment
+status. For employed people who commute to a usual place of work, we
+model employment income and commute duration. Based on our literature
+review on studies that predicted employment outcomes with accessibility
+indicators, we selected the following control variables:
+
+\begin{itemize}
+\tightlist
+\item
+  Objective accessibility (treatment): matching multimodal spatial
+  availability per capita for active modes, public transit and private
+  vehicle.
+\item
+  Travel behaviour: main mode of commuting to work, included only in the
+  income and commute duration models.
+\item
+  Socioeconomic and demographic characteristics: education level; age;
+  gender (woman or person who is not exclusively a man); Indigenous or
+  racialized identity; disability; single parenthood; and temporary
+  resident or refugee status.
+\item
+  Household characteristics: tenure; dwelling type; period of
+  construction; need for major repairs; number of bedrooms needed;
+  Shelter-Cost-to-Income Ratio (STIR); number of children under 5; and
+  family size.
+\item
+  Urban context: population centre size (rural, small, medium or large
+  urban) and population density.
+\end{itemize}
+
+We modelled employment status using a survey-weighted logistic
+regression, in which endogeneity is addressed through a control-function
+approach. Employment income and commute duration are log-transformed and
+modelled with survey-weighted two-stage least squares. All models are
+estimated with the \{survey\} \texttt{R} package \citep{lumley2011} and
+each model includes the three accessibility indicators and the full set
+of controls. To capture differences in how groups respond to
+accessibility, the employment status model interacts active and transit
+accessibility with education level, while the income and commute
+duration models interact active and transit accessibility with
+indicators of whether the person commutes by that mode. Because walking
+and cycling accessibility were highly correlated (Pearson correlation
+above 0.80), we combined them into a single active accessibility
+indicator by summing the jobs spatially available by each mode. Table
+\ref{tab:var-description} presents the variables and their descriptive
+statistics for the two samples (weighted means and standard deviations
+for continuous variables, and percentages for categorical variables).
+
+\begingroup\fontsize{8.5}{10.5}\selectfont
+
+\begin{longtable}[t]{>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{5cm}>{\centering\arraybackslash}p{2.5cm}>{\centering\arraybackslash}p{2.5cm}}
+\caption{\label{tab:vardescriptions}\label{tab:var-description}Descriptive statistics of the labour force (N = XXXXX) and employed populations (N = XXXXX).}\\
+\toprule
+Variable & Category & Labour force & Employed\\
+\midrule
+\endfirsthead
+\caption[]{\label{tab:var-description}Descriptive statistics of the labour force (N = XXXXX) and employed populations (N = XXXXX). \textit{(continued)}}\\
+\toprule
+Variable & Category & Labour force & Employed\\
+\midrule
+\endhead
+
+\endfoot
+\bottomrule
+\multicolumn{4}{l}{\rule{0pt}{1em}\textit{Note:}}\\
+\multicolumn{4}{l}{\rule{0pt}{1em}Categorical variables are described using weighted percentages and numeric variables as weighted mean (SD).}\\
+\endlastfoot
+ & Employed & 93.42 (\%) & 100.00 (\%)\\
+\nopagebreak
+\multirow[t]{-1}{5.5cm}[\normalbaselineskip]{\raggedright\arraybackslash Labour force status} & Unemployed & 6.58 (\%) & –\\
+\cmidrule{1-4}\pagebreak[0]
+Employment income (CAD) &  & 69,500.00 (134,853.97) & 67,600.00 (100,229.72)\\
+\cmidrule{1-4}\pagebreak[0]
+Commute duration (min) &  & 16.50 (22.37) & 28.77 (20.57)\\
+\cmidrule{1-4}\pagebreak[0]
+Active accessibility per person &  & 0.04 (0.08) & 0.04 (0.10)\\
+\cmidrule{1-4}\pagebreak[0]
+Transit accessibility per person &  & 0.11 (0.08) & 0.10 (0.08)\\
+\cmidrule{1-4}\pagebreak[0]
+Private vehicle accessibility per person &  & 0.99 (0.28) & 0.96 (0.28)\\
+\cmidrule{1-4}\pagebreak[0]
+ & Car & 51.36 (\%) & 83.72 (\%)\\
+\nopagebreak
+ & Transit & 6.42 (\%) & 10.43 (\%)\\
+\nopagebreak
+ & Active & 2.18 (\%) & 3.44 (\%)\\
+\nopagebreak
+ & Other & 1.53 (\%) & 2.40 (\%)\\
+\nopagebreak
+\multirow[t]{-4}{5.5cm}[\normalbaselineskip]{\raggedright\arraybackslash Main mode of commuting} & Not applicable & 38.52 (\%) & –\\
+\cmidrule{1-4}\pagebreak[0]
+ & High school or no certificate & 28.37 (\%) & 33.43 (\%)\\
+\nopagebreak
+ & College or apprenticeship certificate & 25.24 (\%) & 29.00 (\%)\\
+\nopagebreak
+\multirow[t]{-2}{5.5cm}[\normalbaselineskip]{\raggedright\arraybackslash Highest level of education} & University certificate or higher & 46.39 (\%) & 37.57 (\%)\\
+\cmidrule{1-4}\pagebreak[0]
+Age &  & 46.34 (13.58) & 47.06 (13.36)\\
+\cmidrule{1-4}\pagebreak[0]
+ & Woman+ & 47.42 (\%) & 44.76 (\%)\\
+\nopagebreak
+\multirow[t]{-1}{5.5cm}[\normalbaselineskip]{\raggedright\arraybackslash Gender} & Man+ & 52.58 (\%) & 55.24 (\%)\\
+\cmidrule{1-4}\pagebreak[0]
+Person with disability & Yes & 7.91 (\%) & 7.22 (\%)\\
+\cmidrule{1-4}\pagebreak[0]
+Temporary visa or refugee & Yes & 6.28 (\%) & 7.31 (\%)\\
+\cmidrule{1-4}\pagebreak[0]
+Racialized person & Yes & 50.73 (\%) & 51.35 (\%)\\
+\cmidrule{1-4}\pagebreak[0]
+Single parent & Yes & 5.84 (\%) & 6.22 (\%)\\
+\cmidrule{1-4}\pagebreak[0]
+Number of children aged 0 to 5 &  & 0.10 (0.37) & 0.09 (0.35)\\
+\cmidrule{1-4}\pagebreak[0]
+Family size &  & 3.16 (1.28) & 3.15 (1.28)\\
+\cmidrule{1-4}\pagebreak[0]
+ & Owner or not applicable & 84.53 (\%) & 83.30 (\%)\\
+\nopagebreak
+\multirow[t]{-1}{5.5cm}[\normalbaselineskip]{\raggedright\arraybackslash Tenure} & Renter & 15.47 (\%) & 16.70 (\%)\\
+\cmidrule{1-4}\pagebreak[0]
+ & Detached or Semi-detached & 66.67 (\%) & 65.69 (\%)\\
+\nopagebreak
+ & Row house, duplex, or single-attached & 14.67 (\%) & 15.41 (\%)\\
+\nopagebreak
+ & Low-rise apartment & 3.91 (\%) & 4.21 (\%)\\
+\nopagebreak
+ & High-rise apartment & 14.72 (\%) & 14.67 (\%)\\
+\nopagebreak
+\multirow[t]{-4}{5.5cm}[\normalbaselineskip]{\raggedright\arraybackslash Dwelling type} & Mobile/movable dwellings & 0.02 (\%) & 0.03 (\%)\\
+\cmidrule{1-4}\pagebreak[0]
+ & 1960 or older & 10.35 (\%) & 10.33 (\%)\\
+\nopagebreak
+ & 1961 to 1970 & 9.69 (\%) & 10.27 (\%)\\
+\nopagebreak
+ & 1971 to 1990 & 30.88 (\%) & 31.74 (\%)\\
+\nopagebreak
+ & 1991 to 2000 & 17.28 (\%) & 17.12 (\%)\\
+\nopagebreak
+ & 2001 to 2010 & 23.37 (\%) & 22.53 (\%)\\
+\nopagebreak
+\multirow[t]{-5}{5.5cm}[\normalbaselineskip]{\raggedright\arraybackslash Period of construction} & 2011 or newer & 8.43 (\%) & 8.02 (\%)\\
+\cmidrule{1-4}\pagebreak[0]
+Dwelling needs major repairs & Yes & 4.42 (\%) & 4.37 (\%)\\
+\cmidrule{1-4}\pagebreak[0]
+Number of bedrooms needed &  & 2.52 (1.36) & 2.56 (1.37)\\
+\cmidrule{1-4}\pagebreak[0]
+Shelter-cost-to-income ratio (\%) &  & 24.61 (909.83) & 17.73 (26.50)\\
+\cmidrule{1-4}\pagebreak[0]
+ & Large & 93.68 (\%) & 93.21 (\%)\\
+\nopagebreak
+ & Medium & 2.26 (\%) & 2.44 (\%)\\
+\nopagebreak
+ & Small & 1.91 (\%) & 2.12 (\%)\\
+\nopagebreak
+\multirow[t]{-3}{5.5cm}[\normalbaselineskip]{\raggedright\arraybackslash Population centre class} & Rural & 2.15 (\%) & 2.23 (\%)\\
+\cmidrule{1-4}\pagebreak[0]
+Population density (people/km2) &  & 8,660.00 (62,068.31) & 8,520.00 (63,978.38)\\*
+\end{longtable}
+\endgroup{}
+
+\subsubsection{Controlling for
+endogeneity}\label{controlling-for-endogeneity}
+
+Unobserved factors, such as residential self-selection, may be related
+to both accessibility and employment outcomes. This is a source of
+endogeneity that can bias the estimated coefficients
+\citep{antonakis2010}. We address it with an instrumental variable (IV)
+approach, in which an instrument \(Z\) must be correlated with
+accessibility and related to the outcome only through accessibility.
+Studies of job accessibility and employment outcomes have used a variety
+of instruments, including the Euclidean distance from the spatial unit
+to the nearest major road or employment subcentre
+\citep{delmelle2021, jin2018}, transit accessibility and car
+unavailability \citep{johnson2017}, distance to rivers
+\citep{duarte2023, luz2022}, and population density
+\citep{bastiaanssen2021, bastiaanssen2025}. However, instruments that
+are strongly correlated with accessibility are more likely to also be
+correlated with the error term, whereas instruments that are only weakly
+correlated with accessibility tend to perform poorly. To address this
+trade-off, \citet{legallo2013} proposed synthetic instruments derived
+from the spatial structure of the data
+\citep[see][]{getis_comparative_2002, griffith_spatial_2003}, which are
+highly correlated with the endogenous variable while plausibly remaining
+unrelated to the outcome. Following our previous study
+\citep{dossantos2026b}, we constructed these spatial filters in three
+steps:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  We defined the spatial relationships between census tracts with a
+  queen-contiguity matrix, coding neighbouring tracts as 1 and all other
+  pairs as 0.
+\item
+  We extracted all eigenvectors of this contiguity matrix. These
+  eigenvectors are mutually orthogonal, and each captures part of the
+  spatial pattern described by the matrix.
+\item
+  For each accessibility indicator (by mode and by education level), we
+  started with a spatial filter \(S = 0\) and regressed the indicator on
+  each eigenvector in turn, together with \(S\). When the eigenvector's
+  coefficient was significant (\(p \leq 0.05\)), we multiplied the
+  eigenvector by its coefficient and added the result to \(S\). The
+  final \(S\) is the spatial filter for that accessibility indicator.
+\end{enumerate}
+
+After this process, the spatial filters were used as instruments in each
+model through a two-stage methodology. First, we regressed each
+accessibility indicator on all spatial filters and the control
+variables, and extracted the predicted accessibility and the residuals
+from each regression. In the employment income and commute duration
+models, the spatial filters were also interacted with the commute mode
+indicators, and in the employment status model with education level.
+Second, following the Two-Stage Least Squares (2SLS) approach, we
+modelled employment income and commute duration using the predicted
+accessibility indicators and the control variables. For the employment
+status model, we applied the Two-Stage Residual Inclusion (2SRI)
+approach \citep{terza2008}, also known as the control-function approach,
+in which the first-stage residuals were added to the logistic regression
+in addition to the original accessibility indicators and the control
+variables.
+
+We assessed the strength of the instruments with Wald tests of the joint
+significance of the spatial filters in each first-stage regression,
+where rejecting the null hypothesis indicates that the instruments have
+explanatory power to predict accessibility. We tested whether the
+accessibility indicators are endogenous with regression-based
+Durbin--Wu--Hausman tests in the linear models. In the logistic model,
+endogeneity is assessed through the statistical significance of the
+first-stage residuals in the second-stage regression, which in the 2SRI
+framework is a Hausman-type test of exogeneity
+\citep{terza2008, wooldridge2010}.
+
+In addition to the instrumental variable approach, we applied filters to
+both samples used in the models to reduce the influence of factors other
+than accessibility on the relationship between accessibility and
+employment outcomes. First, we selected only residents who had lived at
+their current address for more than five years. This filter was proposed
+by \citet{matas2010} and later adopted by \citet{hu2017}, although both
+used a period of 10 years, which is not available in the Canadian
+Census. The rationale is that a housing location choice made years
+earlier likely preceded the most recent change in employment status, so
+the location choice can be treated as exogenous to the present
+employment status. Second, we removed cases in which an unemployed
+person reported not working the full year because of illness or
+disability, pregnancy or parental leave, full-time studies, caring for
+children or other relatives, retirement, seasonal work, COVID-19 or a
+temporary layoff caused by COVID-19. We also removed cases in which
+unemployed respondents answered being unable to start a new job due to
+temporary illness or disability, personal or family responsibilities, or
+school. Third, we removed employed workers whose workplace was outside
+of Canada. Finally, for the models applied only to the employed
+population, we removed workers who did not commute to work.
+
+Additionally, it is well known that automobile ownership is endogenous
+to employment outcomes. However, car ownership is not available in the
+Canadian Census. For this reason, we included a set of variables related
+to household characteristics to reduce the bias caused by omitting car
+ownership. Although we recognize that these variables do not fully
+account for car ownership, we believe that information such as household
+size and period of construction and dwelling type, in addition to the
+socioeconomic and urban-context variables, correlates with household
+wealth and parking availability. These factors influence car ownership
+and help us approximate the profile of a person likely to own a car.
+
+\section{Results and discussions}\label{results-and-discussions}
+
+\subsection{Matching Multimodal Spatial
+Availaibility}\label{matching-multimodal-spatial-availaibility-1}
+
+The matching accessibility maps for the study area are shown in Figure
+\ref{fig:MMSA}, which presents how job accessibility varies by education
+level and mode of transportation. Overall, active accessibility shows
+two spatial patterns. For workers with a high school diploma or less,
+the areas with higher accessibility are concentrated in the north (York)
+and east (Durham) of the study area, while for more educated workers,
+the areas with higher accessibility are located in the north (York) and
+west of Toronto. Generally, active modes have the lowest accessibility
+values, with a median score of around 0.02 jobs per worker. Workers with
+a high school diploma or less have even lower active accessibility
+(around 0.006), followed by workers with a college or apprenticeship
+certificate (0.03) and workers with a university degree (0.04, which is
+double the overall median). The CT that includes Ward's Island and
+Algonquin Island in Toronto has the highest level of active
+accessibility, because it has around 140 jobs in the ``High school or
+short-term experience'' category but only two people in the labour force
+in this category who commute actively, resulting in a ratio of almost 25
+jobs per worker (the remaining jobs are distributed to other modes and
+education levels). For active modes, we again see a pattern identified
+by \citet{DosSantos2027}, in which many suburban and rural areas have
+higher accessibility than more urbanized areas. This pattern could be
+explained by a higher number of jobs within typical walking or cycling
+distances, which is unlikely, or, more probably, by the very low number
+of active travellers in these areas. This results in a higher ratio of
+jobs per person, so higher accessibility values in these areas may
+reflect low competition rather than higher absolute job availability.
+
+Public transit ranks second in overall accessibility, with around 0.10
+jobs per worker. As with active modes, transit accessibility is higher
+for workers with a university degree (0.13), followed by college and
+apprenticeship certificates (0.10, which is also the overall transit
+accessibility across education levels), and high school or less (0.08).
+Transit accessibility is mostly concentrated in the City of Toronto and
+is, as expected, higher near the regional transit lines.
+
+Private vehicle accessibility is mostly concentrated in the City of
+Toronto and in the south of the Region of Peel (around the census
+subdivision of Mississauga), especially for workers with a high school
+diploma or less. For the other two education levels, the regions of
+Halton and York also present areas with higher private vehicle
+accessibility, and for workers with a university degree, Durham also has
+CTs with higher private vehicle accessibility. Overall, this mode has
+the highest accessibility (a median of one job per worker, which is also
+the median for the college group). The median private vehicle
+accessibility for workers with a high school diploma or less is slightly
+less than 0.93 jobs per worker, while for the university degree group it
+is 1.19.
+
+We can observe that the accessibility maps show two patterns. First,
+private vehicles account for most of the accessibility, followed by
+transit and active modes. Second, the university degree group has the
+highest accessibility, followed by the college and high school or less
+groups. Figure \ref{fig:MMSA_shares} shows that although
+university-educated workers who commute by car or other private
+motorized vehicles represent around 34.7\% of the labour force, they
+reach 50.5\% of the available jobs. In fact, car commuters are the only
+group that can access a larger share of jobs (almost 96\%) than their
+share of the labour force (a bit less than 79\%). Workers with a college
+or similar certificate represent who commute by walking or cycling
+represent 0.7\% of the labour force, but they have access to almost no
+spatially available jobs (0\%). Considering all modes, workers with a
+university degree (47.9\% of the labour force) reach 53.1\% of the jobs,
+those with a college certificate (23.1\%) reach 22.2\%, and those with a
+high school diploma or less (29.1\%) reach 24.8\%. Therefore,
+university-educated worker have higher access at the expense of the
+other education groups (especially high school or less), and car
+commuters at the expense of the other modes.
+
+\begin{figure}
+\includegraphics[width=1\linewidth]{figures/MMSA_pp_three_mode_education_cut} \caption{Maps of the job matching multimodal spatial availability per worker (values are classified using quintile breaks).}\label{fig:MMSA}
+\end{figure}
+
+\begin{figure}
+\includegraphics[width=1\linewidth]{figures/MMSA_three_mode_education_heatmap} \caption{Share of workes and accessible jobs by transportation mode and education/TEER categories.}\label{fig:MMSA_shares}
+\end{figure}
+
+\subsection{Accessibility effects on employment
+outcomes}\label{accessibility-effects-on-employment-outcomes}
+
+Overall, around 93\% of people in the labour force is employed, and this
+share varies by education level, with more educated workers having a
+higher probability of being employed (above 95\% for those with at least
+an apprenticeship certificate). Workers with a high school diploma or no
+certificate (28\% of the labour force) have the highest unemployment
+rate (above 11\%). Table \ref{tab:stage2-logit} presents the association
+between accessibility and the odds of being employed for people in the
+labour force.
+
+In terms of measured access to employment opportunities, the logistic
+model shows that each additional standard deviation in active
+accessibility is associated with an increase of around 6.8\% in the odds
+of being employed among university-educated workers. For workers with a
+high school diploma or less, this association becomes practically null
+(+0.05\%), because the active accessibility slope for this group is
+6.3\% lower in terms of odds than for university-educated workers. A
+similar pattern is found for private vehicle accessibility, in which for
+workers with a high school diploma or less, the odds ratio associated
+with each additional standard deviation is about 7.1\% lower than for
+university-educated workers. Lastly, for the college group, the transit
+accessibility odds ratio is 7.3\% lower than for the university group.
+
+These results show that, when accounting for a weighted matching between
+job requirements and workers' education, the association between
+accessibility and employment status tends to be more positive for more
+educated groups. This result is similar to the findings of
+\citet{hu2017}, in which higher-income groups benefited more from
+accessibility, and of \citet{merlin2017}, in which the magnitude of the
+association with accessibility increased with educational attainment. As
+both studies argue, we believe these differences arise from aspatial
+barriers that outweigh the benefits of accessibility for less-educated
+groups, such as limited labour market readiness and limited social
+networks. It is also worth noting that less-educated workers have the
+lowest average accessibility. The weighted average of active
+accessibility is 0.02 jobs per worker for this group, compared to 0.05
+for the most educated group, while for transit accessibility it is 0.07
+compared to 0.13, and for private vehicle accessibility 0.83 compared to
+1.13.
+
+\begingroup\fontsize{8.5}{10.5}\selectfont
+
+\begin{longtable}[t]{>{\raggedright\arraybackslash}p{7.5cm}>{\raggedright\arraybackslash}p{4.5cm}>{\centering\arraybackslash}p{3.5cm}}
+\caption{\label{tab:unnamed-chunk-4}\label{tab:stage2-logit}Weighted logit model for employment status.}\\
+\toprule
+Variable & Category & Employment status (N = XXXXX)\\
+\midrule
+\endfirsthead
+\caption[]{\label{tab:stage2-logit}Weighted logit model for employment status. \textit{(continued)}}\\
+\toprule
+Variable & Category & Employment status (N = XXXXX)\\
+\midrule
+\endhead
+
+\endfoot
+\bottomrule
+\multicolumn{3}{l}{\rule{0pt}{1em}\textit{Note:}}\\
+\multicolumn{3}{l}{\rule{0pt}{1em}Coefficients are in odds ratios with 95\% confidence intervals in parentesis.}\\
+\multicolumn{3}{l}{\rule{0pt}{1em}*** p < 0.001, ** p < 0.01, * p < 0.05. Reference categories are omitted.}\\
+\endlastfoot
+Active accessibility per worker (SD) &  & 1.068* (1.009, 1.131)\\
+\cmidrule{1-3}\pagebreak[0]
+Active accessibility × College or apprenticeship &  & 0.972 (0.898, 1.053)\\
+\cmidrule{1-3}\pagebreak[0]
+Active accessibility × High school or less &  & 0.937* (0.885, 0.992)\\
+\cmidrule{1-3}\pagebreak[0]
+Transit accessibility per worker (SD) &  & 0.975 (0.941, 1.010)\\
+\cmidrule{1-3}\pagebreak[0]
+Transit accessibility × College or apprenticeship &  & 0.927* (0.866, 0.992)\\
+\cmidrule{1-3}\pagebreak[0]
+Transit accessibility × High school or less &  & 1.050 (0.992, 1.110)\\
+\cmidrule{1-3}\pagebreak[0]
+Private vehicle accessibility per worker (SD) &  & 0.965 (0.923, 1.008)\\
+\cmidrule{1-3}\pagebreak[0]
+Private vehicle accessibility × College or apprenticeship &  & 0.951 (0.886, 1.019)\\
+\cmidrule{1-3}\pagebreak[0]
+Private vehicle accessibility × High school or less &  & 0.929* (0.879, 0.983)\\
+\cmidrule{1-3}\pagebreak[0]
+Residuals: Active accessibility &  & 0.567* (0.359, 0.896)\\
+\cmidrule{1-3}\pagebreak[0]
+Residuals: Transit accessibility &  & 1.139 (0.588, 2.205)\\
+\cmidrule{1-3}\pagebreak[0]
+Residuals: Private vehicle accessibility &  & 0.914 (0.733, 1.141)\\
+\cmidrule{1-3}\pagebreak[0]
+ & High school or no certificate & 0.400*** (0.381, 0.419)\\
+\nopagebreak
+\multirow[t]{-1}{7.5cm}[\normalbaselineskip]{\raggedright\arraybackslash Highest level of education} & College or apprenticeship certificate & 0.858*** (0.817, 0.902)\\
+\cmidrule{1-3}\pagebreak[0]
+Age (SD) &  & 1.891*** (1.857, 1.925)\\
+\cmidrule{1-3}\pagebreak[0]
+Gender & Woman+ & 0.941*** (0.913, 0.971)\\
+\cmidrule{1-3}\pagebreak[0]
+Person with disability & Yes & 0.670*** (0.635, 0.706)\\
+\cmidrule{1-3}\pagebreak[0]
+Temporary visa or refugee & Yes & 0.960 (0.903, 1.020)\\
+\cmidrule{1-3}\pagebreak[0]
+Racialized person & Yes & 0.738*** (0.713, 0.764)\\
+\cmidrule{1-3}\pagebreak[0]
+Single parent & Yes & 1.010 (0.939, 1.087)\\
+\cmidrule{1-3}\pagebreak[0]
+Number of children aged 0 to 5 &  & 1.615*** (1.527, 1.708)\\
+\cmidrule{1-3}\pagebreak[0]
+Family size &  & 1.011 (0.995, 1.027)\\
+\cmidrule{1-3}\pagebreak[0]
+Tenure & Renter & 0.871*** (0.830, 0.914)\\
+\cmidrule{1-3}\pagebreak[0]
+ & Row house, duplex, or single-attached & 1.018 (0.974, 1.064)\\
+\nopagebreak
+ & Low-rise apartment & 1.014 (0.935, 1.101)\\
+\nopagebreak
+ & High-rise apartment & 0.915** (0.861, 0.972)\\
+\nopagebreak
+\multirow[t]{-3}{7.5cm}[\normalbaselineskip]{\raggedright\arraybackslash Dwelling type} & Mobile/movable dwellings & 0.528 (0.219, 1.270)\\
+\cmidrule{1-3}\pagebreak[0]
+ & 1960 or older & 0.804*** (0.745, 0.869)\\
+\nopagebreak
+ & 1961 to 1970 & 0.777*** (0.721, 0.837)\\
+\nopagebreak
+ & 1971 to 1990 & 0.799*** (0.750, 0.851)\\
+\nopagebreak
+ & 1991 to 2000 & 0.788*** (0.737, 0.842)\\
+\nopagebreak
+\multirow[t]{-4}{7.5cm}[\normalbaselineskip]{\raggedright\arraybackslash Period of construction} & 2001 to 2010 & 0.865*** (0.811, 0.922)\\
+\cmidrule{1-3}\pagebreak[0]
+Dwelling needs major repairs & Yes & 0.686*** (0.645, 0.730)\\
+\cmidrule{1-3}\pagebreak[0]
+Number of bedrooms needed &  & 0.982* (0.967, 0.998)\\
+\cmidrule{1-3}\pagebreak[0]
+Shelter-cost-to-income ratio (SD) &  & 0.979* (0.959, 1.000)\\
+\cmidrule{1-3}\pagebreak[0]
+ & Medium & 1.209** (1.070, 1.365)\\
+\nopagebreak
+ & Small & 1.339*** (1.163, 1.542)\\
+\nopagebreak
+\multirow[t]{-2}{7.5cm}[\normalbaselineskip]{\raggedright\arraybackslash Population centre class} & Rural & 1.335*** (1.161, 1.535)\\
+\cmidrule{1-3}\pagebreak[0]
+Population density (SD) &  & 0.987* (0.976, 0.999)\\
+\cmidrule{1-3}\pagebreak[0]
+Intercept &  & 38.188*** (35.217, 41.409)\\*
+\end{longtable}
+\endgroup{}
+
+Among employed commuters, employment annual income appears to be
+strongly related with educational attainment. On average, workers with a
+high school diploma or less earn around CAD 50,700, compared to CAD
+65,300 for those with a college diploma or apprenticeship certificate,
+and almost CAD 85,000 for university-educated workers. Table
+\ref{tab:stage2-linear} presents the results of the weighted linear
+regressions. For active commuters, one additional standard deviation in
+active accessibility is associated with an increase of almost 26\% in
+employment income. Transit accessibility has a small positive
+association with income among workers who do not commute by transit
+(+2\%), and a slightly negative association among transit users
+(-0.6\%). These associations between active and public transit
+accessibility and income (and also commute duration) are shown in Figure
+\ref{fig:effect_salary}.
+
+The positive association between transit accessibility at the place of
+residence and employment income was also identified by
+\citet{haddad2017} for the São Paulo Metropolitan Region, Brazil, where
+a 10\% increase in transit accessibility was associated with about 4\%
+higher wages among transit commuters, and by \citet{pons2015} in
+Copenhagen, Denmark, where living closer to a metro station increased
+the earnings of residents in the labour force, mainly by enabling
+accessing better-paid jobs in the city centre. To our knowledge, no
+study has examined the association between active accessibility at the
+place of residence and workers' income.
+
+On average, workers with a high school diploma or less commute around 27
+minutes, about 3 minutes less than more educated groups. However,
+commute duration appears to be much more related to the mode of
+transportation. Workers who walk take around X minutes to reach their
+workplace, compared to X minutes for those who cycle, X minutes for
+transit users, and X minutes for private vehicle users. The commute
+duration model shows that each additional standard deviation in active
+accessibility is associated with a 16\% increase in commute duration for
+active commuters. One possible explanation for this result is that where
+more jobs are reachable by active modes, walking and cycling becomes a
+viable options even for longer trips and workers may keep using these
+modes instead of driving or taking transit to avoid costs associated
+with these other modes (such as congestion, unreliability and delays,
+and affordability). For transit commuters, the association goes in the
+opposite direction, with each additional standard deviation in transit
+accessibility associated with commutes almost 9\% shorter - particularly
+relevant result considering that transit commuters have the longest
+commutes. Lastly, each additional standard deviation in private vehicle
+accessibility is associated with a 2\% increase in commuting time.
+
+\citet{levinson1998} found that residences in job-rich areas and
+workplaces in housing-rich areas are associated with shorter commutes.
+\citet{kawabata2007} found that, in the San Francisco Bay Area, USA, one
+additional standard deviation in car accessibility was associated with
+almost 1.5 minutes less driving time, and one additional standard
+deviation in transit accessibility with almost 4 minutes less public
+transit time. \citet{cui2019}, studying Toronto, Montreal and Vancouver,
+Canada, with data from the 2016 Canadian Census, found that transit job
+accessibility at the place of residence is associated with a reduction
+of about 2\% in the commute times of low-income transit commuters,
+compared with about 1\% for higher-income transit commuters.
+
+In terms of control variables, each standard deviation increase in age
+is associated with 89\% higher odds of being employed, the largest odds
+ratio among the controls. Age is followed by children aged 0 to 5, with
+each additional child associated with 62\% higher odds, and by living in
+a small or rural population centre, which is associated with 34\% higher
+odds than living in a large population centre. Among the controls
+associated with lower odds of being employed, having a high school
+diploma or less is associated with 60\% lower odds than having a
+university degree, followed by having a disability (-33\%) and living in
+a dwelling that needs major repairs (-31\%).
+
+Age is also associated with higher employment income (+22.9\% per
+standard deviation), followed by being a single parent (+19.4\%), while
+each additional child is associated with a 17\% increase in employment
+income. Having a high school diploma or less, compared with a university
+degree, is associated with 38\% lower employment income, followed by
+living in a mobile or movable dwelling (-26.3\% compared with a detached
+house) and being a woman+ (-17.9\%). We believe that the positive
+associations of having children aged 0 to 5 and of single parenthood
+with higher odds of employment and higher employment income result from
+the filters applied to both samples (labour force and employed
+commuters) to reduce endogeneity. We removed people who were not working
+because of parental leave, so the parents who remained in the sample are
+those who stayed in work.
+
+For commute duration, being a transit commuter is associated with
+commutes over 113\% longer than those of car commuters. Living in a
+small (+16\%) or rural (+11\%) population centre is also associated with
+longer commutes, and being racialized is associated with 8.4\% longer
+commutes compared with non-racialized workers. The controls most
+strongly associated with shorter commutes are using another
+(non-specified) mode (-68.6\%) and commuting by active modes (-57.5\%),
+both compared with car commuters.
+
+\begingroup\fontsize{8}{10}\selectfont
+
+\begin{longtable}[t]{>{\raggedright\arraybackslash}p{6cm}>{\raggedright\arraybackslash}p{4cm}>{\centering\arraybackslash}p{2.5cm}>{\centering\arraybackslash}p{2.5cm}}
+\caption{\label{tab:unnamed-chunk-5}\label{tab:stage2-linear}Weighted Linear Regression for annual employment income (in Canadian dollars) and commute duration models (in minutes).}\\
+\toprule
+Variable & Category & Annual employment income (CAD) & Commute duration (min)\\
+\midrule
+\endfirsthead
+\caption[]{\label{tab:stage2-linear}Weighted Linear Regression for annual employment income (in Canadian dollars) and commute duration models (in minutes). \textit{(continued)}}\\
+\toprule
+Variable & Category & Annual employment income (CAD) & Commute duration (min)\\
+\midrule
+\endhead
+
+\endfoot
+\bottomrule
+\multicolumn{4}{l}{\rule{0pt}{1em}\textit{Note:}}\\
+\multicolumn{4}{l}{\rule{0pt}{1em}Coefficients are on the log scale, with standard errors in parentheses.}\\
+\multicolumn{4}{l}{\rule{0pt}{1em}*** p < 0.001, ** p < 0.01, * p < 0.05. Reference categories are omitted.}\\
+\endlastfoot
+Active accessibility per worker (SD) &  & -0.002 (0.001) & -0.010*** (0.002)\\
+\cmidrule{1-4}\pagebreak[0]
+Active accessibility × user &  & 0.232*** (0.067) & 0.161* (0.067)\\
+\cmidrule{1-4}\pagebreak[0]
+Transit accessibility per worker (SD) &  & 0.019*** (0.005) & 0.006 (0.004)\\
+\cmidrule{1-4}\pagebreak[0]
+Transit accessibility × user &  & -0.025** (0.008) & -0.101*** (0.006)\\
+\cmidrule{1-4}\pagebreak[0]
+Private vehicle accessibility per worker (SD) &  & 0.001 (0.004) & 0.020*** (0.004)\\
+\cmidrule{1-4}\pagebreak[0]
+ & High school or no certificate & -0.480*** (0.008) & -0.118*** (0.005)\\
+\nopagebreak
+\multirow[t]{-1}{6cm}[\normalbaselineskip]{\raggedright\arraybackslash Highest level of education} & College or apprenticeship certificate & -0.198*** (0.006) & -0.008 (0.005)\\
+\cmidrule{1-4}\pagebreak[0]
+ & Transit & 0.042*** (0.008) & 0.757*** (0.007)\\
+\nopagebreak
+ & Active & -0.191*** (0.014) & -0.856*** (0.016)\\
+\nopagebreak
+\multirow[t]{-2}{6cm}[\normalbaselineskip]{\raggedright\arraybackslash Main mode of commuting} & Other & -0.059*** (0.017) & -1.159*** (0.023)\\
+\cmidrule{1-4}\pagebreak[0]
+Age (SD) &  & 0.206*** (0.003) & 0.035*** (0.002)\\
+\cmidrule{1-4}\pagebreak[0]
+Gender & Woman+ & -0.197*** (0.004) & -0.169*** (0.004)\\
+\cmidrule{1-4}\pagebreak[0]
+Person with disability & Yes & -0.062*** (0.009) & -0.005 (0.007)\\
+\cmidrule{1-4}\pagebreak[0]
+Temporary visa or refugee & Yes & -0.103*** (0.010) & 0.035*** (0.007)\\
+\cmidrule{1-4}\pagebreak[0]
+Racialized person & Yes & -0.194*** (0.008) & 0.081*** (0.004)\\
+\cmidrule{1-4}\pagebreak[0]
+Single parent & Yes & 0.177*** (0.011) & 0.014 (0.008)\\
+\cmidrule{1-4}\pagebreak[0]
+Number of children aged 0 to 5 &  & 0.159*** (0.008) & 0.051*** (0.005)\\
+\cmidrule{1-4}\pagebreak[0]
+Family size &  & 0.030*** (0.003) & -0.015*** (0.002)\\
+\cmidrule{1-4}\pagebreak[0]
+Tenure & Renter & -0.130*** (0.008) & -0.019** (0.006)\\
+\cmidrule{1-4}\pagebreak[0]
+ & Row house, duplex, or single-attached & -0.074*** (0.006) & -0.008 (0.005)\\
+\nopagebreak
+ & Low-rise apartment & -0.068*** (0.012) & -0.019 (0.010)\\
+\nopagebreak
+ & High-rise apartment & -0.082*** (0.009) & -0.010 (0.007)\\
+\nopagebreak
+\multirow[t]{-3}{6cm}[\normalbaselineskip]{\raggedright\arraybackslash Dwelling type} & Mobile/movable dwellings & -0.305** (0.116) & -0.041 (0.108)\\
+\cmidrule{1-4}\pagebreak[0]
+ & 1960 or older & -0.165*** (0.014) & -0.110*** (0.009)\\
+\nopagebreak
+ & 1961 to 1970 & -0.181*** (0.014) & -0.113*** (0.009)\\
+\nopagebreak
+ & 1971 to 1990 & -0.161*** (0.012) & -0.101*** (0.007)\\
+\nopagebreak
+ & 1991 to 2000 & -0.120*** (0.012) & -0.080*** (0.008)\\
+\nopagebreak
+\multirow[t]{-4}{6cm}[\normalbaselineskip]{\raggedright\arraybackslash Period of construction} & 2001 to 2010 & -0.047*** (0.010) & -0.030*** (0.007)\\
+\cmidrule{1-4}\pagebreak[0]
+Dwelling needs major repairs & Yes & -0.036** (0.011) & 0.061*** (0.009)\\
+\cmidrule{1-4}\pagebreak[0]
+Number of bedrooms needed &  & -0.075*** (0.004) & 0.003 (0.002)\\
+\cmidrule{1-4}\pagebreak[0]
+Shelter-cost-to-income ratio (SD) &  & -0.169*** (0.041) & 0.002 (0.002)\\
+\cmidrule{1-4}\pagebreak[0]
+ & Medium & 0.040** (0.014) & 0.012 (0.014)\\
+\nopagebreak
+ & Small & 0.047** (0.015) & 0.152*** (0.015)\\
+\nopagebreak
+\multirow[t]{-2}{6cm}[\normalbaselineskip]{\raggedright\arraybackslash Population centre class} & Rural & 0.054** (0.017) & 0.108*** (0.014)\\
+\cmidrule{1-4}\pagebreak[0]
+Population density (SD) &  & 0.003* (0.002) & 0.000 (0.001)\\
+\cmidrule{1-4}\pagebreak[0]
+Intercept &  & 11.421*** (0.015) & 3.266*** (0.009)\\*
+\end{longtable}
+\endgroup{}
+
+All instruments (the spatial filters) were strong predictors of the
+accessibility indicators in the first-stage regressions (F
+\textgreater{} 10 and p \textless{} 0.001). In terms of endogeneity, the
+residual of active accessibility was significant in the employment
+status model (p = 0.015), while the residuals of transit and private
+vehicle accessibility were not. The Durbin--Wu--Hausman tests indicated
+endogeneity in both linear models (employment income and commute
+duration, p \textless{} 0.001). These results justify the use of an
+instrumental variable strategy, in line with previous studies that also
+adopted an IV framework to evaluate the effect of job accessibility on
+employment outcomes \citep[ - CITE
+ALL]{haddad2017, isacsson2015, dossantos2026}.
+
+\begin{figure}
+\includegraphics[width=1\linewidth]{RDC_output/Santos_released/pred_linear_models_sig} \caption{Directed acyclic graph (DAG) of the relationship between job accessibility and employment outcomes.}\label{fig:effect_salary}
+\end{figure}
+
+\section{Critical analysis and
+limitations}\label{critical-analysis-and-limitations}
+
+In this study we presented Matching Multimodal Spatial Availability, a
+new measure that allows workers using different modes of transportation
+and with different education levels to compete for job opportunities
+with different qualification requirements in a singly constrained
+calculation. The result of our measure is the number of jobs accessible
+at each origin, by mode of transportation and education level, and the
+sum of all job opportunities accessible across all origins equals the
+total number of job opportunities in the system. To our knowledge, this
+is the first method to include different segments of opportunities (job
+requirements) without completely restricting the population that can
+access them. This is closer to the complexity of the labour market, in
+which jobs are not only filled by workers with the exact ``formal''
+qualifications, as shown in Table \ref{tab:job-education-matching}.
+
+We believe it is important to connect accessibility with individual
+outcomes to create foundations that justify the use of accessibility in
+transportation planning instead of mobility-centred measures. At the
+same time, many accessibility measures show little or no association
+with individual outcomes. We believe this might arise not because
+accessibility has no effect on outcomes, but because simplifications in
+the measures reduce their ability to represent the ease of accessing
+spatially distributed opportunities and destinations, for instance by
+not considering competition at any level of analysis, or by using
+normative definitions of travel impedance. Using our measure, we found
+that accessibility is positively associated with employment income for
+active commuters (active accessibility), with shorter commutes for
+transit commuters (transit accessibility), and with employment status,
+especially for university-educated workers. Overall, accessibility tends
+to be more positively associated with employment outcomes for more
+educated workers. We believe that this may be explained by non-spatial
+factors that weigh more heavily on disadvantaged groups, such as people
+with lower educational attainment.
+
+Despite the contributions of this study, especially the creation of a
+new measure and its connection with employment outcomes, our approach
+has some limitations that are important to mention. The first is the
+absence of the digital component of accessibility, which reflects
+digital infrastructures, technologies, and services, as proposed by
+\citet{geurs2026}, and was operationalized by \citet{vanlent2025} by
+adopting impedance functions that account for teleworking. Remote access
+to activities, goods, and services can improve the efficiency or the
+experience of travel and has the potential to reduce the need for
+physical travel. In our measure, we first distributed teleworkers to
+other transportation modes in proportion to the share of these modes in
+their census tract, assuming that teleworkers would follow the travel
+behaviour of other residents of the same neighbourhood. Second, we
+removed teleworkers from the income and commute duration models, which
+were estimated only for employed commuters, in order to examine the
+association of accessibility with outcomes among the population that
+commutes. As a consequence, some occupations that are more likely to
+involve telework might be underrepresented in our analysis.
+
+The second limitation is that we do not account for car ownership,
+because this variable is not available in the Canadian Census. Car
+ownership is likely endogenous to employment outcomes, since employment
+and income influence the decision to own a car, and it is also
+influenced by accessibility itself. To partially account for this
+omission, we included household characteristics associated with wealth
+and parking availability as control variables, and we used instrumental
+variables for accessibility. Future studies with data on car ownership
+could instrument it explicitly, as in \citet[CITAR OTHER
+STUDIES]{hu2017} However, including it as a control without an
+appropriate instrument could therefore bias rather than improve the
+estimates.
+
+The third limitation concerns how we addressed endogeneity. The tests
+indicated that accessibility is endogenous in all three models, although
+in the employment status model only for active accessibility. Treating
+accessibility as exogenous would therefore have led to biased estimates,
+a finding consistent with our previous study in the same region
+\citep{dossantos2026}. Our approach also assumes that the spatial
+filters are related to employment outcomes only through accessibility,
+an assumption that cannot be verified
+\citep{cunningham2021causal, huntington-klein2021}. With cross-sectional
+data, we consider instrumental variables the most appropriate option
+available, but this approach does not fully account for residential
+self-selection. To reduce this risk, we also filtered the samples used
+in the regression models to limit other possible explanations of the
+estimated relationship between accessibility and employment outcomes.
+
+Finally, we believe that the implementation of accessibility in
+transportation planning does not depend solely on measures capable of
+representing the experience of accessing opportunities, or on the
+identification of positive relationships between accessibility and
+individual outcomes. It also depends on methodologies that are
+reproducible, and on the availability of datasets, software, and guides
+that allow practitioners to calculate accessibility in their local
+context. For this reason, we ensured the reproducibility of the
+methodology by creating the \texttt{R} package \{CommuteCA\}. For
+researchers with access to the Census microdata files, it allows the
+entire methodology to be reproduced. For those without access to the
+Census, the package includes datasets, functions and \texttt{R} Markdown
+templates to calculate the matching multimodal spatial availability for
+any census agglomeration or metropolitan area in Canada (where over 80\%
+of the Canadian population resides). Given the appropriate data, the
+measure can also be applied to study areas outside Canada.
+
+\section{Conclusions}\label{conclusions}
+
+The main objective of this study was to propose a model-based
+methodology to define equity standards for transportation planning,
+based on the relationship between objective job accessibility, people's
+perceived accessibility, and an employment outcome. The study area
+covers municipalities around the cities of Toronto and Hamilton, in
+southern Ontario, Canada. To this end, we used data from the 2021 Census
+of Population and the recently released National Survey on Transport
+Poverty \citep{tiznado-aitken}, combining (place-based) objective
+accessibility measures with variables at the individual level.
+
+Our approach is distinguished from other studies by translating
+estimated associations between objective accessibility, perceived
+accessibility, and an employment outcome into planning thresholds and by
+proposing thresholds based on objective accessibility calculated from
+spatial land-use and transport data and validating them against how
+accessibility is actually experienced by residents. Although the
+proposed standards are presented at the neighbourhood level, they
+indirectly also incorporate individual-level characteristics, since
+these standards are obtained from individuals' self-reported perceptions
+and outcomes in the NSTP. In this way, these thresholds can assist
+policymakers in interpreting how different levels of objective
+accessibility are associated with residents' perceived ability to reach
+employment opportunities under existing social and spatial constraints.
+This increases the potential for government adoption and enhances the
+comprehensibility and relevance of such standards for community members
+and those experiencing unequal accessibility. Furthermore, identifying
+sufficient job accessibility levels can help assess and highlight areas
+at higher risk of transport poverty, particularly those with a higher
+presence of transport-disadvantaged populations.
+
+Objective accessibility models were created using multimodal spatial
+availability per person, considering walking and cycling (later combined
+as active transportation), public transit, and private vehicles.
+
+Both models were statistically significant overall (Wald F-tests, p
+\textless{} 0.001). In the perceived accessibility model, the public
+transit accessibility estimates are consistent with our hypothesized
+relationship, with a one-standard-deviation increase in transit
+accessibility (about 0.09 jobs per transit user) associated with 25\%
+higher odds of being in a more positive response category (p \textless{}
+0.05). For active travellers, the combined association is close to null
+in both models.
+
+Using the perception-based model and for the public transit mode, we
+suggest equity standards based on the accessibility threshold that
+results in a higher likelihood of positive perceptions for people from
+transport-disadvantaged groups. We suggest three equity standards: a
+conservative standard (0.18 jobs reached by public transit per transit
+user), an intermediate standard (0.27), and a progressive standard
+(0.36).
+
+Our results show that most of the study area falls short of the proposed
+equity standards, regardless of their category (conservative,
+intermediate, or progressive). About 72\% of the study area population
+and 62\% of the low-income population live in areas with transit
+accessibility below the conservative standard, while 93\% of the general
+population and 89\% of the low-income population live in areas below the
+intermediate standard, and almost the entire study area population lives
+below the progressive standard.
+
+Finally, we believe our study contributes to the ongoing discussion of
+equity in transportation, and that equity standards based on, or
+inspired by, our methodology can serve as a model-based starting point
+for debate among residents and other stakeholders within a participatory
+and democratic process to collectively define the most appropriate
+standard.
+
+\section*{CRediT authorship contribution
+statement}\label{credit-authorship-contribution-statement}
+\addcontentsline{toc}{section}{CRediT authorship contribution statement}
+
+\emph{(include after the review)}
+
+\section*{Funding sources}\label{funding-sources}
+\addcontentsline{toc}{section}{Funding sources}
+
+This research was funded through the Mobilizing Justice Partnership,
+supported by the Social Sciences and Humanities Research Council of
+Canada, and through funding from the Canadian Research Data Centre
+Network via the Emerging Scholars Award.
+
+\section*{Open science statement}\label{open-science-statement}
+\addcontentsline{toc}{section}{Open science statement}
+
+To facilitate collaboration and further analysis and to ensure the
+transparency and reproducibility of our study, we developed this paper
+using literate programming, with the data analysis code accessible
+through our GitHub page (\url{https://github.com/dias-bruno/NSTP/}), in
+alignment with best practices in open spatial data science
+\citep{páez2021, arribas-bel2021}.
+
+\section*{Declaration of competing
+interest}\label{declaration-of-competing-interest}
+\addcontentsline{toc}{section}{Declaration of competing interest}
+
+The authors declare no conflicts of interest.
+
+\section*{Acknowledgments}\label{acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
+
+We would like to especially thank the Research Data Centre analysts at
+McMaster University for all their support during the realization of this
+study. They guided us on how to work with the confidential Census
+microdata files and how to prepare our outputs in accordance with the
+vetting process. This study would not have been possible without their
+work.
+
+In addition, we would also like to thank the producers of some other
+\texttt{R} packages that were essential to the production of this paper,
+namely: \{CommuteCA\} \citep{CommuteCA}, \{cancensus\}
+\citep{cancensus}, \{r5r\} \citep{pereira2021a}, survey
+\citep{lumley2011}, \{gtsummary\} \citep{gtsummary}, \{fitdistrplus\}
+\citep{delignette2015fitdistrplus}, \{tmap\} \citep{tmap}, \{sf\}
+\citep{sf}, and packages within the \{tidyverse\} initiative
+\citep{tidyverse} - especially \{ggplot2\} \citep{ggplot2}, \{dplyr\}
+\citep{dplyr}, and \{tidyr\} \citep{tidyr}.
+
+\bibliography{mybibfile.bib}
+
+
+\end{document}

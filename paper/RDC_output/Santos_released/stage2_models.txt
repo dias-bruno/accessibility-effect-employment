@@ -1,0 +1,172 @@
+==== Employment Income (log, 2-stage) ====
+
+Call:
+svyivreg(formula_iv, design = employed_design)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-26.1878  -0.5978   0.3283   1.0289  51.1315 
+
+Coefficients:
+                                                  Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                                      11.420737   0.014510 787.082  < 2e-16 ***
+EducationCollege or apprenticeship certificate   -0.197566   0.006014 -32.851  < 2e-16 ***
+EducationHigh school or no certificate           -0.480419   0.007766 -61.865  < 2e-16 ***
+PwMode_labelActive                               -0.191481   0.014259 -13.429  < 2e-16 ***
+PwMode_labelTransit                               0.041675   0.008469   4.921 8.62e-07 ***
+PwMode_labelOther                                -0.059140   0.016710  -3.539 0.000401 ***
+AGE_z                                             0.206242   0.003095  66.631  < 2e-16 ***
+GenderWoman+                                     -0.197311   0.004491 -43.933  < 2e-16 ***
+DisabilityYes                                    -0.062261   0.009038  -6.889 5.65e-12 ***
+Temporary_or_refugeeYes                          -0.102598   0.009555 -10.738  < 2e-16 ***
+Visible_minorityYes                              -0.194079   0.007609 -25.506  < 2e-16 ***
+Single_parentYes                                  0.176539   0.011116  15.881  < 2e-16 ***
+CFKID0T5                                          0.158988   0.007764  20.478  < 2e-16 ***
+CFCNT_PP                                          0.029653   0.002612  11.351  < 2e-16 ***
+Pop_centreMedium                                  0.040272   0.014240   2.828 0.004684 ** 
+Pop_centreSmall                                   0.046716   0.015280   3.057 0.002233 ** 
+Pop_centreRural                                   0.054313   0.017448   3.113 0.001853 ** 
+Pop_density_z                                     0.003356   0.001505   2.229 0.025814 *  
+Tenu_labelRenter                                 -0.129968   0.007734 -16.805  < 2e-16 ***
+DTYPE_labelRow house, duplex, or single-attached -0.074122   0.006472 -11.453  < 2e-16 ***
+DTYPE_labelLow-rise apartment                    -0.068450   0.012053  -5.679 1.36e-08 ***
+DTYPE_labelHigh-rise apartment                   -0.082260   0.009457  -8.698  < 2e-16 ***
+DTYPE_labelMobile/movable dwellings              -0.305139   0.115764  -2.636 0.008393 ** 
+Built_label2001 to 2010                          -0.047240   0.010057  -4.697 2.64e-06 ***
+Built_label1991 to 2000                          -0.119967   0.012461  -9.627  < 2e-16 ***
+Built_label1971 to 1990                          -0.160565   0.012282 -13.074  < 2e-16 ***
+Built_label1961 to 1970                          -0.181016   0.013967 -12.960  < 2e-16 ***
+Built_label1960 or older                         -0.165174   0.013681 -12.073  < 2e-16 ***
+STIR_z                                           -0.169271   0.040696  -4.159 3.19e-05 ***
+BEDNEED                                          -0.075072   0.004127 -18.190  < 2e-16 ***
+Rpair_labelYes                                   -0.036299   0.011180  -3.247 0.001168 ** 
+MMSA_pp_Active_z                                 -0.001583   0.001283  -1.234 0.217172    
+MMSA_pp_Car_z                                     0.001439   0.004446   0.324 0.746190    
+MMSA_pp_Transit_z                                 0.019368   0.004999   3.874 0.000107 ***
+MMSA_pp_Active_z:ActiveYes                        0.231540   0.066872   3.462 0.000535 ***
+MMSA_pp_Transit_z:TransitYes                     -0.025259   0.008069  -3.130 0.001747 ** 
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.8854 on 172554 degrees of freedom
+Multiple R-Squared: 0.1764,	Adjusted R-squared: 0.1762 
+Wald test: 672.6 on 35 and 172554 DF,  p-value: < 2.2e-16 
+
+==== Commute Duration (log, 2-stage) ====
+
+Call:
+svyivreg(formula_iv, design = employed_design)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-9.6690 -0.7649  0.1517  0.9153  8.5067 
+
+Coefficients:
+                                                   Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                                       3.2663037  0.0093551 349.146  < 2e-16 ***
+EducationCollege or apprenticeship certificate   -0.0076122  0.0048977  -1.554  0.12013    
+EducationHigh school or no certificate           -0.1183954  0.0052911 -22.376  < 2e-16 ***
+PwMode_labelActive                               -0.8558346  0.0155092 -55.183  < 2e-16 ***
+PwMode_labelTransit                               0.7568943  0.0068806 110.004  < 2e-16 ***
+PwMode_labelOther                                -1.1593723  0.0232314 -49.905  < 2e-16 ***
+AGE_z                                             0.0354797  0.0019840  17.883  < 2e-16 ***
+GenderWoman+                                     -0.1690739  0.0036641 -46.144  < 2e-16 ***
+DisabilityYes                                    -0.0053487  0.0071800  -0.745  0.45631    
+Temporary_or_refugeeYes                           0.0351176  0.0066328   5.295 1.19e-07 ***
+Visible_minorityYes                               0.0805987  0.0039751  20.276  < 2e-16 ***
+Single_parentYes                                  0.0138932  0.0078759   1.764  0.07773 .  
+CFKID0T5                                          0.0510822  0.0052414   9.746  < 2e-16 ***
+CFCNT_PP                                         -0.0149143  0.0020971  -7.112 1.15e-12 ***
+Pop_centreMedium                                  0.0115981  0.0135859   0.854  0.39328    
+Pop_centreSmall                                   0.1515624  0.0148450  10.210  < 2e-16 ***
+Pop_centreRural                                   0.1076146  0.0143539   7.497 6.55e-14 ***
+Pop_density_z                                     0.0002419  0.0014604   0.166  0.86847    
+Tenu_labelRenter                                 -0.0192519  0.0062712  -3.070  0.00214 ** 
+DTYPE_labelRow house, duplex, or single-attached -0.0078194  0.0051502  -1.518  0.12895    
+DTYPE_labelLow-rise apartment                    -0.0190578  0.0097655  -1.952  0.05099 .  
+DTYPE_labelHigh-rise apartment                   -0.0103434  0.0071208  -1.453  0.14635    
+DTYPE_labelMobile/movable dwellings              -0.0405166  0.1084795  -0.373  0.70878    
+Built_label2001 to 2010                          -0.0300142  0.0071167  -4.217 2.47e-05 ***
+Built_label1991 to 2000                          -0.0802900  0.0075260 -10.668  < 2e-16 ***
+Built_label1971 to 1990                          -0.1009199  0.0070954 -14.223  < 2e-16 ***
+Built_label1961 to 1970                          -0.1133143  0.0086822 -13.051  < 2e-16 ***
+Built_label1960 or older                         -0.1096140  0.0090141 -12.160  < 2e-16 ***
+STIR_z                                            0.0023121  0.0023883   0.968  0.33300    
+BEDNEED                                           0.0025254  0.0020129   1.255  0.20963    
+Rpair_labelYes                                    0.0607250  0.0088442   6.866 6.62e-12 ***
+MMSA_pp_Active_z                                 -0.0097770  0.0015033  -6.504 7.85e-11 ***
+MMSA_pp_Car_z                                     0.0201842  0.0035343   5.711 1.13e-08 ***
+MMSA_pp_Transit_z                                 0.0058708  0.0039071   1.503  0.13294    
+MMSA_pp_Active_z:ActiveYes                        0.1611583  0.0671800   2.399  0.01645 *  
+MMSA_pp_Transit_z:TransitYes                     -0.1011543  0.0061088 -16.559  < 2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 0.7163 on 172554 degrees of freedom
+Multiple R-Squared: 0.1946,	Adjusted R-squared: 0.1944 
+Wald test:   822 on 35 and 172554 DF,  p-value: < 2.2e-16 
+
+==== Employment Status (2-stage) ====
+
+Call:
+svyglm(formula = LBR_FORC_Binary ~ MMSA_pp_Active_z + MMSA_pp_Active_z:Education + 
+    MMSA_pp_Car_z:Education + MMSA_pp_Car_z + MMSA_pp_Transit_z + 
+    MMSA_pp_Transit_z:Education + Education + AGE_z + Gender + 
+    Disability + Temporary_or_refugee + Visible_minority + Single_parent + 
+    CFKID0T5 + CFCNT_PP + Pop_centre + Pop_density_z + Tenu_label + 
+    DTYPE_label + Built_label + STIR_z + BEDNEED + Rpair_label + 
+    MMSA_pp_Active_Res_IV + MMSA_pp_Car_Res_IV + MMSA_pp_Transit_Res_IV, 
+    design = labour_force_design, family = quasibinomial())
+
+Survey design:
+svydesign(ids = ~1, data = general_lf, weights = ~CompW1)
+
+Coefficients:
+                                                                  Estimate Std. Error t value Pr(>|t|)    
+(Intercept)                                                       3.642515   0.041323  88.146  < 2e-16 ***
+MMSA_pp_Active_z                                                  0.065727   0.029129   2.256 0.024045 *  
+MMSA_pp_Car_z                                                    -0.036050   0.022533  -1.600 0.109621    
+MMSA_pp_Transit_z                                                -0.025620   0.018088  -1.416 0.156665    
+EducationCollege or apprenticeship certificate                   -0.152622   0.025516  -5.981 2.21e-09 ***
+EducationHigh school or no certificate                           -0.917462   0.023875 -38.428  < 2e-16 ***
+AGE_z                                                             0.636952   0.009085  70.110  < 2e-16 ***
+GenderWoman+                                                     -0.060600   0.015761  -3.845 0.000121 ***
+DisabilityYes                                                    -0.400998   0.026784 -14.971  < 2e-16 ***
+Temporary_or_refugeeYes                                          -0.040926   0.031015  -1.320 0.186981    
+Visible_minorityYes                                              -0.303438   0.017475 -17.364  < 2e-16 ***
+Single_parentYes                                                  0.010138   0.037551   0.270 0.787184    
+CFKID0T5                                                          0.479375   0.028625  16.747  < 2e-16 ***
+CFCNT_PP                                                          0.010595   0.008124   1.304 0.192191    
+Pop_centreMedium                                                  0.189449   0.061998   3.056 0.002246 ** 
+Pop_centreSmall                                                   0.292023   0.071886   4.062 4.86e-05 ***
+Pop_centreRural                                                   0.288716   0.071307   4.049 5.15e-05 ***
+Pop_density_z                                                    -0.012606   0.006121  -2.059 0.039452 *  
+Tenu_labelRenter                                                 -0.138095   0.024786  -5.571 2.53e-08 ***
+DTYPE_labelRow house, duplex, or single-attached                  0.018058   0.022667   0.797 0.425637    
+DTYPE_labelLow-rise apartment                                     0.014311   0.041712   0.343 0.731540    
+DTYPE_labelHigh-rise apartment                                   -0.088981   0.030908  -2.879 0.003991 ** 
+DTYPE_labelMobile/movable dwellings                              -0.639031   0.448072  -1.426 0.153818    
+Built_label2001 to 2010                                          -0.145186   0.032784  -4.429 9.49e-06 ***
+Built_label1991 to 2000                                          -0.238265   0.034082  -6.991 2.74e-12 ***
+Built_label1971 to 1990                                          -0.224450   0.032283  -6.953 3.60e-12 ***
+Built_label1961 to 1970                                          -0.252609   0.038329  -6.591 4.39e-11 ***
+Built_label1960 or older                                         -0.217920   0.039328  -5.541 3.01e-08 ***
+STIR_z                                                           -0.021098   0.010530  -2.004 0.045114 *  
+BEDNEED                                                          -0.017709   0.008034  -2.204 0.027520 *  
+Rpair_labelYes                                                   -0.376246   0.031641 -11.891  < 2e-16 ***
+MMSA_pp_Active_Res_IV                                            -0.567865   0.233622  -2.431 0.015070 *  
+MMSA_pp_Car_Res_IV                                               -0.089802   0.112967  -0.795 0.426647    
+MMSA_pp_Transit_Res_IV                                            0.129877   0.337153   0.385 0.700076    
+MMSA_pp_Active_z:EducationCollege or apprenticeship certificate  -0.028034   0.040629  -0.690 0.490184    
+MMSA_pp_Active_z:EducationHigh school or no certificate          -0.065226   0.029197  -2.234 0.025486 *  
+EducationCollege or apprenticeship certificate:MMSA_pp_Car_z     -0.050762   0.035750  -1.420 0.155627    
+EducationHigh school or no certificate:MMSA_pp_Car_z             -0.073369   0.028595  -2.566 0.010294 *  
+EducationCollege or apprenticeship certificate:MMSA_pp_Transit_z -0.076134   0.034556  -2.203 0.027583 *  
+EducationHigh school or no certificate:MMSA_pp_Transit_z          0.048426   0.028597   1.693 0.090385 .  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for quasibinomial family taken to be 1.12848)
+
+Number of Fisher Scoring iterations: 6
+

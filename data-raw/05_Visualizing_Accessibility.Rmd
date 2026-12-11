@@ -165,6 +165,13 @@ census_subdivisions <-   st_read(paste0(directory_spatial_files, "census_subdivi
 census_subdivisions <- nngeo::st_remove_holes(census_subdivisions)
 ```
 
+Reading the census_divisions geometries:
+
+```{r}
+census_divisions <-   st_read(paste0(directory_spatial_files, "census_divisions.shp"))
+census_divisions <- nngeo::st_remove_holes(census_divisions)
+```
+
 Creating a directory to export the figures:
 
 ```{r directory-export}
@@ -603,6 +610,7 @@ knitr::include_graphics(paste0(diretorio_export_figures,
 
 ## Land use maps by education
 
+
 ```{r}
 MMSA_four_education_metrics <- 
   expand.grid(CTUID = unique(census_tracts$CTUID), 
@@ -846,6 +854,24 @@ three_mode_education_metrics_sf <- st_as_sf(three_mode_education_metrics,
                           crs = st_crs(census_tracts))
 ```
 
+Metrics for the paper:
+
+```{r}
+summary_by_mode_education <- three_mode_education_metrics %>% 
+  filter(Measure == "MMSA_pp") %>% 
+  group_by(as.factor(Education), as.factor(PwMode_label)) %>% 
+  summarise(Median = median(Value, na.rm = TRUE), 
+            Min = min(Value, na.rm = TRUE), 
+            Max = max(Value, na.rm = TRUE))
+
+summary_by_mode <- three_mode_education_metrics %>% 
+  filter(Measure == "MMSA_pp") %>% 
+  group_by(as.factor(PwMode_label)) %>% 
+  summarise(Median = median(Value, na.rm = TRUE), 
+            Min = min(Value, na.rm = TRUE), 
+            Max = max(Value, na.rm = TRUE))
+```
+
 Total labour force: 
 
 ```{r}
@@ -949,14 +975,24 @@ MMSA_pp_three_mode_education <- three_mode_education_metrics_sf %>%
              palette = "YlGn", 
              title = "Spatial availability per capita") + 
   tm_facets_grid(rows = "PwMode_label", columns = "Education") + 
-  tm_shape(census_subdivisions) +
+  tm_shape(census_subdivisions %>%
+  group_by(PCD) %>%
+  summarise(do_union = TRUE)) +
   tm_borders("black", lwd=0.5) + 
-  tm_scalebar(position = tm_pos_out(), color.dark = "grey30")+
-  tm_compass(position = c("Left", "Top"), size = 0.8)
+  tm_compass(position = tm_pos_out(), size = 0.8, color.dark = "grey30") + 
+  tm_scalebar(position = tm_pos_out(), color.dark = "grey30")
 
 
 tmap_save(MMSA_pp_three_mode_education, 
           paste0(diretorio_export_figures,"MMSA_pp_three_mode_education.jpg"), 
+          width = 18, 
+          height = 14, 
+          units = "cm", 
+          dpi = 300)
+
+tmap_save(MMSA_pp_three_mode_education, 
+          paste0("/home/dossanb/Documents/packages/accessibility-effect-employment/paper/figures/",
+                 "MMSA_pp_three_mode_education.jpg"), 
           width = 18, 
           height = 14, 
           units = "cm", 
@@ -1019,6 +1055,14 @@ MMSA_three_mode_education_heatmap <- mode_education_long %>%
 
 ggsave(MMSA_three_mode_education_heatmap, 
        file = paste0(diretorio_export_figures,"MMSA_three_mode_education_heatmap.jpg"), 
+       width = 14, 
+       height = 6, 
+       units = "cm", 
+       dpi = 300)
+
+ggsave(MMSA_three_mode_education_heatmap, 
+       file = paste0("/home/dossanb/Documents/packages/accessibility-effect-employment/paper/figures/",
+                 "MMSA_three_mode_education_heatmap.jpg"), 
        width = 14, 
        height = 6, 
        units = "cm", 
@@ -1239,3 +1283,56 @@ knitr::include_graphics(paste0(diretorio_export_figures,
                                "/MMSA_three_modes_pop_SA_share.jpg"))
 ```
 
+# Land use map by education and jobs categories
+
+```{r}
+land_use_by_education <- read_csv(paste0(measures_folder, "land_use_by_education.csv"),
+                col_types = cols(CTUID = col_character())) %>% 
+  pivot_longer(cols = c(labour_force, jobs),
+               names_to = "Measure",
+    values_to = "Value") %>% 
+  left_join(census_tracts, by = "CTUID") 
+
+land_use_by_education_sf <- st_as_sf(land_use_by_education,
+                          crs = st_crs(census_tracts)) %>% 
+  mutate(density = Value/LANDAREA, # per km²
+         Measure_labels = factor(Measure, 
+                                 labels = c("Labour force per km²", "Jobs per km²")), 
+         Education = factor(Education, 
+                       levels = c("High school or no certificate",
+                                  "College or apprenticeship certificate",
+                                  "University certificate or higher")))
+
+density_edu <- land_use_by_education_sf %>% 
+  tm_shape() + 
+  tm_fill(fill = "density",
+          fill.scale = tm_scale_intervals(style = "quantile", n = 5,
+                                          values = "YlOrBr",
+                                          value.na = "grey50"),
+          fill.legend = tm_legend(title = "")) + 
+  tm_facets_grid(rows = "Measure_labels",
+                 columns = "Education") + 
+  tm_shape(census_subdivisions %>%
+  group_by(PCD) %>%
+  summarise(do_union = TRUE)) +
+  tm_borders("black", lwd = 0.5) + 
+  tm_compass(position = tm_pos_out(), size = 0.8, color.dark = "grey30") + 
+  tm_scalebar(position = tm_pos_out(), color.dark = "grey30")
+
+tmap_save(density_edu, 
+          paste0(diretorio_export_figures, "density_jobs_pop_education.jpg"), 
+          width = 20, 
+          height = 14, 
+          units = "cm", 
+          dpi = 300)
+
+tmap_save(density_edu, 
+          paste0("/home/dossanb/Documents/packages/accessibility-effect-employment/paper/figures/", "density_jobs_pop_education.jpg"), 
+          width = 20, 
+          height = 14, 
+          units = "cm", 
+          dpi = 300)
+
+
+knitr::include_graphics(paste0(diretorio_export_figures, "/density_jobs_pop_education.jpg"))
+```

@@ -218,31 +218,33 @@ measures are summed to a predetermined value, e.g. the total number of
 jobs in a region, so that each value at the origin can be meaningfully
 related to this total.
 
-$$ SA_i = \sum_{j=1}^{J}O_j \cdot F_{ij}^t$$
+$$ SA_i = \sum_{j=1}^{J}O_j \cdot B_{ij}$$
 
 Where:
 
 -   $SA_i$ is the number of spatially available opportunities from the
     perspective of $i$.
 -   $O_j$ is the number of opportunities $O$ at the destination $j$.
--   $F_{ij}$ is a balancing factor that depends on the population and
+-   $B_{ij}$ is a balancing factor that depends on the population and
     cost of travel in the system.
 
 Being $f(c_{ij})$ the impedance function and $P_i$ is the population at
-origin i, the balancing factor $F_{ij}$ consists of two components:
+origin i, the balancing factor $B_{ij}$ consists of two components:
 
--   $F_{i}^{p}$, a population-based balancing factor that allocate
+-   $\tilde{P}_{i}$, a population-based balancing factor that allocate
     opportunities to $i$ in proportion to the size of the population of
     the different competing centers. With:
 
-$$F_{i}^{p} = \frac{P_i}{\sum_{i}P_i}$$
+$$\tilde{P}_{i} = \frac{P_i}{\sum_{i'}P_{i'}}$$
 
--   and $F_{ij}^{c}$, an impedance-based balancing factor that
+-   and $F_{ij}$, an impedance-based balancing factor that
     represents the cost of reaching opportunities. With:
 
-$$F_{i}^{c} = \frac{f_{(c_ij)}}{\sum_{i}f_{(c_{ij})}}$$ We can obtain
-$F_{ij}$ by:
-$$ F_{ij}^{t} = \frac{F_i^{p} \cdot F_{ij}^{(c_ij)}}{\sum_{i}F_i^{p} \cdot F_{ij}^{(c_ij)}} $$
+$$F_{ij} = \frac{f(c_{ij})}{\sum_{i'}f(c_{i'j})}$$ 
+
+We can obtain $B_{ij}$ by:
+
+$$ B_{ij} = \frac{\tilde{P}_i \cdot F_{ij}}{\sum_{i'}\tilde{P}_{i'} \cdot F_{i'j}} $$
 
 # Let's code!
 
@@ -813,7 +815,7 @@ The match between workers and jobs is not determined by formal education alone. 
 
 For this reason, all education levels are allowed to compete for all TEER categories ($Q_t$ includes every segment). However, each segment's population is weighted by the share of its workers observed to hold each type of job. Let $E^{m,q,t}$ be the number of employed workers in the Census Division with education $q$, using mode $m$, and working in an occupation of type $t$. The matching share is:
 
-$$ s^{t \mid m,q} = \frac{E^{m,q,t}}{\sum_{t} E^{m,q,t}} $$
+$$ s^{t \mid m,q} = \frac{E^{m,q,t}}{\sum_{t'} E^{m,q,t'}} $$
 
 The population of segment $q$ and mode $m$ at origin $i$ that competes for opportunity type $t$ is then:
 
@@ -823,32 +825,32 @@ Because $\sum_t s^{t \mid m,q} = 1$, each worker is split across opportunity typ
 
 The population-balancing factor becomes:
 
-$$ F_{i}^{p,m,q,t} = \frac{P_i^{m,q,t}}{\sum_{q \in Q_t} \sum_m \sum_i P_i^{m,q,t}} $$
+$$ \tilde{P}_{i}^{m,q,t} = \frac{P_i^{m,q,t}}{\sum_{q' \in Q_t} \sum_{m'} \sum_{i'} P_{i'}^{m',q',t}} $$
 
-$F_{i}^{p,m,q,t}$ represents the proportion of the population competing for opportunity type $t$ that comes from origin $i$, segment $q$, and mode $m$.
+$\tilde{P}_{i}^{m,q,t}$ represents the proportion of the population competing for opportunity type $t$ that comes from origin $i$, segment $q$, and mode $m$.
 
 The impedance-balancing factor is represented by:
 
-$$F_{ij}^{c,m,q,t} = \frac{f^{m,q}(c_{ij})}{\sum_{q \in Q_t} \sum_m \sum_i f^{m,q}(c_{ij})} $$
+$$F_{ij}^{m,q,t} = \frac{f^{m,q}(c_{ij})}{\sum_{q' \in Q_t} \sum_{m'} \sum_{i'} f^{m',q'}(c_{i'j})} $$
 
-$F_{ij}^{c,m,q,t}$ represents the relative contribution of the impedance between origin $i$ and destination $j$ for mode $m$ and segment $q$, among all segments and modes competing for opportunity type $t$.
+$F_{ij}^{m,q,t}$ represents the relative contribution of the impedance between origin $i$ and destination $j$ for mode $m$ and segment $q$, among all segments and modes competing for opportunity type $t$.
 
 Note that each population group has its own impedance function, which means that access to an opportunity depends not only on the worker's matching share, but also on the travel behaviour associated with their population segment. For example, consider two groups competing for the same TEER category:
 
 | Population | Mode    | Travel time |                 Impedance |
 | ---------- | ------- | ----------: | ------------------------: |
-| University | Walk    |      30 min | ($f^{Walk,University}(30)$) |
-| College    | Walk    |      30 min |    ($f^{Walk,College}(30)$) |
+| University | Walk    |      30 min | $f^{Walk,University}(30)$ |
+| College    | Walk    |      30 min |    $f^{Walk,College}(30)$ |
  
 Although the travel time and transportation mode are identical, the two observations may result in different impedance values because they use different calibrated functions.
  
 The balancing factor is now represented by: 
 
-$$F_{ij}^{t,m,q,t} = \frac{F_i^{p,m,q,t} \cdot F_{ij}^{c,m,q,t}}{\sum_{q \in Q_t} \sum_m \sum_i F_i^{p,m,q,t} \cdot F_{ij}^{c,m,q,t}} $$
+$$B_{ij}^{m,q,t} = \frac{\tilde{P}_i^{m,q,t} \cdot F_{ij}^{m,q,t}}{\sum_{q' \in Q_t} \sum_{m'} \sum_{i'} \tilde{P}_{i'}^{m',q',t} \cdot F_{i'j}^{m',q',t}} $$
 
 Therefore, the Matching Multimodal Spatial Availability is: 
 
-$$MMSA_i^{m,q,t} = \sum_j O_j^{t} \cdot F_{ij}^{t,m,q,t}$$
+$$MMSA_i^{m,q,t} = \sum_j O_j^{t} \cdot B_{ij}^{m,q,t}$$
 
 This approach keeps the main property of spatial availability: every job of type $t$ is allocated exactly once. The output is still a number of jobs, so the matching measure is directly comparable with the original spatial availability measure. In addition, the competing population is consistent with the total labour force, because each worker is counted only once.
 

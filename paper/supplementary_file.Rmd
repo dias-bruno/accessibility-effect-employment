@@ -1,0 +1,147 @@
+---
+title: "The multiple facets of accessibility benefits: Weighted job-matching multimodal accessibility and its effect on employment status, income, and commute duration"
+subtitle: "Supplementary material"
+output:
+  pdf_document:
+    keep_tex: true
+header-includes:
+  - \usepackage{booktabs}
+  - \usepackage{longtable}
+  - \usepackage{float}
+  - \renewcommand{\thetable}{S\arabic{table}}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+	echo = FALSE,
+	message = FALSE,
+	warning = FALSE
+)
+
+library(here)
+library(dplyr)
+library(tidyr)
+library(knitr)
+library(kableExtra)
+
+data_rdc <- paste0(here::here(), "/paper/RDC_output/Santos_released/")
+```
+
+# Impedance functions
+
+The probability density functions are presented in Table \ref{tab:impedance-functions}. We calibrated them based on observed commute durations for each combination of census division, commuting mode and education level.
+
+```{r impedance-functions}
+mode_order <- c("Walking","Cycling","Public transit","Private vehicle")
+edu_order <- c("High school or no certificate", "College or apprenticeship certificate", "University certificate or higher")
+pcd_order <- c("Durham (3518)",
+               "York (3519)",
+               "Toronto (3520)",
+               "Peel (3521)",
+               "Halton (3524)",
+               "Hamilton (3525)")
+
+impedance_functions <- read.csv(paste0(data_rdc, "impedance_functions_mode_education.csv")) %>%
+  mutate(pcd_label = case_when(code == "3518" ~ "Durham (3518)",
+                               code == "3519" ~ "York (3519)",
+                               code == "3520" ~ "Toronto (3520)",
+                               code == "3521" ~ "Peel (3521)",
+                               code == "3524" ~ "Halton (3524)",
+                               code == "3525" ~ "Hamilton (3525)"),
+         mode_label = case_when(PwMode_label == "Walk" ~ "Walking",
+                                PwMode_label == "Bike" ~ "Cycling",
+                                PwMode_label == "Public transit" ~ "Public transit",
+                                PwMode_label == "Car-motorized" ~ "Private vehicle"),
+         Distribution = case_when(Distribution == "Log-normal" ~ "Lognormal",
+                                  TRUE ~ Distribution),
+         est_1 = formatC(est_1, format = "f", digits = 3),
+         est_2 = ifelse(Distribution == "Exponential", "-",
+                        formatC(est_2, format = "f", digits = 3)),
+         pcd_label = factor(pcd_label, levels = pcd_order),
+         mode_label = factor(mode_label, levels = mode_order),
+         Education = factor(Education, levels = edu_order)) %>%
+  arrange(pcd_label, mode_label, Education) %>%
+  mutate(across(c(pcd_label, mode_label, Education), as.character),
+         mode_label = ifelse(duplicated(paste(pcd_label, mode_label)), "", mode_label)) %>%
+  dplyr::select(pcd_label, mode_label, Education, Distribution, est_1, est_2)
+
+impedance_groups <- rle(impedance_functions$pcd_label)
+
+impedance_functions %>%
+  dplyr::select(-pcd_label) %>%
+  kable(format = "latex",
+        booktabs = TRUE, longtable = TRUE,
+        align = c("l", "l", "l", "r", "r"),
+        caption = paste0("Calibrated impedance functions by census division, commuting mode and education level."),
+        col.names = c("Transporation mode", "Highest level of education",
+                      "Impedance function", "Parameter 1", "Parameter 2")) %>%
+  kable_styling(latex_options = c("repeat_header", "HOLD_position"),
+                font_size = 8, full_width = FALSE) %>%
+  row_spec(0, bold = TRUE) %>%  row_spec(0, bold = TRUE) %>%
+  column_spec(1, width = "2.5cm") %>%
+  column_spec(2, width = "5.2cm") %>%
+  column_spec(3, width = "2.5cm") %>%
+  column_spec(4:5, width = "2cm") %>%
+  pack_rows(index = setNames(impedance_groups$lengths, impedance_groups$values)) %>%
+  footnote(general = c("For each probability distribution, Parameter 1 and Parameter 2 correspond to their standard defining parameters: the mean and standard deviation (for lognormal and normal), the rate and shape (for gamma), and the power (for exponential)."),
+           threeparttable = TRUE, general_title = "Note:", footnote_as_chunk = FALSE)
+```
+
+# Job-matching weights
+
+Table \ref{tab:matching-weights} presents the matching shares $s^{t \mid m,q}$ used to calculate the Matching Multimodal Spatial Availability. They represent the observed share of employed workers with education level $q$ and commuting mode $m$ employed in job type $t$. The shares sum to one across occupation types (Training, Education, Experience, and Responsibilities) for each education level and transportation mode. 
+
+```{r matching-weights}
+teer_order <- c("High school or short-term experience (4 - 5)",
+                "College or apprenticeship (2 - 3)",
+                "Management or professional (0 - 1)")
+
+matching_weights <- read.csv(paste0(data_rdc, "pcd_categories_share.csv")) %>%
+  mutate(pcd_label = case_when(PCD == "3518" ~ "Durham (3518)",
+                               PCD == "3519" ~ "York (3519)",
+                               PCD == "3520" ~ "Toronto (3520)",
+                               PCD == "3521" ~ "Peel (3521)",
+                               PCD == "3524" ~ "Halton (3524)",
+                               PCD == "3525" ~ "Hamilton (3525)"),
+         mode_label = case_when(PwMode_label == "Walk" ~ "Walking",
+                                PwMode_label == "Bike" ~ "Cycling",
+                                PwMode_label == "Public transit" ~ "Public transit",
+                                PwMode_label == "Car-motorized" ~ "Private vehicle"),
+         share = formatC((share_employed*100), format = "f", digits = 2),
+         pcd_label = factor(pcd_label, levels = pcd_order),
+         mode_label = factor(mode_label, levels = mode_order),
+         Education = factor(Education, levels = edu_order),
+         TEER = factor(TEER, levels = teer_order)) %>%
+  arrange(pcd_label, mode_label, Education, TEER) %>%
+  dplyr::select(pcd_label, mode_label, Education, TEER, share) %>%
+  pivot_wider(names_from = TEER, values_from = share) %>%
+  mutate(across(c(pcd_label, mode_label, Education), as.character),
+         mode_label = ifelse(duplicated(paste(pcd_label, mode_label)), "", mode_label),
+ 
+                 `High school or short-term experience (4 - 5)` = ifelse(is.na(`High school or short-term experience (4 - 5)`),"0.00",`High school or short-term experience (4 - 5)`),
+         
+                 `Management or professional (0 - 1)` = ifelse(is.na(`Management or professional (0 - 1)`),"0.00",`Management or professional (0 - 1)`),
+         
+                 `College or apprenticeship (2 - 3)` = ifelse(is.na(`College or apprenticeship (2 - 3)`),"0.00",`College or apprenticeship (2 - 3)`))
+
+weights_groups <- rle(matching_weights$pcd_label)
+
+matching_weights %>%
+  dplyr::select(-pcd_label) %>%
+  kable(format = "latex",
+        booktabs = TRUE, longtable = TRUE,
+        align = c("l", "l", "c", "c", "c"),
+        caption = paste0("Matching weights by census division, commuting mode and education level in percentage (\\%)."),
+        col.names = c("Mode", "Highest level of education",
+                      "High school or short-term experience",
+                      "College or apprenticeship",
+                      "Management or professional")) %>%
+  kable_styling(latex_options = c("repeat_header", "HOLD_position"),
+                font_size = 8, full_width = FALSE) %>%
+  add_header_above(c(" " = 2, "TEER category" = 3), bold = TRUE) %>%
+  row_spec(0, bold = TRUE) %>%
+  column_spec(1, width = "2.5cm") %>%
+  column_spec(2, width = "5.2cm") %>%
+  column_spec(3:5, width = "2.3cm") %>%
+  pack_rows(index = setNames(weights_groups$lengths, weights_groups$values))
+```

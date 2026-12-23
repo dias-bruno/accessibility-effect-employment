@@ -1,0 +1,211 @@
+"PCD","PCDNAME","PR","PRNAME","TEER","Education","PwMode_label","employed_pop","total_employed_pop","share_employed"
+"3518","Durham","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Walk",740,1400,0.528571428571429
+"3518","Durham","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Bike",60,105,0.571428571428571
+"3518","Durham","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Public transit",2630,4825,0.545077720207254
+"3518","Durham","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Car-motorized",27310,50905,0.536489539337982
+"3518","Durham","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Walk",280,1610,0.173913043478261
+"3518","Durham","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Public transit",690,3425,0.201459854014599
+"3518","Durham","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Car-motorized",12495,75300,0.16593625498008
+"3518","Durham","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Walk",335,3140,0.106687898089172
+"3518","Durham","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Public transit",525,4290,0.122377622377622
+"3518","Durham","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Car-motorized",9365,74605,0.125527779639434
+"3518","Durham","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Walk",375,1400,0.267857142857143
+"3518","Durham","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Bike",25,105,0.238095238095238
+"3518","Durham","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Public transit",1240,4825,0.25699481865285
+"3518","Durham","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Car-motorized",15060,50905,0.295845201846577
+"3518","Durham","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Walk",705,1610,0.437888198757764
+"3518","Durham","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Bike",30,70,0.428571428571429
+"3518","Durham","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Public transit",1690,3425,0.493430656934307
+"3518","Durham","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Car-motorized",44945,75300,0.596879150066401
+"3518","Durham","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Walk",670,3140,0.213375796178344
+"3518","Durham","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Bike",55,290,0.189655172413793
+"3518","Durham","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Public transit",1095,4290,0.255244755244755
+"3518","Durham","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Car-motorized",26485,74605,0.355003015883654
+"3518","Durham","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Walk",285,1400,0.203571428571429
+"3518","Durham","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Bike",20,105,0.19047619047619
+"3518","Durham","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Public transit",955,4825,0.197927461139896
+"3518","Durham","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Car-motorized",8535,50905,0.167665258815441
+"3518","Durham","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Walk",625,1610,0.388198757763975
+"3518","Durham","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Bike",40,70,0.571428571428571
+"3518","Durham","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Public transit",1045,3425,0.305109489051095
+"3518","Durham","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Car-motorized",17860,75300,0.237184594953519
+"3518","Durham","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Walk",2135,3140,0.679936305732484
+"3518","Durham","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Bike",235,290,0.810344827586207
+"3518","Durham","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Public transit",2670,4290,0.622377622377622
+"3518","Durham","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Car-motorized",38755,74605,0.519469204476912
+"3519","York","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Walk",1655,3350,0.494029850746269
+"3519","York","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Bike",110,295,0.372881355932203
+"3519","York","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Public transit",6585,11295,0.583001328021248
+"3519","York","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Car-motorized",65765,122470,0.536988650281702
+"3519","York","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Walk",255,1515,0.168316831683168
+"3519","York","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Bike",25,190,0.131578947368421
+"3519","York","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Public transit",730,4155,0.175691937424789
+"3519","York","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Car-motorized",16390,80820,0.202796337540213
+"3519","York","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Walk",335,3585,0.0934449093444909
+"3519","York","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Public transit",570,5620,0.101423487544484
+"3519","York","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Car-motorized",15320,102660,0.149230469511007
+"3519","York","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Walk",840,3350,0.250746268656716
+"3519","York","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Bike",80,295,0.271186440677966
+"3519","York","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Public transit",2770,11295,0.245241257193448
+"3519","York","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Car-motorized",35655,122470,0.291132522250347
+"3519","York","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Walk",615,1515,0.405940594059406
+"3519","York","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Bike",90,190,0.473684210526316
+"3519","York","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Public transit",1950,4155,0.469314079422383
+"3519","York","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Car-motorized",44900,80820,0.555555555555556
+"3519","York","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Walk",835,3585,0.232914923291492
+"3519","York","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Bike",115,525,0.219047619047619
+"3519","York","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Public transit",1450,5620,0.258007117437722
+"3519","York","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Car-motorized",35555,102660,0.346337424508085
+"3519","York","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Walk",855,3350,0.255223880597015
+"3519","York","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Bike",105,295,0.355932203389831
+"3519","York","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Public transit",1940,11295,0.171757414785303
+"3519","York","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Car-motorized",21050,122470,0.171878827467951
+"3519","York","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Walk",645,1515,0.425742574257426
+"3519","York","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Bike",75,190,0.394736842105263
+"3519","York","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Public transit",1475,4155,0.354993983152828
+"3519","York","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Car-motorized",19530,80820,0.241648106904232
+"3519","York","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Walk",2415,3585,0.673640167364017
+"3519","York","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Bike",410,525,0.780952380952381
+"3519","York","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Public transit",3600,5620,0.640569395017794
+"3519","York","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Car-motorized",51785,102660,0.504432105980908
+"3520","Toronto","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Walk",19645,32895,0.597203222374221
+"3520","Toronto","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Bike",5120,8790,0.582480091012514
+"3520","Toronto","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Public transit",38060,92365,0.412060845558383
+"3520","Toronto","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Car-motorized",100910,199885,0.504840283162819
+"3520","Toronto","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Walk",2180,10870,0.200551977920883
+"3520","Toronto","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Bike",395,2985,0.132328308207705
+"3520","Toronto","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Public transit",5900,49425,0.119372787051088
+"3520","Toronto","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Car-motorized",20310,122735,0.165478469874119
+"3520","Toronto","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Walk",2110,16845,0.125259720985456
+"3520","Toronto","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Bike",465,3975,0.116981132075472
+"3520","Toronto","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Public transit",4540,65895,0.0688974884285606
+"3520","Toronto","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Car-motorized",18930,161020,0.117563035647746
+"3520","Toronto","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Walk",6950,32895,0.211278309773522
+"3520","Toronto","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Bike",2075,8790,0.236063708759954
+"3520","Toronto","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Public transit",27745,92365,0.30038434471932
+"3520","Toronto","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Car-motorized",59385,199885,0.297095830102309
+"3520","Toronto","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Walk",5045,10870,0.464121435142594
+"3520","Toronto","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Bike",1635,2985,0.547738693467337
+"3520","Toronto","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Public transit",23555,49425,0.476580677794638
+"3520","Toronto","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Car-motorized",66910,122735,0.545158267812767
+"3520","Toronto","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Walk",4420,16845,0.262392401306026
+"3520","Toronto","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Bike",1155,3975,0.290566037735849
+"3520","Toronto","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Public transit",16065,65895,0.243796949692693
+"3520","Toronto","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Car-motorized",56715,161020,0.35222332629487
+"3520","Toronto","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Walk",6300,32895,0.191518467852257
+"3520","Toronto","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Bike",1595,8790,0.181456200227531
+"3520","Toronto","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Public transit",26560,92365,0.287554809722297
+"3520","Toronto","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Car-motorized",39590,199885,0.198063886734873
+"3520","Toronto","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Walk",3645,10870,0.335326586936523
+"3520","Toronto","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Bike",955,2985,0.319932998324958
+"3520","Toronto","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Public transit",19970,49425,0.404046535154274
+"3520","Toronto","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Car-motorized",35515,122735,0.289363262313114
+"3520","Toronto","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Walk",10315,16845,0.612347877708519
+"3520","Toronto","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Bike",2355,3975,0.592452830188679
+"3520","Toronto","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Public transit",45290,65895,0.687305561878746
+"3520","Toronto","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Car-motorized",85375,161020,0.530213638057384
+"3521","Peel","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Walk",1680,3870,0.434108527131783
+"3521","Peel","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Bike",115,330,0.348484848484849
+"3521","Peel","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Public transit",8055,21645,0.372141372141372
+"3521","Peel","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Car-motorized",65390,154235,0.423963432424547
+"3521","Peel","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Walk",335,2140,0.156542056074766
+"3521","Peel","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Bike",20,185,0.108108108108108
+"3521","Peel","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Public transit",1030,11245,0.0915962650066696
+"3521","Peel","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Car-motorized",17145,110295,0.155446756425949
+"3521","Peel","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Walk",375,4150,0.0903614457831325
+"3521","Peel","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Bike",25,590,0.0423728813559322
+"3521","Peel","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Public transit",855,16940,0.0504722550177096
+"3521","Peel","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Car-motorized",15590,146895,0.10613022907519
+"3521","Peel","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Walk",1045,3870,0.270025839793282
+"3521","Peel","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Bike",100,330,0.303030303030303
+"3521","Peel","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Public transit",5820,21645,0.268884268884269
+"3521","Peel","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Car-motorized",50215,154235,0.325574610172788
+"3521","Peel","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Walk",935,2140,0.436915887850467
+"3521","Peel","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Bike",90,185,0.486486486486487
+"3521","Peel","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Public transit",4330,11245,0.385060026678524
+"3521","Peel","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Car-motorized",60160,110295,0.545446303096242
+"3521","Peel","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Walk",945,4150,0.227710843373494
+"3521","Peel","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Bike",150,590,0.254237288135593
+"3521","Peel","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Public transit",3325,16940,0.196280991735537
+"3521","Peel","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Car-motorized",52290,146895,0.355968548963545
+"3521","Peel","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Walk",1145,3870,0.295865633074935
+"3521","Peel","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Bike",115,330,0.348484848484849
+"3521","Peel","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Public transit",7770,21645,0.358974358974359
+"3521","Peel","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Car-motorized",38630,154235,0.250461957402665
+"3521","Peel","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Walk",870,2140,0.406542056074766
+"3521","Peel","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Bike",75,185,0.405405405405405
+"3521","Peel","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Public transit",5885,11245,0.523343708314807
+"3521","Peel","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Car-motorized",32990,110295,0.29910694047781
+"3521","Peel","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Walk",2830,4150,0.681927710843373
+"3521","Peel","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Bike",415,590,0.703389830508475
+"3521","Peel","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Public transit",12760,16940,0.753246753246753
+"3521","Peel","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Car-motorized",79015,146895,0.537901221961265
+"3524","Halton","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Walk",955,1915,0.498694516971279
+"3524","Halton","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Bike",130,225,0.577777777777778
+"3524","Halton","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Public transit",3195,4550,0.702197802197802
+"3524","Halton","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Car-motorized",34760,60355,0.575925772512634
+"3524","Halton","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Walk",215,1080,0.199074074074074
+"3524","Halton","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Public transit",410,1485,0.276094276094276
+"3524","Halton","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Car-motorized",9075,43440,0.208908839779006
+"3524","Halton","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Walk",295,2840,0.10387323943662
+"3524","Halton","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Public transit",250,2010,0.124378109452736
+"3524","Halton","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Car-motorized",7095,49525,0.143260979303382
+"3524","Halton","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Walk",460,1915,0.240208877284595
+"3524","Halton","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Bike",40,225,0.177777777777778
+"3524","Halton","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Public transit",850,4550,0.186813186813187
+"3524","Halton","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Car-motorized",15725,60355,0.260541794383233
+"3524","Halton","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Walk",525,1080,0.486111111111111
+"3524","Halton","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Bike",60,105,0.571428571428571
+"3524","Halton","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Public transit",640,1485,0.430976430976431
+"3524","Halton","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Car-motorized",24045,43440,0.553522099447514
+"3524","Halton","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Walk",635,2840,0.223591549295775
+"3524","Halton","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Bike",85,470,0.180851063829787
+"3524","Halton","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Public transit",515,2010,0.256218905472637
+"3524","Halton","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Car-motorized",15460,49525,0.312165572942958
+"3524","Halton","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Walk",500,1915,0.261096605744125
+"3524","Halton","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Bike",55,225,0.244444444444444
+"3524","Halton","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Public transit",505,4550,0.110989010989011
+"3524","Halton","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Car-motorized",9870,60355,0.163532433104134
+"3524","Halton","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Walk",340,1080,0.314814814814815
+"3524","Halton","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Bike",45,105,0.428571428571429
+"3524","Halton","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Public transit",435,1485,0.292929292929293
+"3524","Halton","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Car-motorized",10320,43440,0.237569060773481
+"3524","Halton","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Walk",1910,2840,0.672535211267606
+"3524","Halton","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Bike",385,470,0.819148936170213
+"3524","Halton","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Public transit",1245,2010,0.619402985074627
+"3524","Halton","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Car-motorized",26970,49525,0.54457344775366
+"3525","Hamilton","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Walk",1305,2485,0.525150905432596
+"3525","Hamilton","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Bike",285,495,0.575757575757576
+"3525","Hamilton","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Public transit",1285,3635,0.353507565337001
+"3525","Hamilton","35","Ontario","Management or professional (0 - 1)","University certificate or higher","Car-motorized",24510,44710,0.548199507940058
+"3525","Hamilton","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Walk",340,2240,0.151785714285714
+"3525","Hamilton","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Bike",30,215,0.13953488372093
+"3525","Hamilton","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Public transit",355,3730,0.0951742627345844
+"3525","Hamilton","35","Ontario","Management or professional (0 - 1)","College or apprenticeship certificate","Car-motorized",9340,56650,0.164872021182701
+"3525","Hamilton","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Walk",310,3955,0.0783817951959545
+"3525","Hamilton","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Public transit",390,6690,0.0582959641255605
+"3525","Hamilton","35","Ontario","Management or professional (0 - 1)","High school or no certificate","Car-motorized",6555,61340,0.106863384414738
+"3525","Hamilton","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Walk",640,2485,0.257545271629779
+"3525","Hamilton","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Bike",120,495,0.242424242424242
+"3525","Hamilton","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Public transit",1165,3635,0.320495185694635
+"3525","Hamilton","35","Ontario","College or apprenticeship (2 - 3)","University certificate or higher","Car-motorized",12175,44710,0.272310445090584
+"3525","Hamilton","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Walk",1125,2240,0.502232142857143
+"3525","Hamilton","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Bike",115,215,0.534883720930233
+"3525","Hamilton","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Public transit",1790,3730,0.479892761394102
+"3525","Hamilton","35","Ontario","College or apprenticeship (2 - 3)","College or apprenticeship certificate","Car-motorized",33845,56650,0.597440423654016
+"3525","Hamilton","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Walk",1135,3955,0.286978508217446
+"3525","Hamilton","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Bike",145,505,0.287128712871287
+"3525","Hamilton","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Public transit",1485,6690,0.221973094170404
+"3525","Hamilton","35","Ontario","College or apprenticeship (2 - 3)","High school or no certificate","Car-motorized",21360,61340,0.348223019237039
+"3525","Hamilton","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Walk",540,2485,0.217303822937626
+"3525","Hamilton","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Bike",90,495,0.181818181818182
+"3525","Hamilton","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Public transit",1185,3635,0.325997248968363
+"3525","Hamilton","35","Ontario","High school or short-term experience (4 - 5)","University certificate or higher","Car-motorized",8025,44710,0.179490046969358
+"3525","Hamilton","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Walk",775,2240,0.345982142857143
+"3525","Hamilton","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Bike",70,215,0.325581395348837
+"3525","Hamilton","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Public transit",1585,3730,0.424932975871314
+"3525","Hamilton","35","Ontario","High school or short-term experience (4 - 5)","College or apprenticeship certificate","Car-motorized",13465,56650,0.237687555163283
+"3525","Hamilton","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Walk",2510,3955,0.634639696586599
+"3525","Hamilton","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Bike",360,505,0.712871287128713
+"3525","Hamilton","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Public transit",4815,6690,0.719730941704036
+"3525","Hamilton","35","Ontario","High school or short-term experience (4 - 5)","High school or no certificate","Car-motorized",33425,61340,0.544913596348223

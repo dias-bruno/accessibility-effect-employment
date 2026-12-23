@@ -1052,8 +1052,11 @@ The shares of each education-mode combination sum to one across TEER categories:
 pcd_categories_share %>% 
   group_by(PCD, Education, PwMode_label) %>% 
   summarise(total_share = sum(share_employed))
-```write.csv(job_education_matching, 
+
+write.csv(job_education_matching, 
           paste0("~/Documents/packages/accessibility-effect-employment/paper/RDC_output/Santos_released/", "job_education_matching.csv"), row.names=FALSE)
+```
+
 For paper:
 
 ```{r}

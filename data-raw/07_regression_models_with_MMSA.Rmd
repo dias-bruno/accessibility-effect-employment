@@ -1,0 +1,2315 @@
+---
+title: "Linking job accessibility to employment outcomes"
+runningheader: "Matching multimodal spatial availability and employment outcomes" # only for pdf output
+subtitle: "Matching multimodal spatial availability and employment status, employment income and commute duration" # only for html output
+author: "Bruno Santos & Antonio Paez"
+date: "`r Sys.Date()`"
+output:
+  tufte::tufte_html: default
+  tufte::tufte_handout:
+    citation_package: natbib
+    latex_engine: xelatex
+  tufte::tufte_book:
+    citation_package: natbib
+    latex_engine: xelatex
+bibliography: skeleton.bib
+link-citations: yes
+editor_options:
+  markdown:
+    wrap: 72
+---
+
+```{r setup, include=FALSE}
+# layout configuration 
+# library(tufte)
+#library(knitr)
+#options(htmltools.dir.version = FALSE)
+#knitr::opts_chunk$set(warning = FALSE, message = FALSE)
+```
+
+This Rmarkdown file is part of the
+[**CommuteCA**](https://github.com/dias-bruno/CommuteCA) package. This
+package was created in conjunction with the office of the [*Research
+Data Center* at *McMaster University*](https://rdc.mcmaster.ca/), the
+[*Sherman Centre for Digital Scholarship*](https://scds.ca/) and the
+[*Mobilizing Justice*](https://mobilizingjustice.ca/)[^1].
+
+[^1]: This file documents the code used to estimate the models of the
+    study on Matching Multimodal Spatial Availability (MMSA) and
+    employment outcomes in the Greater Toronto and Hamilton Area (GTHA).
+    It was run inside the Research Data Centre with the confidential
+    2021 Census microdata. To run it outside the RDC, use the test data
+    of the package and *update* the addresses in the chunks.
+
+The [**CommuteCA**](https://github.com/dias-bruno/CommuteCA) R package
+was created to develop standardized methods for transport analysis in
+research, particularly for analysis using the [*2021 Census of
+Population*](https://www12.statcan.gc.ca/census-recensement/index-eng.cfm)
+from Statistics Canada. We focused our efforts on the [*Commuting
+Reference
+Guide*](https://www12.statcan.gc.ca/census-recensement/2021/ref/98-500/011/98-500-x2021011-eng.cfm),
+which provides valuable variables and information on commuting for the
+Canadian population aged 15 and older living in private households.
+
+# Section objectives
+
+In the previous section, we developed spatial filters to address the
+likely endogeneity between accessibility measures and individual
+outcomes. Building on this, we now estimate regression models to examine
+how job accessibility, measured with the Matching Multimodal Spatial
+Availability (MMSA), is associated with three employment outcomes:
+employment status, employment income and commute duration.
+
+## Suggested Readings
+
+-   Bastiaanssen, J., Johnson, D., & Lucas, K. (2025). *The relationship
+    between individual employment probabilities and accessibility to
+    matching jobs: A study of the Netherlands*. Transportation Research
+    Part A: Policy and Practice, 193, 104398.
+-   Cunningham, S. (2021). *Causal inference: The mixtape*. Yale
+    university press.
+-   Terza, J. V., Basu, A., & Rathouz, P. J. (2008). *Two-stage
+    residual inclusion estimation: Addressing endogeneity in health
+    econometric modeling*. Journal of Health Economics, 27(3), 531-543.
+-   Wooldridge, J. M. (2010). *Econometric analysis of cross section
+    and panel data*. MIT Press.
+
+# Models
+
+We estimate three models, one for each employment outcome. All models
+use the population weights of the Census (`CompW1`), the three MMSA
+indicators (active, public transit and private vehicle), and the same
+set of control variables.
+
+| Population | Outcome (variable) | Type | Model | Endogeneity correction |
+|------------------|------------------|------------------|------------------|------------------|
+| Labour force | Employment status (`LBR_FORC`) | Binary | Weighted logistic regression | Two-Stage Residual Inclusion (2SRI) |
+| Employed commuters | Employment income (`EmpIn`, log) | Continuous | Weighted linear regression | Two-Stage Least Squares (2SLS) |
+| Employed commuters | Commute duration (`PWDUR`, log) | Continuous | Weighted linear regression | Two-Stage Least Squares (2SLS) |
+
+: Regression models estimated in this file.
+
+The models differ in how accessibility interacts with other variables:
+
+-   In the **employment status** model, each MMSA indicator is
+    interacted with the highest level of education, so that the slope
+    of accessibility can differ by education group.
+-   In the **employment income** and **commute duration** models,
+    active and transit accessibility are interacted with indicators of
+    whether the person commutes by that mode (`Active`, `Transit`), so
+    that the slope can differ between users and non-users of each mode.
+
+All continuous variables used in the models (MMSA, spatial filters,
+age, population density and shelter-cost-to-income ratio) are
+standardized with their weighted mean and standard deviation, so that
+coefficients refer to one standard deviation (SD).
+
+The control variables are:
+
+-   Education level (`Education`)
+-   Main mode of commuting (`PwMode_label`), only in the linear models
+-   Respondent's age (`AGE`)
+-   Gender (`Gender`)
+-   Disability indicator (`Disability`)
+-   Temporary resident or refugee status (`Temporary_or_refugee`)
+-   Racialized identity (`Visible_minority`)
+-   Single-parent household (`Single_parent`)
+-   Number of children under age 5 in the family (`CFKID0T5`)
+-   Family size (`CFCNT_PP`)
+-   Population centre category (`Pop_centre`)
+-   Population density of the dissemination area (`Pop_density`)
+-   Tenure (`Tenu_label`), dwelling type (`DTYPE_label`), period of
+    construction (`Built_label`), need for major repairs
+    (`Rpair_label`), shelter-cost-to-income ratio (`STIR`) and number
+    of bedrooms needed (`BEDNEED`)
+
+To address potential endogeneity, we use the spatial filters as
+instrumental variables in a two-stage approach:
+
+-   **Linear models (2SLS)**. The MMSA indicators and their interactions
+    are treated as endogenous and instrumented by the spatial filters
+    and their interactions with the mode indicators. Both stages are
+    estimated together with `survey::svyivreg()`, and the diagnostics
+    (weak instruments, Wu-Hausman) are obtained with
+    `estimatr::iv_robust()`.
+-   **Logistic model (2SRI)**. In the first stage, each MMSA indicator
+    is regressed on all spatial filters, their interactions with
+    education, and the control variables. In the second stage, the
+    first-stage residuals are added to the logistic regression together
+    with the original MMSA indicators. The significance of a residual
+    is a test of the exogeneity of the corresponding indicator.
+
+The models are estimated with
+[survey](https://cran.r-project.org/web/packages/survey/index.html).
+
+# Let's code!
+
+Load the packages:
+
+```{r load-packages}
+#library(CommuteCA)
+library(dplyr) # A Grammar of Data Manipulation
+library(here) # Enables easy file referencing in project-oriented workflows
+library(survey) # Tools for analyzing complex survey samples with weights, strata, and clustering
+library(svyVGAM) # Tools for analyzing complex survey samples with weights, strata, and clustering
+library(tidyr) # Tools for tidying data: reshaping, pivoting, separating, and uniting columns
+library(stringr) # Consistent, simple functions for working with strings
+library(car) # Applied regression tools, including diagnostics, recoding, and ANOVA utilities
+library(sf) # Support for simple features: a standardized way to encode spatial vector data
+library(Hmisc) # To calculate weighted quintiles
+#library(mlogit) # To create nested models
+library(marginaleffects)
+library(MASS)
+library(ggplot2)
+library(estimatr)
+```
+
+## Data and Folders
+
+Reading census data and creating a R data frame[^2]:
+
+[^2]: Inside the RDC, uncomment the first chunk and insert the address
+    of the original Census file. Outside the RDC, uncomment the chunk
+    that loads the test data of the package.
+
+```{r}
+# For the original Census data set
+# files_address <- paste0(here(),"/data-ignore-inputs/census_test_toronto_v4.csv") # insert-the-RDC-address!!!
+# census <- read.csv(files_address, header = TRUE)
+# census_backup <- census
+```
+
+If the original Census dataset available in the RDC is not in .csv
+(comma-separated values) format but is instead provided in other formats
+such as SPSS, SAS, or SAS Data, you can use the foreign package (a
+built-in R library) to import it:
+
+```{r}
+# library(foreign)
+# foreign::read.dta(files_address) # For Stata
+# foreign::read.spss(files_address) # For SPSS
+# There are many other options! You can search for this library in the 'Packages' window and explore additional functions for reading your file. 
+```
+
+Or if you have installed *CommuteCA*, you can access the *test* data:
+
+```{r load-census-data}
+#data("census_test_data")
+#census <- census_test_data
+# census_backup <- census
+```
+
+Removing all objects from the workspace, except the Census data:
+
+```{r}
+rm(list = setdiff(ls(), c("census","census_backup")))
+```
+
+| ⚠️**NOTE:** If the code above did not run correctly, you probably are experiencing a file address error. Try to identify the correct address and update the chunk that reads the Census file to continue.
+
+Setting the folder with the accessibility measures and spatial filters.
+The study area is the GTHA, and the spatial unit is the census tract
+(CT):
+
+```{r}
+study_area_label <- "GTAH"
+spatial_unit <- "CT"
+spatial_unit_identifier <- "CTUID"
+
+study_area_folder <- paste0(here::here(),"/data-raw/output/",
+study_area_label,"/")
+study_area_folder
+```
+
+We read two accessibility indicators:
+
+-   Multimodal spatial availability (SA), considering active, public
+    transit and car-motorized modes.
+-   Matching multimodal spatial availability (MMSA), considering active,
+    public transit and car-motorized modes, and education levels.
+
+Only the MMSA is used in the final models. The SA is read and joined to
+the respondents for comparison. We use a single active mode instead of
+walking and cycling because the two indicators were highly correlated
+(Pearson correlation above 0.80). Each file also contains the spatial
+filter of each indicator (columns starting with `Sf_`).
+
+```{r read-accessibility}
+# Folder  
+measures_folder <- paste0(study_area_folder,"/",spatial_unit,
+                          "/spatial-filter-measures/")
+
+# Read file
+SA_mode <- read.csv(paste0(measures_folder, 
+                           "SA_mode_active_sf.csv"), 
+                    colClasses = c("character", "character",
+                                   "numeric","numeric",
+                                   "numeric","numeric")) %>% 
+  mutate(PwMode_label = 
+           case_when(PwMode_label == "Car-motorized" ~ "Car",
+                     PwMode_label == "Public transit" ~ "Transit",
+                     TRUE ~ PwMode_label)
+         )
+```
+
+Converting the SA table to a wide table in order to link it with each
+survey respondent:
+
+```{r}
+SA_mode_wide <- SA_mode %>%
+  rename(SA = SA_im, 
+         Sf_SA = Sf_SA_im,
+         SA_pp = SA_pp_im,
+         Sf_SA_pp = Sf_SA_pp_im
+         ) %>%
+  pivot_wider(id_cols = spatial_unit_identifier,
+              names_from = PwMode_label, 
+              values_from = c(SA, SA_pp, Sf_SA, Sf_SA_pp),
+              names_sep = "_") 
+
+head(SA_mode_wide)
+```
+
+Reading the MMSA. Unlike the SA, the MMSA varies by education level, so
+the file has one row per CT, mode and education level:
+
+```{r read-MSSA}
+# Read file
+MMSA_mode <- read.csv(paste0(measures_folder, 
+                             "MMSA_mode_education_active_sf.csv"), 
+                    colClasses = c("character", "character","character",
+                                   "numeric","numeric",
+                                   "numeric","numeric")) %>% 
+  mutate(PwMode_label = 
+           case_when(PwMode_label == "Car-motorized" ~ "Car",
+                     PwMode_label == "Public transit" ~ "Transit",
+                     TRUE ~ PwMode_label)
+         )
+```
+
+Converting the MMSA table to a wide table. The result has one row per
+CT and education level, and one column per mode:
+
+```{r}
+MMSA_mode_wide <- MMSA_mode %>%
+  rename(MMSA = SA_ime, 
+         Sf_MMSA = Sf_SA_ime,
+         MMSA_pp = SA_pp_ime,
+         Sf_MMSA_pp = Sf_SA_pp_ime
+         ) %>%
+  pivot_wider(id_cols = c(spatial_unit_identifier, Education),
+              names_from = PwMode_label, 
+              values_from = c(MMSA, MMSA_pp, Sf_MMSA, Sf_MMSA_pp),
+              names_sep = "_") 
+
+head(MMSA_mode_wide)
+```
+
+Reading the spatial unit geometries.
+
+Dissemination areas (used to calculate population density):
+
+```{r}
+# Update this address if necessary
+directory_spatial_files <- paste0(study_area_folder,"spatial-files/") 
+
+dissemination_areas <- st_read(paste0(directory_spatial_files, "dissemination_areas.gpkg"))
+```
+
+Reading the census tract geometries:
+
+```{r}
+census_tracts <- st_read(paste0(directory_spatial_files, "census_tracts.gpkg"))
+```
+
+Reading the census subdivision geometries:
+
+```{r}
+census_subdivisions <- st_read(paste0(directory_spatial_files, "census_subdivisions.gpkg"))
+```
+
+Setting folders to export files:
+
+```{r directory-export}
+diretorio_export <- paste0(study_area_folder, spatial_unit,  "/regression-measures/") # Update the address to export the data, if necessary
+
+if(!dir.exists(diretorio_export)){
+  dir.create(diretorio_export, recursive = TRUE)}
+
+diretorio_export_images <- paste0(study_area_folder, spatial_unit,"/regression-figures/") # Update the address to export the data, if necessary
+
+if(!dir.exists(diretorio_export_images)){
+  dir.create(diretorio_export_images, recursive = TRUE)}
+```
+
+## Preprocessing files
+
+We filter the census data frame to the six census divisions of the GTHA:
+Durham, York, Toronto, Peel, Halton and Hamilton[^3].
+
+[^3]: To select another study area, replace the codes in the chunk
+    below. Please, check the dictionary to have more information about
+    the [provinces
+    code](https://www12.statcan.gc.ca/census-recensement/2021/ref/dict/tab/index-eng.cfm?ID=t1_8),
+    [census
+    divisions](https://www12.statcan.gc.ca/census-recensement/2021/ref/dict/az/Definition-eng.cfm?ID=geo008),
+    and [census metropolitan
+    areas](https://www12.statcan.gc.ca/census-recensement/2021/ref/dict/az/Definition-eng.cfm?ID=geo009)
+
+```{r filter-boundaries}
+pcd_codes <- c("3518", # Durham
+          "3519", # York
+          "3520", # Toronto
+          "3521", # Peel
+          "3524", # Halton
+          "3525" # Hamilton
+          )
+
+# Filtering by census division
+ census_filtered <- census %>%
+   # Only select respondents who live in  Toronto
+                    filter(PCD %in% pcd_codes)
+```
+
+According to the census code book, the variable 'PwMode' has the
+following possible values:
+
+-   -3: Not applicable.
+-   1: Car, truck or van - as a driver.
+-   2: Car, truck or van - as a passenger.
+-   3: Bus.
+-   4: Subway or elevated rail.
+-   5: Light rail, streetcar or commuter train.
+-   6: Passenger ferry.
+-   7: Walked.
+-   8: Bicycle.
+-   9: Motorcycle, scooter or moped.
+-   10: Other method.
+
+According to the Census 2021, an 'Employed' person refers to those who,
+during the reference period, had a labour force status of
+'employed.'[^4]. In addition, the labour force is made up of the
+employed population and the unemployed population. This variable can
+assume the values:
+
+[^4]: Those who, during the reference period: (a) Did any work at all at
+    a job or business, that is, paid work in the context of an
+    employer-employee relationship, or self-employment. This also
+    includes persons who did unpaid family work, which is defined as
+    unpaid work contributing directly to the operation of a farm,
+    business or professional practice owned and operated by a related
+    member of the same household; or (b) Had a job but were not at work
+    due to factors such as their own illness or disability, personal or
+    family responsibilities, vacation or a labour dispute. This category
+    excludes persons not at work because they were on layoff or between
+    casual jobs, and those who did not then have a job (even if they had
+    a job to start at a future date).
+
+-   -3: Not Applicable, \< 15 years
+-   1: In Labour Force, Employed
+-   2: In Labour Force, Unemployed
+-   3: Not in Labour Force
+
+In the next chunk, we select the variables used in the analysis and
+keep only people in the labour force (employed or unemployed). Besides
+the variables that define the outcomes and controls, we keep the
+variables used to filter the sample (`Mob5`, `MRNFY2`, `REASN`, `LayAB`,
+`PWStat` and `LOKWK`):
+
+```{r lf-selection}
+census_vetting <- census_filtered  %>%
+  dplyr::select("Frame_ID", "PRCDDA", "PR", "CMA",  "PCD",
+                "POP_CNTR_IND","CompW1", "LBR_FORC", "CfInc_AT", 
+                "CFCNT_PP", "CF_PnCF_NumEarners", "PWDA","PWPR", "PWCD", 
+                "PWCMA", "PWDUR", "PWDist", "PwMode", "AGE",
+                "HCDD_7V", "LayAB", "REASN", "MRNFY2", "PWStat", 
+                Tenur, DType, Built, STIR, BEDNEED, Rpair, 
+                "GENDER_BINARY", "LoLICOA", "LoLIMA", "ACTLMFLG", 
+                "CFAMSTSIMPLE", "IMMCAT5", "PerImmA", "DVisMin", 
+                "CFKID0T5", "Weeks", "LOKWK","Mob5", EmpIn, Hours, JOBPERM ,
+                "GovtI_SocAssist")
+
+census_filtered <- census_filtered %>% 
+  filter(LBR_FORC == 1 | LBR_FORC == 2) %>%
+  dplyr::select(names(census_vetting))
+```
+
+The remaining code book entries describe the variables used to create
+the labels in the next chunk.
+
+According to the census code book, the variable 'GENDER_BINARY' has the
+following possible values:[^6]
+
+[^6]: Given that the non-binary population is small, data aggregation to
+    a two-category gender variable is sometimes necessary to protect the
+    confidentiality of responses provided. In these cases, individuals
+    in the category "non-binary persons" are distributed into the other
+    two gender categories and are denoted by the "+" symbol.
+
+-   1: Woman+.
+-   2: Man+.
+
+According to the census code book, the variable 'LoLICOA' has the
+following possible values[^7]:
+
+[^7]: Refers to the income situation of a person in relation to the
+    Low-income cut-offs, after-tax (LICO-AT). Persons with income that
+    is below this low-income line are considered to be in low income.
+
+-   -3: Concept not applicable (collective households)
+-   1: Not in low income
+-   2: In low income
+-   3: Concept not applicable (territories or reserves) - not in low
+    income
+-   4: Concept not applicable (territories or reserves) - in low income
+
+According to the census code book, the variable 'LoLIMA' has the
+following possible values[^8]:
+
+[^8]: Refers to the income situation of a person in relation to the
+    Low-income measure, after-tax (LIM-AT). Persons with income that is
+    below this low-income line are considered to be in low income.
+
+-   -3: Concept not applicable (collective households)
+-   1: Not in low income
+-   2: In low income
+-   3: Not in low income (territories or reserves)
+-   4: In low income (territories or reserves)
+-   5: Concept not applicable (collective households) - not in low
+    income
+-   6: Concept not applicable (collective households) - in low income
+
+The two low-income variables are labelled in the next chunk but are not
+used in the final models.
+
+We will use the variable *ACTLMFLG - Activities of daily living: Flag*
+as an indicative of disability, because the Census of Population does
+not have a variable regarding disability. The question on activities of
+daily living refers to difficulties a person may have doing certain
+activities as a result of physical, cognitive, mental, or other
+health-related conditions or problems. We will select all those
+respondents who affirm to have frequent (always) difficulties to develop
+regular activities. According to the census code book, the variable
+'ACTLMFLG' has the following possible values:
+
+-   -2: Not stated
+-   1: Yes, always
+-   2: Yes, often
+-   3: Yes, sometimes
+-   4: No
+
+According to the census code book, the variable 'CFAMSTSIMPLE' has the
+following possible values:
+
+-   1: Married spouse or common-law partner
+-   2: Parent in a one-parent family
+-   3: Child
+-   4: Person not in a census family
+
+According to the census code book, the variable 'IMMCAT5' has the
+following possible values:
+
+-   1: Non-immigrants
+-   2: Non-permanent residents3 Immigrants admitted before 1980
+-   100010: Economic immigrants - Principal applicants
+-   100020: Economic immigrants - Secondary applicants
+-   200000: Immigrants sponsored by family
+-   300000: Refugees
+-   400000: Other immigrants
+
+According to the census code book, "Visible minority" refers to whether
+a person is a visible minority as defined by the Employment Equity Act.
+The Employment Equity Act defines visible minorities as "persons, other
+than Aboriginal peoples, who are non-Caucasian in race or non-white in
+colour." The visible minority population consists mainly of the
+following groups: South Asian, Chinese, Black, Filipino, Arab, Latin
+American, Southeast Asian, West Asian, Korean and Japanese. The variable
+'DVisMin' has the following possible values:
+
+-   1: Other (not a visible minority)
+-   2: South Asian
+-   3: Chinese
+-   4: Black
+-   5: Filipino
+-   6: Arab
+-   7: Latin American
+-   8: Southeast Asian
+-   9: West Asian
+-   10: Korean
+-   11: Japanese
+-   12: Visible minority, n.i.e.
+-   13: Multiple visible minorities
+-   14: Indigenous peoples
+
+
+According to the census code book, the variable 'HCDD_7V'(Education:
+Highest certificate, diploma or degree) has the following possible
+values:
+
+-   -3: Not applicable
+-   1: No certificate, diploma or degree
+-   2: High (secondary) school diploma or equivalency certificate
+-   3: Apprenticeship or trades certificate or diploma
+-   4: College, CEGEP or other non-university certificate or diploma
+-   5: University certificate or diploma below bachelor level
+-   6: Bachelor's degree or higher
+
+We group these values into three levels: "High school or no
+certificate" (1-2), "College or apprenticeship certificate" (3-4) and
+"University certificate or higher" (5-6). The university level is the
+reference category in the models.
+
+According to the census code book, 'Tenur' (Tenure) refers to whether a household owns or rents their dwelling, with following possible values:
+
+- 1: Not applicable
+- 3: Owner
+- 4: Renter 
+
+According to the census code book, "DType" (Structural type of dwelling) refers to the type of building or structure in which a household resides. It has the following possible values:
+
+- 1: Single-detached house
+- 2: Semi-detached house
+- 3: Row house
+- 4: Apartment or flat in a duplex
+- 5: Apartment in a building that has five or more storeys
+- 6: Apartment in a building that has fewer than five storeys
+- 7: Other single-attached house
+- 8: Mobile home
+- 9: Other movable dwelling
+
+According to the census code book, "Built" (Period of construction) refers to the year in which the dwelling was originally built, with the following possible values:
+
+- 1: 1920 or before
+- 2: 1921 to 1945
+- 3: 1946 to 1960
+- 4: 1961 to 1970
+- 5: 1971 to 1980
+- 6: 1981 to 1990
+- 7: 1991 to 1995
+- 8: 1996 to 2000
+- 9: 2001 to 2005
+- 10: 2006 to 2010
+- 11: 2011 to 2015
+- 12: 2016 to 2020
+- 13: 2021
+
+According to the census code book, Rpair (Dwelling condition) refers to the condition of the dwelling as assessed by the respondent, with the following possible values:
+
+- 1: Regular maintenance needed
+- 3: Major repairs needed
+- 4: Minor repairs are needed
+
+
+According to the census code book, 'LOKWK' (Looked for paid work in the
+previous month) has the following values, as used in the code:
+
+- -5: Employed (not asked)
+- -3: Not applicable
+- 1: No
+- 2: Yes, for full-time work
+- 3: Yes, for part-time work
+
+In the next chunk, we label the variables used in the analysis. The main
+derived variables are:
+
+-   `PwMode_label`: main commuting mode grouped into Car (driver,
+    passenger, motorcycle), Transit, Active (walking and cycling),
+    Other, and Not applicable (people without a usual commute). Car is
+    the reference category.
+-   `Active` and `Transit`: indicators of being an active or a transit
+    commuter, used in the interactions of the linear models.
+-   `LBR_FORC_Binary`: 1 if employed and 0 if unemployed, the outcome of
+    the logistic model.
+-   `Disability`: "Yes" only for those who always have difficulties
+    with daily activities (`ACTLMFLG` = 1).
+-   `Temporary_or_refugee`: non-permanent residents and refugees.
+-   `Visible_minority`: racialized or Indigenous persons (any `DVisMin`
+    value other than 1).
+-   `Education`, `Pop_centre`, `Tenu_label`, `DTYPE_label`,
+    `Built_label` and `Rpair_label`: grouped categories, with the first
+    level of each factor as the reference category.
+
+```{r labelling-variables}
+census_filtered_labeled <- census_filtered %>%
+                   mutate(PwMode_label = 
+                            case_when(PwMode > 0 & PwMode <= 2 ~ "Car",
+                                      PwMode == 9 ~ "Car",
+                                      PwMode >= 3 & PwMode <= 6  ~ "Transit",
+                                      PwMode == 7 ~ "Active",
+                                      PwMode == 8 ~ "Active", 
+                                      PwMode == 10 ~ "Other",
+                                      PwMode == -3 ~ "Not applicable"),
+                          PwMode_label = factor(
+                            PwMode_label, levels = c("Car", "Active","Transit",
+                                                     "Not applicable","Other")),
+                          # Walk 
+                          Walk = 
+                            case_when(PwMode == 7 ~ "Yes",
+                                      TRUE ~ "No"),
+                          Walk = factor(Walk, levels = c("No", "Yes")),
+                     # Bike 
+                          Bike = 
+                            case_when(PwMode == 8 ~ "Yes",
+                                      TRUE ~ "No"),
+                          Bike = factor(Bike, levels = c("No", "Yes")),
+                     # Active 
+                          Transit = 
+                            case_when(PwMode_label == "Transit"  ~ "Yes",
+                                      TRUE ~ "No"),
+                          Transit = factor(Transit, levels = c("No", "Yes")),
+                     # Active 
+                          Active = 
+                            case_when(PwMode == 7 ~ "Yes",
+                                      PwMode == 8 ~ "Yes", 
+                                      TRUE ~ "No"),
+                          Active = factor(Active, 
+                                          levels = c("No", "Yes")),
+                     # Labour force
+                     LBR_FORC_label = 
+                            case_when(LBR_FORC == 1 ~ "Employed",
+                                      LBR_FORC == 2 ~ "Unemployed"),
+                          LBR_FORC_label = factor(LBR_FORC_label, 
+                                                  levels = c("Unemployed",
+                                                             "Employed")), 
+                     # Labour force
+                     LBR_FORC_Binary = 
+                            case_when(LBR_FORC == 1 ~ 1,
+                                      LBR_FORC == 2 ~ 0), 
+                     # Gender 
+                          Gender = 
+                            case_when(GENDER_BINARY == 1 ~ "Woman+",
+                                      GENDER_BINARY == 2 ~ "Man+"),
+                          Gender = factor(Gender, levels = c("Man+", "Woman+")),
+                     # Low income population - LoLICOA
+                     LOLICOA_label = 
+                       case_when(LoLICOA == -3 ~ "Not in low income", 
+                                 LoLICOA == 1 ~ "Not in low income",
+                                 LoLICOA == 2 ~ "In low income",
+                                 LoLICOA == 3 ~ "Not in low income",
+                                 LoLICOA == 4 ~ "In low income"),
+                     LOLICOA_label = factor(LOLICOA_label), 
+                    LoLIMA_label = 
+                       case_when(LoLIMA == -3 ~ "Not in low income", 
+                                 LoLIMA == 1 ~ "Not in low income",
+                                 LoLIMA == 2 ~ "In low income",
+                                 LoLIMA == 3 ~ "Not in low income",
+                                 LoLIMA == 4 ~ "In low income",
+                                 LoLIMA == 5 ~ "Not in low income",
+                                 LoLIMA == 6 ~ "In low income"),
+                     LoLIMA_label = factor(LoLIMA_label), 
+                    Low_Income_label = 
+                      case_when(
+                        LoLIMA_label == "In low income" | 
+                          LOLICOA_label == "In low income" ~ "In low income",
+                                TRUE ~ "Not in low income"), 
+                    Low_Income_label = factor(Low_Income_label, 
+                                              levels = c("Not in low income", 
+                                                         "In low income")), 
+                    # Disability
+                    Disability = 
+                       case_when(ACTLMFLG == -2 ~ "No", 
+                                 # Only always is set as disability
+                                 ACTLMFLG == 1 ~ "Yes", 
+                                 ACTLMFLG == 2 ~ "No",
+                                 ACTLMFLG == 3 ~ "No",
+                                 ACTLMFLG == 4 ~ "No"),
+                    Disability = factor(Disability, levels = c("No", "Yes")), 
+                    # Single-parent family
+                    Single_parent = 
+                       case_when(CFAMSTSIMPLE == 1 ~ "No",
+                                 CFAMSTSIMPLE == 2 ~ "Yes",
+                                 CFAMSTSIMPLE == 3 ~ "No",
+                                 CFAMSTSIMPLE == 4 ~ "No"),
+                    Single_parent = factor(Single_parent, 
+                                           levels = c("No", "Yes")), 
+                    # Citizenship
+                    Temporary_or_refugee = 
+                       case_when(IMMCAT5 == 2 ~ "Yes",
+                         IMMCAT5 == 300000 ~ "Yes",
+                                 TRUE ~ "No"),
+                     Temporary_or_refugee = factor(Temporary_or_refugee, 
+                                                   levels = c("No","Yes")), 
+                    # New immigrant
+                    PerImmA_label = 
+                       case_when(PerImmA == 10 ~ "New immigrant",
+                                 PerImmA != 10 ~ "Not a new immigrant"),
+                     PerImmA_label = factor(PerImmA_label),
+                    # Visible Minority (binary)
+                    Visible_minority = 
+                       case_when(DVisMin == 1 ~ "No",
+                                 DVisMin != 1 ~ "Yes"),
+                     Visible_minority = factor(Visible_minority, 
+                                                   levels = c("No","Yes")), 
+                    # Visible Minority (full-group)
+                    DVisMin_label = 
+                      case_when(DVisMin == 1 ~ "Other (not a visible minority)",
+                                DVisMin == 2 ~ "South Asian",
+                                DVisMin == 3 ~ "Chinese",
+                                DVisMin == 4 ~ "Black",
+                                DVisMin == 5 ~ "Filipino",
+                                DVisMin == 6 ~ "Arab",
+                                DVisMin == 7 ~ "Latin American",
+                                DVisMin == 8 ~ "Southeast Asian",
+                                DVisMin == 9 ~ "West Asian",
+                                DVisMin == 10 ~ "Korean",
+                                DVisMin == 11 ~ "Japanese",
+                                DVisMin == 12 ~ "Visible minority, n.i.e.",
+                                DVisMin == 13 ~ "Multiple visible minorities",
+                                DVisMin == 14 ~ "Indigenous peoples"),
+                    DVisMin_label = factor(DVisMin_label),
+                    # AGE
+                    AGE_label = 
+                      case_when(AGE <= 24 ~ "Youth",
+                                TRUE  ~ "Adult"),
+                    AGE_label = factor(AGE_label), 
+                    # Number of weeks worked in 2020 
+                    Weeks = 
+                      case_when(Weeks < 0 ~ 0, 
+                                TRUE ~ Weeks), 
+                    # Education
+                    Education = case_when(
+                      HCDD_7V %in% 1:2 ~ "High school or no certificate",
+                      HCDD_7V %in% 3:4 ~ "College or apprenticeship certificate",
+                      HCDD_7V %in% 5:6 ~ "University certificate or higher"),
+                    Education = factor(
+                      Education, 
+                      levels = c("University certificate or higher", 
+                                 "College or apprenticeship certificate",
+                                 "High school or no certificate")),
+                    # Looked for paid work in the previous month 
+                    LOKWK_label = 
+                      case_when(LOKWK == -5 ~ "Employed",
+                                LOKWK == -3 ~ "Not applicable",
+                                LOKWK == 1 ~ "No",
+                                LOKWK == 2 ~ "Yes (for full-time work)",
+                                LOKWK == 3 ~ "Yes (for part-time work)"),
+                    LOKWK_label = factor(LOKWK_label, 
+                                         levels = c("No", 
+                                                    "Yes (for part-time work)",
+                                                    "Yes (for full-time work)",
+                                                     "Employed", 
+                                                     "Not applicable")),
+                    LOKWK_binary_label = case_when(LOKWK == -5 ~ "Employed",
+                                LOKWK == -3 ~ "Not applicable",
+                                LOKWK == 1 ~ "No",
+                                LOKWK == 2 ~ "Yes",
+                                LOKWK == 3 ~ "Yes"),
+                    LOKWK_binary_label = factor(
+                      LOKWK_binary_label, 
+                      levels = c("Yes", "No",
+                                 "Employed", 
+                                "Not applicable")),
+                    LOKWK_binary = case_when(LOKWK == -5 ~ "Employed",
+                                LOKWK == -3 ~ "Not applicable",
+                                LOKWK == 1 ~ "No",
+                                LOKWK == 2 ~ "Yes",
+                                LOKWK == 3 ~ "Yes"),
+                    LOKWK_binary_label = factor(
+                      LOKWK_binary_label, 
+                      levels = c("Yes", "No",
+                                 "Employed", 
+                                "Not applicable")),
+                    # Population centre
+                    Pop_centre =
+                      case_when(POP_CNTR_IND == 1 ~ "Rural",
+                                POP_CNTR_IND == 2 ~ "Small",
+                                POP_CNTR_IND == 3 ~ "Medium",
+                                POP_CNTR_IND == 4 ~ "Large"),
+                    Pop_centre = factor(Pop_centre, levels = c("Large", 
+                                                               "Medium",
+                                                               "Small",
+                                                               "Rural")), 
+                    # Tenure
+                    Tenu_label = 
+                      case_when(Tenur %in% c(1, 3) ~ "Owner or not applicable",
+                                Tenur == 4 ~ "Renter"),
+                    Tenu_label = factor(Tenu_label, 
+                                        levels = c("Owner or not applicable",
+                                                   "Renter")),
+                
+                    # Structural type of dwelling
+                    DTYPE_label = 
+                      case_when(DType %in% c(1, 2) ~ "Detached or Semi-detached",
+                                DType %in% c(3, 4, 7) ~ 
+                                "Row house, duplex, or single-attached",
+                                DType == 6  ~ "Low-rise apartment",
+                                DType == 5  ~ "High-rise apartment",
+                                DType %in% c(8, 9) ~ "Mobile/movable dwellings"),
+                    DTYPE_label = factor(DTYPE_label, 
+                                         levels = c("Detached or Semi-detached",
+                                         "Row house, duplex, or single-attached",
+                                                    "Low-rise apartment",
+                                                    "High-rise apartment",
+                                                    "Mobile/movable dwellings")),
+                
+                    # Period of construction
+                    Built_label = 
+                      case_when(Built %in% c(11, 12, 13) ~ "2011 or newer",
+                                Built %in% c(9, 10) ~ "2001 to 2010", 
+                                Built %in% c(7, 8) ~ "1991 to 2000",
+                                Built %in% c(5, 6) ~ "1971 to 1990",
+                                Built == 4 ~ "1961 to 1970",
+                                Built < 4 ~ "1960 or older"),
+                    Built_label = factor(Built_label, 
+                                         levels = c("2011 or newer",
+                                                   "2001 to 2010",
+                                                   "1991 to 2000",
+                                                   "1971 to 1990",
+                                                   "1961 to 1970",
+                                                   "1960 or older")),
+                   # Dwelling condition
+                    Rpair_label = 
+                     case_when(Rpair %in% c(1, 4) ~ "No",   # minor or regular repair
+                      Rpair == 3 ~ "Yes"), # major repairs needed
+                    Rpair_label = factor(Rpair_label, 
+                                         levels = c("No", "Yes"))
+                   )
+```
+
+Creating neighbourhood variables at the dissemination area (DA) level:
+unemployment rate, share of car commuters, and population density. Only
+population density is used in the final models.
+
+```{r}
+# Unemployment rate by DA
+unemp_rate <- census_filtered_labeled %>%
+  mutate(PRCDDA = as.character(PRCDDA)) %>%
+  group_by(PRCDDA) %>%
+  summarise(employed_w = sum(CompW1[LBR_FORC == 1], na.rm = TRUE),
+    unemployed_w = sum(CompW1[LBR_FORC == 2], na.rm = TRUE),
+    .groups = "drop") %>%
+  mutate(unemployment_rate = (unemployed_w/(employed_w+unemployed_w)) * 100)
+
+# Car commuters rate 
+car_rate <- census_filtered_labeled %>%
+  mutate(PRCDDA = as.character(PRCDDA)) %>%
+  group_by(PRCDDA) %>%
+  summarise(car_w = sum(CompW1[PwMode_label == "Car"], na.rm = TRUE),
+    total_w = sum(CompW1[!PwMode_label == "Not applicable"], na.rm = TRUE), 
+    .groups = "drop") %>%
+  mutate(car_share = ifelse(total_w == 0, 0, (car_w/total_w) * 100))
+
+# DA Population Density
+pop_density_da <- dissemination_areas %>%
+  mutate(DAUID = as.character(DAUID)) %>%
+  mutate(Pop_density = Population / LANDAREA) %>% 
+  dplyr::select(DAUID, Pop_density) %>% 
+  st_drop_geometry()
+```
+
+Now, we create a table called respondents that will serve as the base
+for building the regression models. First, we join the SA and the MMSA
+with the geographical keys, so that each DA receives the accessibility
+of its CT:
+
+```{r respondents}
+keys <- read.csv(paste0(here(), "/data-raw/input/census_spatial_keys.csv"),
+                 colClasses = c("character", "character",
+                              "character","character",
+                              "character","character",
+                              "character"))
+
+#data(census_geographical_keys)
+#keys <- census_geographical_keys
+
+keys_identifier <- spatial_unit_identifier
+
+access_vars <- MMSA_mode_wide %>% 
+  left_join(SA_mode_wide, by = spatial_unit_identifier) %>% 
+  left_join(keys %>% 
+              dplyr::select(DAUID, 
+                            CTUID), 
+            by = keys_identifier) 
+```
+
+Then, we join the accessibility to each respondent by DA *and*
+education level. Each respondent therefore receives the MMSA of their
+own education group in the CT where they live, for each of the three
+modes:
+
+```{r}
+respondents <- census_filtered_labeled %>% 
+  mutate(PRCDDA = as.character(PRCDDA)) %>%
+  left_join(access_vars, by = c("PRCDDA" = "DAUID",
+                            "Education" = "Education"
+                            ))%>% 
+  left_join(pop_density_da, 
+            by = c("PRCDDA" = "DAUID")) %>%
+  left_join(unemp_rate[,c("PRCDDA","unemployment_rate")],
+            by = "PRCDDA") %>%
+  left_join(car_rate[,c("PRCDDA","car_share")],
+            by = "PRCDDA") %>%
+  mutate(Education = factor(Education, levels = c("University certificate or higher", 
+                               "College or apprenticeship certificate",
+                               "High school or no certificate")))
+```
+
+View summary statistics from the data frame:
+
+```{r census-summary}
+respondents %>% 
+  dplyr::select(
+    # Accessibility - SA
+    SA_pp_Active, SA_pp_Car, SA_pp_Transit, 
+    
+    # Accessibility - MSSA
+    MMSA_pp_Active, MMSA_pp_Car, MMSA_pp_Transit, 
+    
+    # Socio-demography
+    AGE, Gender, Disability, Temporary_or_refugee, Visible_minority,
+    
+    # Household info 
+    Single_parent, CFKID0T5, CFCNT_PP, 
+    
+    # Labour_force
+    LBR_FORC_label, Weeks, PWDUR, 
+    
+    # Neighbourhood and environmental
+    Pop_centre, Pop_density,
+    
+    # Housing conditions
+    Tenu_label, DTYPE_label, Built_label, STIR, BEDNEED, Rpair_label, 
+    ) %>% 
+  summary()
+```
+
+To reduce the influence of factors other than accessibility on the
+relationship between accessibility and employment outcomes, we restrict
+the sample according to the following criteria:
+
+-   We include only respondents who have lived at the same address for
+    at least five years (`Mob5` = 6), in order to reduce residential
+    self-selection bias.
+-   We exclude individuals who did not work the full year due to illness
+    or disability; pregnancy, maternity, or parental leave; full-time
+    studies or training; caregiving responsibilities; retirement;
+    seasonal work; or COVID-19 (`MRNFY2`). We keep those who worked the
+    full year, could not find work lasting the full year, did not work
+    by personal choice or other reasons, or did not work because of
+    business conditions.
+-   We exclude individuals who could not start a job due to illness or
+    disability; family responsibilities; or full-time studies or
+    training (`REASN`).
+-   We exclude individuals on temporary lay-off (`LayAB` = 2).
+-   We exclude individuals who work outside Canada (`PWStat` = 5).
+-   We exclude respondents without MMSA values.
+
+Missing values in the number of children aged 0 to 5 are set to zero.
+
+```{r}
+respondents_filtered <- respondents %>%
+  filter(
+    # Place of residence 5 years ago, code 6: Same address (dwelling)
+    Mob5 == 6, 
+    # Main reason for not working the full year
+    # Removing cases in which the person could not work the full year due to school, 
+    # illness or disability, family responsibilities, pregnancy, retirement, seasonal work, etc
+    MRNFY2 %in% c(-5, # Worked full year in 2020 or did not work since January 1, 2020
+    5, # Unable to find work that lasted the full year
+    7, # Personal choice
+    9, # Other
+    11 # Business conditions
+    ), 
+    # Reasons unable to start a job
+    # Removing cases in which the person could not start a job due to school, 
+    # illness or disability, family responsibilities, etc
+    REASN %in% c(-5, # Hours > 0 or LOOKWORK = No
+                 1, # Could have started work, but did not find one
+                 2, # Already had a job
+                 6 # Other
+                 ),
+    # LayAB - Labour: On temporary lay-off or absent from job or business
+   !LayAB %in% c(2), # remove cases of temporary lay-off
+   # Commuting: Place of work status
+   !PWStat %in% c(5), # Removing cases of people with a work address outside Canada 
+   !is.na(MMSA_pp_Active), 
+   !is.na(MMSA_pp_Transit), 
+   !is.na(MMSA_pp_Car)) %>% 
+  mutate(CFKID0T5 = case_when(is.na(CFKID0T5) ~ 0, 
+                              TRUE ~ CFKID0T5))
+```
+
+Visualizing the correlation between numeric variables:
+
+```{r}
+respondents_filtered %>% 
+  dplyr::select(
+    # Accessibility - SA
+    SA_pp_Active, SA_pp_Car, SA_pp_Transit, 
+    
+    # Accessibility - MSSA
+    MMSA_pp_Active, MMSA_pp_Car, MMSA_pp_Transit, 
+    
+    # Socio-demography
+    AGE, 
+    
+    # Household info 
+    CFKID0T5, CFCNT_PP, 
+    
+
+    # Neighbourhood and environmental
+    Pop_density, 
+    
+    # Housing conditions
+    STIR, BEDNEED
+    ) %>%
+  cor()
+```
+
+# First stage
+
+The first stage below is used only by the logistic model (2SRI). The
+linear models estimate their own first stage inside
+`survey::svyivreg()`. We start by creating the survey design object:
+
+```{r}
+design_respondents <- svydesign(ids = ~1, 
+                                data = respondents_filtered, 
+                                weights = ~CompW1)
+```
+
+Each MMSA indicator is regressed on the spatial filters of the three
+modes, their interactions with education, and all control variables.
+The formula is stored as text so that it can be reused in the three
+first-stage regressions:
+
+```{r}
+fs_rs_MMSA <- "Sf_MMSA_pp_Active +  Sf_MMSA_pp_Active:Education + 
+          Sf_MMSA_pp_Car + Sf_MMSA_pp_Car:Education + 
+          Sf_MMSA_pp_Transit +  Sf_MMSA_pp_Transit:Education + 
+          Education + AGE + Gender + Disability + Temporary_or_refugee + Visible_minority +  
+          Single_parent + CFKID0T5 + CFCNT_PP +
+          Pop_centre + Pop_density +  
+          Tenu_label + DTYPE_label + Built_label + STIR + BEDNEED + Rpair_label"
+  
+```
+
+## Active IV
+
+Creating the first stage for active accessibility (MMSA):
+
+```{r}
+stage1_Active_MMSA <- svyglm(as.formula(paste("MMSA_pp_Active ~ ", fs_rs_MMSA)), design = design_respondents)
+
+summary(stage1_Active_MMSA, diagnostics = TRUE)
+```
+
+Testing the strength of the instruments. The Wald test checks whether
+the spatial filters and their interactions are jointly different from
+zero. A large F statistic (F \> 10) and a small p-value indicate that
+the instruments have explanatory power to predict accessibility:
+
+```{r}
+regTermTest(stage1_Active_MMSA, ~ Sf_MMSA_pp_Active +  Sf_MMSA_pp_Active:Education + 
+          Sf_MMSA_pp_Car + Sf_MMSA_pp_Car:Education + 
+          Sf_MMSA_pp_Transit +  Sf_MMSA_pp_Transit:Education)
+```
+
+## Transit IV
+
+Creating the first stage for public transit accessibility (MMSA):
+
+```{r}
+stage1_Transit_MMSA <- svyglm(as.formula(paste("MMSA_pp_Transit ~ ", fs_rs_MMSA)), design = design_respondents)
+
+summary(stage1_Transit_MMSA, diagnostics = TRUE)
+```
+
+Testing the strength of the instruments:
+
+```{r}
+regTermTest(stage1_Transit_MMSA, ~ Sf_MMSA_pp_Active +  Sf_MMSA_pp_Active:Education + 
+          Sf_MMSA_pp_Car + Sf_MMSA_pp_Car:Education + 
+          Sf_MMSA_pp_Transit +  Sf_MMSA_pp_Transit:Education)
+```
+
+## Car IV
+
+Creating the first stage for private vehicle accessibility (MMSA):
+
+```{r}
+stage1_Car_MMSA <- svyglm(as.formula(paste("MMSA_pp_Car ~ ", fs_rs_MMSA)), design = design_respondents)
+
+summary(stage1_Car_MMSA, diagnostics = TRUE)
+```
+
+Testing the strength of the instruments:
+
+```{r}
+regTermTest(stage1_Car_MMSA, ~ Sf_MMSA_pp_Active +  Sf_MMSA_pp_Active:Education + 
+          Sf_MMSA_pp_Car + Sf_MMSA_pp_Car:Education + 
+          Sf_MMSA_pp_Transit +  Sf_MMSA_pp_Transit:Education)
+```
+
+## Adding the instrumental variables
+
+Adding the predicted accessibility (`_IV`) and the first-stage residuals
+(`_Res_IV`) to the data frame. The residuals are the control functions
+added to the logistic model:
+
+```{r}
+respondents_filtered <- respondents_filtered %>%
+  mutate(# MMSA 
+    MMSA_pp_Active_IV = as.numeric(predict(stage1_Active_MMSA, newdata = ., type = "response")),
+    MMSA_pp_Active_Res_IV = MMSA_pp_Active - MMSA_pp_Active_IV,  
+    
+    MMSA_pp_Transit_IV = as.numeric(predict(stage1_Transit_MMSA, newdata = ., type = "response")),
+    MMSA_pp_Transit_Res_IV = MMSA_pp_Transit - MMSA_pp_Transit_IV,  
+    
+    MMSA_pp_Car_IV = as.numeric(predict(stage1_Car_MMSA, newdata = ., type = "response")),
+    MMSA_pp_Car_Res_IV = MMSA_pp_Car - MMSA_pp_Car_IV)
+```
+
+# Descriptive analysis
+
+Before we perform the second stage, we create functions to produce
+descriptive statistics in the format required by the RDC vetting
+process (see the section *Confidentiality vetting*):
+
+-   `round_base5()` rounds counts to the nearest multiple of 5.
+-   `percent_round_mean()` rounds a mean to the largest rounding base
+    (1, 2 or 5 times a power of 10) that keeps the rounded value
+    within p% of the unrounded value, where p depends on the nonzero
+    weighted population.
+-   `create_descriptive_table_RDC()` returns the weighted mean and SD of
+    numeric variables and the weighted percentage of each category of
+    categorical variables, with their raw and rounded values.
+
+```{r}
+round_base5 <- function(x){
+  return(round(x/5)*5)
+  }
+
+percent_round_mean <- function(raw_mean, nz_pop){
+  p_table <- data.frame(lower = c(0, 10, 20, 40, 80, 160, 320, 640, 1280),
+                        upper = c(10, 20, 40, 80, 160, 320, 640, 1280, Inf),
+                        p = c(16.67, 16.67, 10, 5, 2.5, 1.25, 0.625, 0.313, 0.156))
+  
+  p_val <- p_table$p[which(nz_pop >= p_table$lower & nz_pop < p_table$upper)]
+  
+  if(length(p_val) == 0){
+    p_val <- 16.67
+    } 
+  
+    max_abs_error<- (p_val/100) * abs(raw_mean)
+  
+  candidates <- c()
+  k <- 0
+  while(10^k <= max_abs_error * 10){
+    candidates <- c(candidates, 10^k, 2*10^k, 5*10^k)
+    k <- k+1
+  }
+  
+  candidates <- sort(unique(candidates))
+  
+  candidates <- candidates[candidates <= max_abs_error]
+  
+  if(length(candidates) == 0){
+    b <- 1e-6
+  } else{
+    b <- max(candidates)
+  }
+  
+  rounded_mean <- round(raw_mean / b) * b
+  return(rounded_mean)
+}
+
+create_descriptive_table_RDC <- function(df,vars,weight_col){
+  if(!weight_col %in% names(df)){
+    stop("Weight column not found")
+  } 
+  
+  results <- list()
+  
+  for(var in vars){
+    temp <- df[!is.na(df[[var]]), c(var, weight_col)]
+    
+    if(nrow(temp) == 0){
+      next
+    } 
+  
+    raw_w_n <- sum(temp[[weight_col]]) # raw weighted N
+    raw_unw_n <- nrow(temp) # raw unweighted N
+    rounded_w_n <- round_base5(raw_w_n) 
+    rounded_unw_n <- round_base5(raw_unw_n)
+    
+  if(is.numeric(temp[[var]])){
+      # calculate weighted mean
+      w_mean <- weighted.mean(temp[[var]], temp[[weight_col]])
+      
+      # weighted sd 
+      w_var <- sum(temp[[weight_col]]*(temp[[var]] - w_mean)^2)/(sum(temp[[weight_col]]) - 1)
+      w_sd <- sqrt(w_var)
+      
+      # nonzero pop. size (raw, unrounded)
+      nz_temp <- temp[temp[[var]] != 0,]
+      nz_pop_raw <- sum(nz_temp[[weight_col]]) 
+      
+      # percent-round for the mean
+      rounded_mean <- percent_round_mean(w_mean, nz_pop_raw)
+      
+      # standard deviation uses conventional rounding
+      rounded_sd <- round(w_sd, 2)
+      
+      # rows
+      ## for mean
+      results[[paste0(var,"_mean")]] <- data.frame(
+        Variable = var,
+        Type = "Numeric",
+        Subset = "Total population",
+        Weighted_Pop = raw_w_n, 
+        Weighted_Pop_Round5 = rounded_w_n,
+        Unweighted_N = raw_unw_n,
+        Nonzero_Pop = nz_pop_raw,
+        Statistic = "Mean",
+        Value = w_mean,
+        Rounded_Value = rounded_mean,
+        stringsAsFactors = FALSE)
+      
+      ## for standard deviation
+      results[[paste0(var,"_sd")]] <- data.frame(
+        Variable = var,
+        Type = "Numeric",
+        Subset = "Total population",
+        Weighted_Pop = raw_w_n, 
+        Weighted_Pop_Round5 = rounded_w_n,
+        Unweighted_N = raw_unw_n,
+        Nonzero_Pop = nz_pop_raw,
+        Statistic = "Std. Dev.",
+        Value = w_sd,
+        Rounded_Value = rounded_sd,
+        stringsAsFactors = FALSE)
+      
+    }else{
+      # categorical cases
+      cats <- unique(temp[[var]])
+      for(cat in cats){
+        cat_temp <- temp[temp[[var]] == cat,]
+        
+        #weighted count for this category
+        raw_cat_w <- sum(cat_temp[[weight_col]])
+        rounded_cat_w <- round_base5(raw_cat_w)
+        
+        #unweighted count for this category
+        raw_cat_unw <- nrow(cat_temp)
+        rounded_cat_unw <- round_base5(raw_cat_unw)
+        
+        # percentage = rounded count of the category/rounded total weighted 
+        percentage <- (rounded_cat_w/rounded_w_n) * 100
+        rounded_perc <- round(percentage, 2)
+        
+        results[[paste0(var,"_",cat)]] <- data.frame(
+          Variable = var,
+          Type = "Categoric",
+          Subset = as.character(cat),
+          Weighted_Pop = raw_cat_w, 
+          Weighted_Pop_Round5 = rounded_cat_w,
+          Unweighted_N = rounded_cat_unw,
+          Nonzero_Pop = raw_cat_w,
+          Numerator = rounded_cat_w, 
+          Denominator = rounded_w_n, 
+          Statistic = "Percentage",
+          Value = percentage,
+          Rounded_Value = rounded_perc,
+          stringsAsFactors = FALSE)
+      }
+    }
+  }
+  
+  final_table <- bind_rows(results)
+  
+  final_table$Rounded_Value <- round(final_table$Rounded_Value, 2)
+  
+  return(final_table)
+}
+```
+
+# Modelling
+
+To start the second stage of our models, we create the samples and
+their survey designs:
+
+-   **Labour force**: all respondents after the filters.
+-   **Employed commuters**: employed respondents (`LOKWK` = -5) with a
+    commute duration and an employment income above zero. We use the
+    log of employment income and of commute duration as outcomes.
+-   **Unemployed**: unemployed respondents. This sample is created but
+    not used in the final models.
+
+```{r }
+# labour force
+general_lf <- respondents_filtered 
+
+labour_force_design <- svydesign(ids = ~1,
+                                 data = general_lf, 
+                                 weights = ~CompW1)
+
+# Employed commuter
+general_employed <- general_lf %>% 
+  filter(LOKWK_label == "Employed", 
+         PWDUR > 0, 
+         EmpIn > 0) %>% 
+  mutate(EmpIn_log = log(EmpIn), 
+         PWDUR_log = log(PWDUR))
+
+employed_design <- svydesign(ids = ~1, 
+                                       data = general_employed, 
+                                       weights = ~CompW1)
+
+# Unemployed 
+general_unemployed <- general_lf %>% 
+  filter(LOKWK_label %in% c("Yes (for full-time work)", 
+                            "Yes (for part-time work)", 
+                            "No")) %>%
+  mutate(LOKWK_Binary = case_when(LOKWK_label == "No" ~ 0, 
+                                        TRUE ~ 1))
+
+unemployed_design <- svydesign(ids = ~1, 
+                                    data = general_unemployed, 
+                                    weights = ~CompW1)
+```
+
+Descriptive statistics of the labour force and of the employed
+commuters, used in the descriptive table of the paper:
+
+```{r}
+descriptive_vars <- c("EmpIn", "PWDUR", "LBR_FORC_label", 
+                      "MMSA_pp_Active", "MMSA_pp_Car", "MMSA_pp_Transit",
+                      "Education", "PwMode_label",
+                      "AGE", "Gender", "Disability", "Temporary_or_refugee", 
+                      "Visible_minority", "Single_parent", "CFKID0T5",
+                      "CFCNT_PP", "Pop_centre","Pop_density",
+                      "Tenu_label", "DTYPE_label", "Built_label", "STIR", "BEDNEED", "Rpair_label")
+
+descriptive_analysis_labour_force <- create_descriptive_table_RDC(df = general_lf,
+  vars = descriptive_vars, 
+  weight_col = "CompW1") %>% 
+  mutate(Population = "Labour force")
+
+descriptive_analysis_labour_force
+```
+
+```{r}
+descriptive_analysis_employed_pop <- create_descriptive_table_RDC(
+  df = general_employed,
+  vars = descriptive_vars, 
+  weight_col = "CompW1")  %>% 
+  mutate(Population = "Employed")
+
+descriptive_analysis_employed_pop
+```
+
+# Employed population
+
+Number of employed commuters by commuting mode:
+
+```{r}
+summary(general_employed$PwMode_label)
+```
+
+## Employment income: Linear Regression MMSA
+
+Inspecting the distribution of the log outcomes:
+
+```{r}
+summary(general_employed$EmpIn_log)
+```
+
+```{r}
+general_employed %>%
+  ggplot(aes(x = EmpIn_log, weights = CompW1)) + 
+  geom_histogram()
+```
+
+```{r}
+general_employed %>%
+  ggplot(aes(x = PWDUR_log, weights = CompW1)) + 
+  geom_histogram()
+```
+
+The function `add_z()` standardizes variables inside a survey design
+using the weighted mean and SD of that design. The means and SDs are
+stored in the attribute `z_info`, so that standardized values can be
+converted back to the original units (for instance, in the plots). Here
+we standardize the variables of the employed commuters:
+
+```{r}
+add_z <- function(design, vars){
+  info <- data.frame(var = vars, mean = NA_real_, sd = NA_real_)
+  for(i in seq_along(vars)){
+    v <- vars[i]
+    f <- as.formula(paste0("~",v))
+    m <- coef(svymean(f, design, na.rm = TRUE))
+    s <- sqrt(coef(svyvar(f, design, na.rm = TRUE)))
+    design$variables[[paste0(v, "_z")]] <- (design$variables[[v]] - m)/s
+    info$mean[i] <- m 
+    info$sd[i] <- s
+    
+  }
+  
+  attr(design, "z_info") <- info
+  design
+}
+
+z_vars <- c("MMSA_pp_Active", "MMSA_pp_Transit", "MMSA_pp_Car",
+                 "Sf_MMSA_pp_Active", "Sf_MMSA_pp_Transit", "Sf_MMSA_pp_Car", 
+            "AGE", "Pop_density","STIR")
+
+employed_design <- add_z(employed_design, z_vars)
+attr(employed_design, "z_info")
+```
+
+The 2SLS model is written in three parts:
+
+-   `endog`: the endogenous terms (MMSA indicators and their
+    interactions with the mode indicators).
+-   `exog`: the control variables, which act as their own instruments.
+-   `inst`: the excluded instruments (spatial filters and their
+    interactions with the mode indicators).
+
+The formula `y ~ exog + endog | exog + inst` is estimated with
+`svyivreg()`. Because the outcome is in logs, a coefficient *b* is
+interpreted as a change of 100 × (exp(*b*) − 1)% in employment income
+per SD of accessibility.
+
+```{r}
+y_var <- "EmpIn_log"
+
+endog <- "MMSA_pp_Active_z + 
+  MMSA_pp_Active_z:Active + 
+  MMSA_pp_Car_z + 
+  MMSA_pp_Transit_z + 
+  MMSA_pp_Transit_z:Transit"
+
+exog <- "Education + PwMode_label +  
+  AGE_z + Gender + Disability + Temporary_or_refugee + Visible_minority +
+  Single_parent + CFKID0T5 + CFCNT_PP + 
+  Pop_centre + Pop_density_z +        
+  Tenu_label + DTYPE_label + Built_label + STIR_z + BEDNEED + Rpair_label"
+
+inst <-  "Sf_MMSA_pp_Active_z + 
+  Sf_MMSA_pp_Active_z:Active + 
+  Sf_MMSA_pp_Car_z + 
+  Sf_MMSA_pp_Transit_z + 
+  Sf_MMSA_pp_Transit_z:Transit"
+
+rhs <- paste0(exog , "+", endog)
+
+formula_iv <- as.formula(paste0(y_var, " ~ ", exog, "+", endog, " | ", exog, "+", inst))
+
+employment_income_model_iv <- svyivreg(formula_iv, 
+                                       design = employed_design)
+
+summary(employment_income_model_iv)
+```
+
+Assessing the existence of multicollinearity (Tip: VIF \< 10). VIF is
+computed on an unweighted linear model with the same terms, since it
+depends only on the explanatory variables:
+
+```{r}
+employment_income_model_vif <- lm(as.formula(paste0(y_var, " ~ ", exog, " + ", endog)),
+                                  data = employed_design$variables)
+
+employment_income_model_vif_diag <- car::vif(employment_income_model_vif, type = 'predictor')
+employment_income_model_vif_diag
+```
+
+The slope of active (transit) accessibility for active (transit)
+commuters is the sum of the main term and the interaction. We use
+`svycontrast()` to estimate these combined slopes and their standard
+errors:
+
+```{r}
+svycontrast(employment_income_model_iv, list(
+  active_users = c("MMSA_pp_Active_z" = 1, "MMSA_pp_Active_z:ActiveYes" = 1), 
+  transit_users = c("MMSA_pp_Transit_z" = 1, "MMSA_pp_Transit_z:TransitYes" = 1) 
+))
+```
+
+Estimating the same model with `estimatr::iv_robust()` to obtain the
+diagnostics: the first-stage F statistics (weak instruments), the
+Wu-Hausman test (endogeneity), and the overidentification test, which
+is not available because the model is exactly identified:
+
+```{r}
+employment_income_ivrobust <- estimatr::iv_robust(EmpIn_log ~ 
+  MMSA_pp_Active_z + 
+  MMSA_pp_Active_z:Active + 
+  MMSA_pp_Car_z + 
+  MMSA_pp_Transit_z + 
+  MMSA_pp_Transit_z:Transit + 
+  Education + PwMode_label +  
+  AGE_z + Gender + Disability + Temporary_or_refugee + Visible_minority +
+  Single_parent + CFKID0T5 + CFCNT_PP + 
+  Pop_centre + Pop_density_z +        
+  Tenu_label + DTYPE_label + Built_label + STIR_z + BEDNEED + Rpair_label |
+  Sf_MMSA_pp_Active_z + 
+  Sf_MMSA_pp_Active_z:Active + 
+  Sf_MMSA_pp_Car_z + 
+  Sf_MMSA_pp_Transit_z + 
+  Sf_MMSA_pp_Transit_z:Transit + 
+  Education + PwMode_label +  
+  AGE_z + Gender + Disability + Temporary_or_refugee + Visible_minority +
+  Single_parent + CFKID0T5 + CFCNT_PP + 
+  Pop_centre + Pop_density_z +        
+  Tenu_label + DTYPE_label + Built_label + STIR_z + BEDNEED + Rpair_label,
+  
+  data = employed_design$variables, 
+  weights = CompW1, 
+  diagnostics = TRUE)
+
+summary(employment_income_ivrobust)
+```
+
+## Commute Duration: Linear Regression MMSA
+
+The commute duration model uses the same terms, instruments and design
+as the employment income model. Only the outcome changes:
+
+```{r}
+summary(general_employed$PWDUR_log)
+```
+
+```{r}
+y_var <- "PWDUR_log"
+
+formula_iv <- as.formula(paste0(y_var, " ~ ", exog, "+", endog, " | ", exog, "+", inst))
+
+commute_duration_model_iv <- svyivreg(formula_iv, 
+                                       design = employed_design)
+
+summary(commute_duration_model_iv)
+```
+
+Assessing the existence of multicollinearity (Tip: VIF \< 10):
+
+```{r}
+commute_duration_model_vif <- lm(as.formula(paste0(y_var, " ~ ", exog, " + ", endog)),
+                                  data = employed_design$variables)
+
+commute_duration_model_vif_diag <- car::vif(commute_duration_model_iv, type = 'predictor')
+commute_duration_model_vif_diag
+```
+
+Combined slopes for users of each mode:
+
+```{r}
+svycontrast(commute_duration_model_iv, list(
+  active_users = c("MMSA_pp_Active_z" = 1, "MMSA_pp_Active_z:ActiveYes" = 1), 
+  transit_users = c("MMSA_pp_Transit_z" = 1, "MMSA_pp_Transit_z:TransitYes" = 1) 
+))
+```
+
+Diagnostics with `estimatr::iv_robust()`:
+
+```{r}
+commute_duration_ivrobust <- estimatr::iv_robust(PWDUR_log ~ 
+  MMSA_pp_Active_z + 
+  MMSA_pp_Active_z:Active + 
+  MMSA_pp_Car_z + 
+  MMSA_pp_Transit_z + 
+  MMSA_pp_Transit_z:Transit + 
+  Education + PwMode_label +  
+  AGE_z + Gender + Disability + Temporary_or_refugee + Visible_minority +
+  Single_parent + CFKID0T5 + CFCNT_PP + 
+  Pop_centre + Pop_density_z +        
+  Tenu_label + DTYPE_label + Built_label + STIR_z + BEDNEED + Rpair_label |
+  Sf_MMSA_pp_Active_z + 
+  Sf_MMSA_pp_Active_z:Active + 
+  Sf_MMSA_pp_Car_z + 
+  Sf_MMSA_pp_Transit_z + 
+  Sf_MMSA_pp_Transit_z:Transit + 
+  Education + PwMode_label +  
+  AGE_z + Gender + Disability + Temporary_or_refugee + Visible_minority +
+  Single_parent + CFKID0T5 + CFCNT_PP + 
+  Pop_centre + Pop_density_z +        
+  Tenu_label + DTYPE_label + Built_label + STIR_z + BEDNEED + Rpair_label,
+  
+  data = employed_design$variables, 
+  weights = CompW1, 
+  diagnostics = TRUE)
+
+summary(commute_duration_ivrobust)
+```
+
+## Plots for the linear models
+
+To plot the associations, we predict the outcomes over a grid of MMSA
+values and convert them back to the original units. In the next chunk:
+
+-   `model_data()` rebuilds the data used by each model, keeping only
+    complete cases and the factor levels used in estimation.
+-   `pred_lines_linear_model()` computes, for active and transit
+    accessibility, the weighted average prediction for users and
+    non-users over MMSA values from 0 to 0.4 jobs per worker. The
+    predictions are converted from standardized to original MMSA
+    values, and from the log scale to CAD and minutes with `exp()`.
+
+```{r}
+library(marginaleffects)
+
+model_data <- function(y_var, model){
+  d <- employed_design$variables
+  d <- d[complete.cases(d[, c(all.vars(as.formula(paste("~", rhs))), y_var, "CompW1")]), ]
+  
+  level <- model$levels
+  for(valor in names(level)){
+    d <- d[as.character(d[[valor]]) %in% level[[valor]],]
+    d[[valor]] <- factor(as.character(d[[valor]]), levels = level[[valor]])
+  }
+  
+  d
+}
+
+dat_e <- model_data("EmpIn_log", employment_income_model_iv )
+dat_d <- model_data("PWDUR_log", commute_duration_model_iv )
+
+pred_lines_linear_model <- function(model, data, outcome, x_max = 0.4, grid_n = 20){
+  V <- vcov(model)
+  out <- list()
+  for(mode in c("Active","Transit")){
+    var_raw <- paste0("MMSA_pp_", mode)
+    var <- paste0(var_raw, "_z")
+    s <- sd(data[[var_raw]])/sd(data[[var]])
+    mu<- mean(data[[var_raw]]-  s*data[[var]])
+    grid_z <- (seq(0,x_max,0.01)-mu)/s
+  
+    p <- avg_predictions(model, 
+                         variables = setNames(list(grid_z), var),
+                         by = c(var, mode), 
+                         newdata = data, wts = "CompW1", vcov = V) %>%
+      as.data.frame()
+    
+    out[[mode]] <- data.frame(
+      Outcome = outcome, 
+      Accessibility = ifelse(mode == "Active", "Active", "Public transit"), 
+      User = p[[mode]], 
+      x = mu + s * p[[var]], 
+      est = exp(p$estimate), lwr = exp(p$conf.low), upr = exp(p$conf.high))
+    
+  }
+  
+  do.call(rbind, out)
+  
+}
+
+curves_linear_models <- rbind(pred_lines_linear_model(employment_income_model_iv, dat_e, "Annual employment income (CAD)"),
+  pred_lines_linear_model(commute_duration_model_iv, dat_d, "Commute duration (min)")) %>% 
+  mutate(User = factor(User, levels = c("No", "Yes"), 
+                       labels = c("Non-users", "Users")),
+         Outcome = factor(Outcome))
+```
+
+Reference lines with the 99th percentile of MMSA for users and
+non-users of each mode (labelled "Maximum" in the figure):
+
+```{r}
+ref_lin <- bind_rows(
+  dat_e %>% 
+    group_by(User = Active) %>% 
+    summarise(value = Hmisc::wtd.quantile(MMSA_pp_Active, weights = CompW1, probs = 0.99)) %>% 
+    mutate(Accessibility = "Active"), 
+  dat_e %>% 
+    group_by(User = Transit) %>% 
+    summarise(value = Hmisc::wtd.quantile(MMSA_pp_Transit, weights = CompW1, probs = 0.99)) %>% 
+    mutate(Accessibility = "Public transit")) %>%
+  mutate(User = factor(User, levels = c("No", "Yes"), 
+                       labels = c("Non-users", "Users"))) 
+
+unique(curves_linear_models$User)
+unique(ref_lin$User)
+```
+
+`slope_tab()` returns the combined slopes of each group with their
+p-values, which are used to fade the lines that are not statistically
+significant:
+
+```{r}
+slope_tab <- function(model, outcome){
+  ct <- svycontrast(model, list("Active|Non-users" = c("MMSA_pp_Active_z" = 1),
+                                "Active|Users" = c("MMSA_pp_Active_z" = 1, "MMSA_pp_Active_z:ActiveYes" = 1),
+                                "Public transit|Non-users" = c("MMSA_pp_Transit_z" = 1),
+                                "Public transit|Users" = c("MMSA_pp_Transit_z" = 1, "MMSA_pp_Transit_z:TransitYes" = 1)))
+  
+  data.frame(Outcome = outcome, key = names(coef(ct)), 
+             est = coef(ct), se = SE(ct)) %>% 
+    tidyr::separate(key, into = c("Accessibility", "User"), sep = "\\|") %>%
+    mutate(p = 2*pnorm(-abs(est/se)),
+           Significant = p < 0.05)
+}
+
+sigs <- bind_rows(slope_tab(employment_income_model_iv, "Annual employment income (CAD)"),
+  slope_tab(commute_duration_model_iv, "Commute duration (min)"))
+```
+
+```{r}
+curves_linear_models_filtered <- curves_linear_models %>% 
+  filter(x <= 0.40) %>% 
+  left_join(sigs %>% 
+              dplyr::select(Outcome, Accessibility, User, Significant), 
+            by = c("Outcome", "Accessibility", "User"))
+```
+
+Figure with the predicted outcomes:
+
+```{r}
+pred_linear_models <- ggplot(curves_linear_models_filtered, 
+                             aes(x = x, y = est, 
+                                 colour = User, 
+                                 fill = User)) + 
+  geom_ribbon(aes(ymin = lwr, ymax=upr), alpha = 0.15, colour = NA) + 
+  geom_line(linewidth = 0.5) +
+  geom_vline(data = ref_lin, aes(xintercept = value, colour = User), 
+                                 linetype = "dashed", linewidth = 0.3, show.legend = FALSE) +  
+   geom_text(data = ref_lin, 
+            aes(x= value, y = Inf, colour = "black", label = paste0("Maximum = ", round(value, 2))), 
+            angle = 90, vjust = -0.5, hjust = 1.05, size = 2, inherit.aes = FALSE, show.legend = FALSE) + 
+  scale_x_continuous(expand = c(0,0), breaks = seq(0, 0.35, 0.1)) + 
+  facet_grid(Outcome~Accessibility, scales = "free_y", switch = "y",
+             labeller = labeller(Outcome = label_wrap_gen(width = 20))
+             ) + 
+  scale_colour_manual(name = "Mode user",
+                      values = c("Non-users" = "#ef8a62", "Users" = "#109641")) + 
+  scale_fill_manual(name = "Mode user",
+                      values = c("Non-users" = "#ef8a62", "Users" = "#109641")) + 
+ scale_y_continuous(labels = scales::label_comma()) + 
+  coord_cartesian(xlim = c(0, 0.37)) + 
+  labs(x = "Matching Multimodal Spatial Availability", y = NULL) + 
+  theme_minimal() + 
+  theme(legend.position = "bottom", 
+        strip.placement = "outside", 
+        panel.spacing = unit(1.5, "lines"))
+
+ggsave(paste0(diretorio_export, "pred_linear_models.png"), 
+       plot = pred_linear_models, 
+       width = 15, 
+       height = 10,
+       units = "cm", 
+       dpi = 600)
+
+knitr::include_graphics(paste0(diretorio_export, "pred_linear_models.png"))
+```
+
+Same figure, with non-significant slopes faded and the percentage
+change per SD written at the end of each line. This is the figure used
+in the paper:
+
+```{r}
+linear_slope_labels <- curves_linear_models_filtered %>% 
+  group_by(Outcome, Accessibility, User) %>% 
+  slice_max(x, n = 1) %>%
+  ungroup() %>% 
+  left_join(sigs %>% dplyr::select(Outcome, Accessibility, User,  slope = est), 
+            by = c("Outcome", "Accessibility", "User")) %>% 
+  mutate(pct = 100 * (exp(slope) - 1),
+    label = paste0(ifelse(pct > 0, "+", ""), 
+                        scales::number(pct, accuracy = 0.1), "% /SD", 
+                        ifelse(Significant, "", " (n.s.)")))
+
+pred_linear_models_sig <- ggplot(curves_linear_models_filtered, 
+                             aes(x = x, y = est, 
+                                 colour = User, 
+                                 fill = User)) + 
+  geom_ribbon(aes(ymin = lwr, ymax=upr), alpha = 0.15, colour = NA) + 
+  geom_line(aes(alpha = Significant), linewidth = 0.5) +
+  scale_alpha_manual(values = c(`TRUE` = 1, `FALSE` = 0.35), guide ="none") + 
+  geom_text(data = linear_slope_labels, aes(label = label), 
+            hjust = -0.1, size = 2, show.legend = FALSE) + 
+  geom_vline(data = ref_lin, aes(xintercept = value, colour = User), 
+                                 linetype = "dashed", linewidth = 0.3, show.legend = FALSE) +  
+   geom_text(data = ref_lin, 
+            aes(x= value, y = Inf, colour = "black", label = paste0("Maximum = ", round(value, 2))), 
+            angle = 90, vjust = -0.5, hjust = 1.05, size = 2, inherit.aes = FALSE, show.legend = FALSE) + 
+  scale_x_continuous(expand = c(0,0), breaks = seq(0, 0.4, 0.1)) + 
+  facet_grid(Outcome~Accessibility, scales = "free_y", switch = "y",
+             labeller = labeller(Outcome = label_wrap_gen(width = 20))
+             ) + 
+  scale_colour_manual(name = "Mode user",
+                      values = c("Non-users" = "#ef8a62", "Users" = "#109641")) + 
+  scale_fill_manual(name = "Mode user",
+                      values = c("Non-users" = "#ef8a62", "Users" = "#109641")) + 
+ scale_y_continuous(labels = scales::label_comma()) + 
+  coord_cartesian(xlim = c(0, 0.4), clip = "off") + 
+  labs(x = "Matching Multimodal Spatial Availability", y = NULL) + 
+  theme_minimal() + 
+  theme(legend.position = "bottom", 
+        strip.placement = "outside", 
+        panel.spacing.x = unit(4.5, "lines"), 
+        plot.margin = margin(5.5, 50, 5.5, 5.5))
+
+
+ggsave(paste0(diretorio_export, "pred_linear_models_sig.png"), 
+       plot = pred_linear_models_sig, 
+       width = 15, 
+       height = 10,
+       units = "cm", 
+       dpi = 600)
+
+knitr::include_graphics(paste0(diretorio_export, "pred_linear_models_sig.png"))
+```
+
+# Labour force models
+
+### Employment Status: Logistic Regression, MMSA variables
+
+Share of employed people in the labour force:
+
+```{r}
+summary(general_lf$LBR_FORC_Binary)
+```
+
+Standardizing the variables of the labour force sample:
+
+```{r}
+z_vars <- c("MMSA_pp_Active", "MMSA_pp_Transit", "MMSA_pp_Car",
+            "AGE", "Pop_density","STIR")
+
+labour_force_design <- add_z(labour_force_design, z_vars)
+attr(labour_force_design, "z_info")
+```
+
+The 2SRI logistic model includes the MMSA indicators, their
+interactions with education, the control variables, and the three
+first-stage residuals. We use the `quasibinomial` family, which gives
+the same coefficients as the binomial family and avoids warnings caused
+by non-integer weights. Coefficients are interpreted as odds ratios,
+exp(*b*), per SD of accessibility. For non-reference education groups,
+the slope is the sum of the main term and the interaction:
+
+```{r}
+general_employment_model_MMSA <- survey::svyglm(
+  # Outcome   
+  LBR_FORC_Binary ~ 
+    
+  # Accessibility - MMSA
+  MMSA_pp_Active_z +
+  MMSA_pp_Active_z:Education +   
+  
+  MMSA_pp_Car_z:Education +
+  MMSA_pp_Car_z +
+
+  MMSA_pp_Transit_z +  
+  MMSA_pp_Transit_z:Education + 
+      
+  # Socio-demography
+  Education + 
+  AGE_z + Gender + Disability + Temporary_or_refugee + Visible_minority + 
+    
+  # Household info 
+  Single_parent + CFKID0T5 + CFCNT_PP + 
+    
+  # Neighbourhood and environmental
+  Pop_centre + Pop_density_z +        
+    
+    # Housing conditions   
+    Tenu_label + DTYPE_label + Built_label + STIR_z + BEDNEED + Rpair_label +
+    
+  # To control for endogeneity 
+  MMSA_pp_Active_Res_IV + MMSA_pp_Car_Res_IV + MMSA_pp_Transit_Res_IV,
+  
+  design = labour_force_design,
+  family = quasibinomial()
+  )
+
+summary(general_employment_model_MMSA)
+```
+
+Assessing the existence of multicollinearity (Tip: VIF \< 10):
+
+```{r}
+library(car)
+
+vif_check <- lm(as.numeric(LBR_FORC_label) ~ 
+  # Accessibility - MMSA
+  MMSA_pp_Active_z +
+  MMSA_pp_Active_z:Education +   
+  
+  MMSA_pp_Car_z + 
+  MMSA_pp_Car_z:Education + 
+
+  MMSA_pp_Transit_z +  
+
+  MMSA_pp_Transit_z:Education + 
+      
+  # Socio-demography
+  Education + 
+  AGE_z + Gender + Disability + Temporary_or_refugee + Visible_minority + 
+    
+  # Household info 
+  Single_parent + CFKID0T5 + CFCNT_PP + 
+    
+  # Neighbourhood and environmental
+  Pop_centre + Pop_density_z +        
+    
+    # Housing conditions   
+    Tenu_label + DTYPE_label + Built_label + STIR_z + BEDNEED + Rpair_label +
+    
+  # To control for endogeneity 
+  MMSA_pp_Active_Res_IV + MMSA_pp_Car_Res_IV + MMSA_pp_Transit_Res_IV,
+  data = labour_force_design$variables)
+
+car::vif(vif_check)
+```
+
+Comparing our model with a null model (pseudo-R²). Because the model is
+quasibinomial, this value is only indicative:
+
+```{r}
+null_model <- svyglm(LBR_FORC_label ~ 1, 
+                     design = labour_force_design, 
+                     family = quasibinomial())
+
+pseudo_r2 <- 1 - 
+  as.numeric(logLik(general_employment_model_MMSA))/as.numeric(logLik(null_model))
+
+pseudo_r2
+```
+
+Joint Wald tests of each MMSA indicator:
+
+```{r}
+survey::regTermTest(general_employment_model_MMSA, "MMSA_pp_Active_z")
+survey::regTermTest(general_employment_model_MMSA, "MMSA_pp_Transit_z")
+survey::regTermTest(general_employment_model_MMSA, "MMSA_pp_Car_z")
+```
+
+Average marginal effects of each MMSA indicator on the probability of
+being employed, by education level, in percentage points:
+
+```{r}
+ame_employment_status <- marginaleffects::avg_slopes(general_employment_model_MMSA, 
+                                                     variables = c("MMSA_pp_Active_z" ,
+                                                                   "MMSA_pp_Car_z",
+                                                                   "MMSA_pp_Transit_z"),
+                                                     by = "Education", 
+                                                     wts = "(weights)")
+```
+
+```{r}
+ggplot(ame_employment_status, 
+       aes(x = Education, y = estimate, 
+           ymin = conf.low, ymax = conf.high, colour = term)) +
+  geom_pointrange(position = position_dodge(width = 0.5))+ 
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  coord_flip() + 
+  theme_minimal()
+```
+
+To show how the probability of being employed changes along the range
+of accessibility, we simulate the uncertainty of the coefficients with
+500 draws from a multivariate normal distribution (`MASS::mvrnorm`).
+For each education group, `diff_curve()` computes the weighted average
+predicted probability at each MMSA value and subtracts the probability
+at zero accessibility. The 95% interval comes from the 2.5% and 97.5%
+quantiles of the draws:
+
+```{r}
+library(MASS)
+
+m_l <- general_employment_model_MMSA
+dat_l <- model.frame(m_l)
+w_l <- dat_l[["(weights)"]]
+tt <- delete.response(terms(m_l))
+
+set.seed(51)  # Boa ideia
+b_l <- coef(m_l)
+draws_l <- mvrnorm(500, b_l, vcov(m_l))
+B <- cbind(b_l, t(draws_l))
+ 
+groups_l <- split(seq_len(nrow(dat_l)), dat_l$Education)
+
+zi <- attr(labour_force_design, "z_info")
+ms <- function(v) unlist(zi[zi$var == v, c("mean","sd")])
+
+diff_curve <- function(var_raw, x_max = 0.4, upper_q = 0.99,  grid_n = 40){
+  var <- paste0(var_raw, "_z")
+  m_s <- ms(var_raw)
+  
+  do.call(rbind, lapply(names(groups_l), function(g){
+    i <- groups_l[[g]]
+    d <- dat_l[i, ]
+    wi <- w_l[i]/sum(w_l[i])
+    
+    # weighted mean predicted prob
+    pbar <- function(x){
+      d[[var]] <- x 
+      X <- model.matrix(tt, d, xlev = m_l$xlevels)
+      colSums(plogis(X %*% B)*wi)
+    }
+    
+    z0 <- unname((0 - m_s["mean"])/m_s["sd"])
+    p0 <- pbar(z0)
+    z_max <- unname((x_max - m_s["mean"])/m_s["sd"]) # second-version 
+    xs <- seq(z0, 
+              z_max, 
+              #unname(quantile(d[[var]], upper_q)), 
+              length.out = grid_n)
+    
+    do.call(rbind, lapply(xs, function(x){
+      dif <- pbar(x) - p0
+      
+      data.frame(variable = var_raw, 
+                 education = g, 
+                 x = unname(m_s["mean"] + m_s["sd"] * x),
+                 diff = dif[1], 
+                 lower = unname(quantile(dif[-1], 0.025)), 
+                upper = unname(quantile(dif[-1], 0.975)) 
+                 )
+    }))
+  }))
+  
+}
+
+curves_job_status <- rbind(diff_curve("MMSA_pp_Active"), diff_curve("MMSA_pp_Transit"))
+```
+
+```{r}
+curves_job_status_renamed <- curves_job_status %>% 
+  mutate(Education = factor(education, levels = c("High school or no certificate", 
+                                                  "College or apprenticeship certificate",
+                                                  "University certificate or higher")),
+         Accessibility = case_when(variable == "MMSA_pp_Active" ~ "Active",
+                                   variable == "MMSA_pp_Transit" ~ "Public transit"),
+         Accessibility = factor(Accessibility, levels = c("Active", "Public transit")))
+```
+
+Reference lines with the weighted median and the 99th percentile of
+MMSA for each education group:
+
+```{r}
+refs_emp <- data.frame(Education = dat_l$Education, 
+                       w = w_l, 
+                       MMSA_pp_Active = ms("MMSA_pp_Active")["mean"] + ms("MMSA_pp_Active")["sd"] * dat_l$MMSA_pp_Active_z,
+                       MMSA_pp_Transit = ms("MMSA_pp_Transit")["mean"] + ms("MMSA_pp_Transit")["sd"] * dat_l$MMSA_pp_Transit_z) %>%
+  tidyr::pivot_longer(c(MMSA_pp_Active, MMSA_pp_Transit), 
+                      names_to = "variable", values_to = "value") %>% 
+  group_by(variable, Education) %>% 
+  summarise(Median =  Hmisc::wtd.quantile(value, weights = w, probs = 0.5, na.rm = TRUE), 
+            Maximum = Hmisc::wtd.quantile(value, weights = w, probs = 0.99, na.rm = TRUE), .groups = "drop") %>% 
+  pivot_longer(c(Median, Maximum), names_to = "stat", values_to = "value") %>% 
+  mutate(Accessibility = case_when(variable == "MMSA_pp_Active" ~ "Active",
+                                   TRUE ~ "Public transit"))
+```
+
+Figure with the change in the probability of being employed:
+
+```{r}
+prob_job_status <- ggplot(curves_job_status_renamed, 
+       aes(x= x, y = diff)) + 
+  geom_hline(yintercept = 0, linetype = "dashed") +
+  geom_ribbon(aes(ymin = lower, ymax = upper), 
+              fill = "steelblue", alpha = 0.10) + 
+  geom_line(colour = "steelblue", linewidth = 0.5, alpha = 0.9) + 
+  geom_vline(data = refs_emp, aes(xintercept = value), 
+             linetype = "dashed", linewidth = 0.2, colour =  "grey20") + 
+  geom_text(data = refs_emp, 
+            aes(x= value, 
+                y = -Inf, 
+                label = paste0(stat, " = ", round(value, 2))), colour = "grey20",
+            angle = 90, vjust = +1.2, hjust = -0.1, size = 2, inherit.aes = FALSE) + 
+  facet_grid(Accessibility ~ Education, 
+             labeller = labeller(Education = label_wrap_gen(width = 25))) + 
+  scale_y_continuous(labels = scales::label_number(scale = 100, suffix = " pp", 
+                                                   accuracy = 0.1)) + 
+  scale_x_continuous(expand = c(0,0), breaks = seq(0,0.4,0.1)) +
+  coord_cartesian(xlim = c(0.0,0.4)) + 
+  theme_minimal() + 
+  labs(x = "Matching Multimodal Spatial Availability", 
+       y = "Change in probability of being employed") + 
+  theme(legend.position = "bottom", 
+        panel.spacing = unit(1.5, "lines"))
+
+ggsave(paste0(diretorio_export, "prob_job_status.png"), 
+       plot = prob_job_status, 
+       width = 15, 
+       height = 9,
+       units = "cm", 
+       dpi = 600)
+
+knitr::include_graphics(paste0(diretorio_export, "prob_job_status.png"))
+```
+
+## Other descriptive statistics for the labour force
+
+- Weighted mean accessibility by education level:
+
+```{r}
+svyby(~ MMSA_pp_Active + MMSA_pp_Transit + MMSA_pp_Car, by = ~Education ,  design = labour_force_design, FUN = svymean, na.rm = TRUE)
+```
+
+- Employment status by education level:
+
+```{r}
+svyby(~ LBR_FORC_label, by = ~Education ,  
+      design = labour_force_design, FUN = svymean, na.rm = TRUE)
+```
+
+- Commute duration and employment income by education level and by mode
+  (employed commuters):
+
+```{r}
+svyby(~ PWDUR + EmpIn, by = ~Education , 
+      design = employed_design, FUN = svymean, na.rm = TRUE)
+```
+
+```{r}
+svyby(~ PWDUR + EmpIn, by = ~PwMode_label , 
+      design = employed_design, FUN = svymean, na.rm = TRUE)
+```
+
+# Confidentiality vetting
+
+Confidentiality vetting is the process of reviewing the results to be
+released by the Research Data Center to ensure that confidentiality
+risks for StatCan respondents are minimized.
+
+The following rules apply to our results:
+
+-   *Statistics must not be released for identifiable areas with less
+    than 40 persons (*$\sum{CompW1} ≥ 40$). Statistics must not be
+    released for identifiable areas with less than 40 persons. This
+    condition is usually met with geography levels used at the RDCs. The
+    population threshold can be applied to the (long form) weighted
+    population estimate.
+-   *All statistics must be based on weighted data.*
+-   *Statistics must be based on at least 5 respondents, whose sum of
+    weights is at least 10*.
+-   *Statistics (Means and total sums) are subject to a simplistic
+    percent rounding by deterministically rounding to the nearest
+    multiple of a rounding base.* The rounding base is set so that the
+    rounded value is never more than p% away from the unrounded value.
+    The value of p% is determined by the associated nonzero population
+    size of the mean or total. It is the weighted number of records with
+    a nonzero value. The table below outlines the maximum percentage
+    difference (p%) from the unrounded value, based on its associated
+    nonzero population size.
+
+| Nonzero Pop. size | \<10 | 10-\<20 | 20-\<40 | 40-\<80 | 80-\<160 | 160-\<320 | 320-\<640 | 640-\<1280 | \>=1280 |
+|--------|--------|--------|--------|--------|--------|--------|--------|--------|--------|
+| p% | 16.67% | 16.67% | 10% | 5% | 2.5% | 1.25% | 0.625% | 0.313% | 0.156% |
+
+
+# Export files
+
+Descriptive files. The release files contain only the rounded values:
+
+```{r}
+descriptive_analysis_labour_force_relase <- descriptive_analysis_labour_force %>% 
+  dplyr::select(Variable, 
+                Type, 
+                Subset,
+                Statistic, 
+                Rounded_Value)
+
+write.csv(descriptive_analysis_labour_force_relase, 
+          paste0(diretorio_export, "descriptive_analysis_labour_force_relase.csv"),
+          row.names=FALSE)
+
+write.csv(descriptive_analysis_labour_force_relase, 
+          paste0(diretorio_export, "descriptive_analysis_labour_force_support.csv"),
+          row.names=FALSE) 
+```
+
+```{r}
+descriptive_analysis_employed_pop_relase <- descriptive_analysis_employed_pop %>% 
+  dplyr::select(Variable, 
+                Type, 
+                Subset,
+                Statistic, 
+                Rounded_Value)
+
+write.csv(descriptive_analysis_employed_pop_relase, 
+          paste0(diretorio_export, "descriptive_analysis_employed_pop_relase.csv"),
+          row.names=FALSE)
+
+write.csv(descriptive_analysis_employed_pop_relase, 
+          paste0(diretorio_export, "descriptive_analysis_employed_pop_support.csv"),
+          row.names=FALSE) 
+```
+
+Exporting models. `tidy_model()` returns, for each term, the estimate,
+standard error, t statistic, p-value and 95% confidence interval:
+
+```{r}
+tidy_model <- function(model, model_name, outcome){
+  b <- coef(model)
+  se <- sqrt(diag(vcov(model)))[names(b)]
+  df <- tryCatch(df.residual(model), error = function(e) Inf)
+  if(is.null(df) || is.na(df)) df <- Inf
+  st <- b/se
+  data.frame(model = model_name, 
+             outcome = outcome, 
+             term = names(b),
+             estimate = b, 
+             std.error = se, 
+             statistic = st, 
+             p.value = 2*pt(-abs(st),df), 
+             conf.low = b - qt(0.975, df) * se, 
+             conf.high = b + qt(0.975, df) * se,
+             row.names = NULL)
+}
+```
+
+First-stage regressions:
+
+```{r}
+# First stage regressions
+capture.output(summary(stage1_Active_MMSA),
+  file = paste0(diretorio_export, "stage1_Active_MMSA.txt"))
+
+write.csv(tidy_model(stage1_Active_MMSA, "First stage", "Active Accessibility"),
+  file = paste0(diretorio_export, "stage1_Active_MMSA.csv"))
+
+capture.output(summary(stage1_Transit_MMSA),
+  file = paste0(diretorio_export, "stage1_Transit_MMSA.txt"))
+
+write.csv(tidy_model(stage1_Transit_MMSA, "First stage", "Transit Accessibility"),
+  file = paste0(diretorio_export, "stage1_Transit_MMSA.csv"))
+
+capture.output(summary(stage1_Car_MMSA),
+  file = paste0(diretorio_export, "stage1_Car_MMSA.txt"))
+
+write.csv(tidy_model(stage1_Car_MMSA, "First stage", "Car Accessibility"),
+  file = paste0(diretorio_export, "stage1_Car_MMSA.csv"))
+```
+
+Second-stage regressions:
+
+```{r}
+# Second stage regressions
+# Income 
+capture.output(summary(employment_income_model_iv),
+  file = paste0(diretorio_export, "stage2_employment_income_model_iv.txt"))
+
+write.csv(tidy_model(employment_income_model_iv, "Second Stage - Linear", "Employment income"),
+  file = paste0(diretorio_export, "stage2_employment_income.csv"))
+
+# Commute duration 
+capture.output(summary(commute_duration_model_iv),
+  file = paste0(diretorio_export, "stage2_commute_duration.txt"))
+
+write.csv(tidy_model(commute_duration_model_iv, "Second Stage - Linear", "Commute duration"),
+  file = paste0(diretorio_export, "stage2_commute_duration.csv"))
+
+# Employment status 
+capture.output(summary(general_employment_model_MMSA),
+  file = paste0(diretorio_export, "stage2_employment_status.txt"))
+
+write.csv(tidy_model(general_employment_model_MMSA, "Second Stage - Logistic", "Employment status"),
+  file = paste0(diretorio_export, "stage2_employment_status.csv"))
+```
+
+Additional information: the weighted means and SDs used to standardize
+the variables, and the combined slopes of the linear models:
+
+```{r}
+write.csv(attr(employed_design, "z_info"),
+  file = paste0(diretorio_export, "zscale_employed.csv"))
+
+write.csv(attr(labour_force_design, "z_info"),
+  file = paste0(diretorio_export, "zscale_labour_force.csv"))
+
+write.csv(sigs,
+  file = paste0(diretorio_export, "contrast_linear.csv"))
+```
